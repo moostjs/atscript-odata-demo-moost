@@ -16,14 +16,15 @@ import { space } from "./space";
 @TableController(roastery.Coffee, "api/roastery/Coffees")
 @DbDecorations(CoffeeSales, { requires: { orderedKg: ["ID"] } })
 export class CoffeesController extends CoffeesBase {
-  protected override async decorateRows(rows: Record<string, unknown>[], ctx: TDbDecorateContext) {
+  // Rows of Coffees: `requires` reads their ID whenever orderedKg is asked for
+  protected override async decorateRows(rows: (Pick<roastery.Coffee, "ID"> & Pick<CoffeeSales, "orderedKg">)[], ctx: TDbDecorateContext) {
     if (!ctx.decorations.has("orderedKg") || rows.length === 0) return;
     const ordered = await space.getTable(roastery.OrderItem).aggregate({
-      filter: { coffee_ID: { $in: rows.map((row) => row.ID as number) } },
+      filter: { coffee_ID: { $in: rows.map((row) => row.ID) } },
       controls: { $groupBy: ["coffee_ID"], $select: ["coffee_ID", { $fn: "sum", $field: "quantityKg", $as: "kg" }] },
     });
-    const kg = new Map(ordered.map((group) => [group.coffee_ID, group.kg]));
-    for (const row of rows) row.orderedKg = kg.get(row.ID as number) ?? 0;
+    const kg = new Map(ordered.map((group) => [group.coffee_ID, Number(group.kg)])); // the server's aggregate() rows are untyped
+    for (const row of rows) row.orderedKg = kg.get(row.ID) ?? 0;
   }
 }
 

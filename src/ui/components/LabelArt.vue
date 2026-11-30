@@ -3,7 +3,9 @@
 // process's colour (washed violet, natural white, honey amber, anaerobic ink); five beans show the roast.
 import { computed } from "vue";
 
-const props = defineProps<{ row: Record<string, unknown> }>();
+import type { Coffee } from "../../generated/roastery.as";
+
+const props = defineProps<{ row: Partial<Pick<Coffee, "origin_code" | "process_code" | "roastLevel">> }>();
 // A printed label: the palette's fixed colours, the same in both themes.
 const stickers: Record<string, [fill: string, ink: string]> = {
   W: ["fill-primary-700", "fill-white"],

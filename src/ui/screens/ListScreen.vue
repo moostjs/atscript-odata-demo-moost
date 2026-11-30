@@ -1,14 +1,15 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends TAtscriptAnnotatedType">
 // An entity set's table and toolbar, a record in a side sheet or on its own page (routes.ts configures each set).
 // The set's controller on the server answers its /meta from the live $metadata, so its columns, filters, value helps
 // and the service's bound actions need no code here. With every loaded row selected, the table offers all rows the
 // filter matches (select-all-matching): the server runs an action on that query.
 // https://odata.atscript.dev/guide/operations#several-rows
+import type { TAtscriptAnnotatedType } from "@atscript/typescript/utils";
 import { AsTableRoot, AsWindowTable, createDefaultCellTypes, useTableUrlQuery, type ActionResult, type TVueTableActionInfo } from "@atscript/vue-table";
 import { ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
-import { setUrl } from "../api";
+import { urlOf } from "../api";
 import CoffeeCell from "../components/CoffeeCell.vue";
 import LabelArt from "../components/LabelArt.vue";
 import RecordForm from "../components/RecordForm.vue";
@@ -18,13 +19,13 @@ import TableToolbar from "../components/TableToolbar.vue";
 import { actionToast } from "../lib/toasts";
 import type { ListConfig } from "../routes";
 
-const props = defineProps<{ screen: ListConfig }>();
+const props = defineProps<{ screen: ListConfig<T> }>();
 const route = useRoute();
 const router = useRouter();
-const url = setUrl(props.screen.set);
+const url = urlOf(props.screen.type);
 const urlQuery = useTableUrlQuery(route, router); // filters, sorters and search live in the URL
-const columnNames = ref([...props.screen.columns]);
-const filterFields = ref([...props.screen.filters]);
+const columnNames = ref<string[]>([...props.screen.columns]);
+const filterFields = ref<string[]>([...props.screen.filters]);
 const types = createDefaultCellTypes();
 const components = { coffee: CoffeeCell, roast: RoastCell, status: StatusCell }; // @ui.table.component in roastery.ui.as
 const root = ref<InstanceType<typeof AsTableRoot>>();

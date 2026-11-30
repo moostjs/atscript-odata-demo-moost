@@ -24,7 +24,7 @@ async function submit(data: unknown) {
   const request = dialog.value!;
   busy.value = true;
   try {
-    await request.submit(data as Record<string, unknown>);
+    await request.submit(data);
     closeDialog();
   } catch (error) {
     errors.value = error instanceof ClientError ? validatorErrorsToMap(error.errors) : {};
