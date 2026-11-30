@@ -6,7 +6,7 @@ import type { RouteRecordRaw } from "vue-router";
 import * as roastery from "../generated/roastery.as";
 import { ops } from "../generated/roastery.model.gen";
 import type { CoffeeSales } from "../model/coffee-sales.as";
-import { callOperation } from "./api";
+import { roasteryOps } from "./api";
 import { openDialog } from "./lib/dialog";
 import { toast } from "./lib/toasts";
 import ListScreen from "./screens/ListScreen.vue";
@@ -50,7 +50,7 @@ const receiveBeans: LocalRowAction = {
       type: roastery.receiveBeansParams,
       data: { coffee: Number(row.ID) },
       async submit(params) {
-        toast("good", "Receive beans", (await callOperation(ops.receiveBeans, params)).message);
+        toast("good", "Receive beans", (await roasteryOps.call(ops.receiveBeans, params)).message);
       },
     }),
 };

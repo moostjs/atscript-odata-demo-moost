@@ -6,7 +6,7 @@ import { shallowRef } from "vue";
 
 import * as roastery from "../../generated/roastery.as";
 import { ops } from "../../generated/roastery.model.gen";
-import { callOperation, client } from "../api";
+import { client, roasteryOps } from "../api";
 import LabelArt from "../components/LabelArt.vue";
 import { errorText } from "../lib/toasts";
 
@@ -32,7 +32,7 @@ const overview = Promise.all([
     filter: { active: true },
     controls: { $groupBy: ["origin_code", "originName"], $select: ["origin_code", "originName", { $fn: "sum", $field: "stockKg", $as: "kg" }] },
   }),
-  callOperation(ops.bestsellers, { weeks: 12, count: 5 }),
+  roasteryOps.call(ops.bestsellers, { weeks: 12, count: 5 }),
 ]).then(([stages, months, origins, best]) => ({
   stages: stages.sort((a, b) => ORDER.indexOf(a.status_code ?? "") - ORDER.indexOf(b.status_code ?? "")),
   // all six, also this one on its first day: a month without orders is a 0
