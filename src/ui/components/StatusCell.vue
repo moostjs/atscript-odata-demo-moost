@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// An order's status as a pill: its name, coloured by its code. The table reuses cells: read the row live.
+// An order's status as a pill: its name, coloured by its code.
 defineProps<{ row: Record<string, unknown> }>();
 </script>
 

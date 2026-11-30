@@ -4,7 +4,7 @@
 import { computed } from "vue";
 
 const props = defineProps<{ row: Record<string, unknown> }>();
-// A printed label: the palette's fixed colours, the same in both themes. Sticker and ink by process.
+// A printed label: the palette's fixed colours, the same in both themes.
 const stickers: Record<string, [fill: string, ink: string]> = {
   W: ["fill-primary-700", "fill-white"],
   N: ["fill-white", "fill-primary-700"],

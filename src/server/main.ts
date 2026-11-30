@@ -15,10 +15,13 @@ import { space } from "./space";
 // Read the live $metadata before app.init(): the generated types follow the running service. The service may not
 // answer yet when the server starts: try for 30 seconds.
 for (let attempt = 1; ; attempt++) {
-  const error = await space.connect().then(() => undefined, (failure: unknown) => failure);
-  if (!error) break;
-  if (attempt === 30) throw error;
-  await sleep(1000);
+  try {
+    await space.connect();
+    break;
+  } catch (error) {
+    if (attempt === 30) throw error;
+    await sleep(1000);
+  }
 }
 
 // A warning or an error (Moost DB logs each failed call to the service) as one line, without its stack

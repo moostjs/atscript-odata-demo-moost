@@ -11,8 +11,8 @@ import { CoffeesBase, OrdersBase, RoasteryOperationsBase } from "../generated/ro
 import { CoffeeSales } from "../model/coffee-sales.as";
 import { space } from "./space";
 
-/** Coffees: the service's actions come from the generated base. Sold is a column the service doesn't have, so the
- *  server adds it with one aggregate() on OrderItems per page of rows. https://odata.atscript.dev/guide/server */
+/** Coffees, plus Sold, a column the service doesn't have: one aggregate() on OrderItems per page of rows.
+ *  https://odata.atscript.dev/guide/server */
 @TableController(roastery.Coffee, "api/roastery/Coffees")
 @DbDecorations(CoffeeSales, { requires: { soldKg: ["ID"] } })
 export class CoffeesController extends CoffeesBase {
@@ -27,7 +27,7 @@ export class CoffeesController extends CoffeesBase {
   }
 }
 
-/** Orders: Confirm, Ship and Cancel from the generated base, on one row or on all rows a filter matches. */
+/** Orders: Confirm, Ship and Cancel, on one row or on all rows a filter matches. */
 @TableController(roastery.Order, "api/roastery/Orders")
 export class OrdersController extends OrdersBase {}
 

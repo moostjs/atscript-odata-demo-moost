@@ -1,8 +1,7 @@
 <script setup lang="ts">
-// An order on its own page: its actions and figures, its details form, and its items as a detail table with a side
-// sheet. The items table is scoped to the order by `force-filters` on order_ID, the 1:n relation. An item write
-// changes the order (its total and its version token), so the page reads the order again and folds it into the
-// details form, keeping unsaved edits. https://odata.atscript.dev/guide/relations
+// An order on its own page. Its items table is scoped to it by `force-filters` on order_ID, the 1:n relation. An item
+// write changes the order (its total and its version token), so the page reads the order again into the details
+// form, keeping unsaved edits. https://odata.atscript.dev/guide/relations
 import { formatDecimalForDisplay } from "@atscript/ui";
 import { AsTable, AsTableRoot, createDefaultCellTypes } from "@atscript/vue-table";
 import { computed, ref, shallowRef } from "vue";

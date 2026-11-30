@@ -9,7 +9,6 @@
 }
 :root {
   --display: "Archivo", "Inter Variable", system-ui, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --hdr: 58px; /* the sticky header, which the side sheet sits under */
 }
 :root.dark { color-scheme: dark; } /* native selects and scrollbars */
@@ -24,7 +23,6 @@ body { font: 14px/1.45 "Inter Variable", system-ui, sans-serif; -webkit-font-smo
 nav.main { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
 nav.main a { white-space: nowrap; padding: 7px 11px; font-weight: 520; }
 .spacer { flex: 1; }
-.hdr .btn { font-size: 13px; }
 
 /* Layout: the screen, with a side sheet on the right when a record is open */
 main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -46,7 +44,7 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .selcount { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px 0 6px; border-radius: 9px; font-weight: 650; font-size: 13px; }
 .selcount button { display: inline-flex; padding: 3px; border-radius: 6px; }
 .push { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-:is(.toolbar, .sheet-ft, .actionbar, .items-hd, .down) .btn { font-size: 13px; }
+:is(.hdr, .toolbar, .sheet-ft, .actionbar, .items-hd, .down) .btn { font-size: 13px; }
 
 /* Table and its cells */
 .list-table { height: calc(100vh - 290px); min-height: 320px; font-size: 13px; }

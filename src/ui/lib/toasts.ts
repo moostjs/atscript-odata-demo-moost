@@ -3,11 +3,12 @@ import { ClientError, type TDbActionTargetSummary } from "@atscript/db-client";
 import type { ActionResult, TVueTableActionInfo } from "@atscript/vue-table";
 import { useAppToasts } from "vunor";
 
-export const { toasts } = useAppToasts(); // vunor's toasts, shown by <VuAppToasts> in App.vue
+const { toasts, create } = useAppToasts(); // vunor's toasts, shown by <VuAppToasts> in App.vue
+export { toasts };
 
 /** A toast in a tone, `good`, `bad` or `calm`; failures stay until dismissed. */
 export function toast(tone: "good" | "bad" | "calm", title: string, message = ""): void {
-  useAppToasts().create({ title, message, class: tone, duration: tone === "bad" ? Infinity : 5000 });
+  create({ title, message, class: tone, duration: tone === "bad" ? Infinity : 5000 });
 }
 
 /** An error's message, with the messages by row or field the service sent with it. */
@@ -17,7 +18,7 @@ export function errorText(error: unknown): string {
 }
 
 /** A table action settled: what ran, what the service said, which rows it skipped or refused. */
-export function actionToast(action: TVueTableActionInfo, _ids: unknown[], result: ActionResult): void {
+export function actionToast(action: TVueTableActionInfo, result: ActionResult): void {
   const label = action.label ?? action.name;
   if (!result.ok) return toast("bad", `${label} failed`, errorText(result.error));
   if (result.kind === "backend") outcomeToast(label, (result.target?.summary ?? result.data) as Outcome, result.message);

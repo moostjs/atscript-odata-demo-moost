@@ -2,8 +2,8 @@
 // A roast level (1 light to 5 dark) as five dots. The table reuses cells as it scrolls: read the row live.
 import { computed } from "vue";
 
-const props = defineProps<{ row: Record<string, unknown>; column: { path: string } }>();
-const level = computed(() => Number(props.row[props.column.path] ?? 0));
+const props = defineProps<{ row: Record<string, unknown> }>();
+const level = computed(() => Number(props.row.roastLevel ?? 0));
 </script>
 
 <template>

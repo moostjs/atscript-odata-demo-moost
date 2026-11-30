@@ -1,5 +1,5 @@
-// The page: Atscript UI's clients first (api.ts), then styles, the router and the app. The server has read the
-// service's $metadata already, so the page mounts at once: each table and form reads its set's /meta.
+// Atscript UI's clients first (api.ts). The server has read the service's $metadata already, so the page mounts at
+// once: each table and form reads its set's /meta.
 import "./api";
 import "@unocss/reset/tailwind.css";
 import "@fontsource-variable/inter";

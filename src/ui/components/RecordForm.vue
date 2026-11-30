@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // One record in a side sheet, or in a card on its own page, its form built from the set's /meta. "new" creates one.
-// A save sends only the changed fields, with the row's version token, which the server passes on to the service. If
-// someone changed the row since, the save is refused: read it again and keep the user's edits on top. A message the
-// service puts on a field shows there.
+// A save sends only the changed fields, with the row's version token, which the server passes on. If someone changed
+// the row since, the save is refused: read it again and keep the user's edits on top. A message the service puts on
+// a field shows there.
 // https://odata.atscript.dev/guide/writes#version-tokens, https://odata.atscript.dev/guide/errors#messages-by-field
 import { ClientError, VersionMismatchError } from "@atscript/db-client";
 import { FORM_ERROR_KEY, getMetaEntry, validatorErrorsToMap, type FormDef, type MetaResponse } from "@atscript/ui";
@@ -69,9 +69,9 @@ async function save(data: unknown) {
     const patch = asForm.value!.getPatch();
     if (Object.keys(patch).length === 0) return;
     await client.update({ ...patch, ...key }); // the patch carries the token the row was read with
+    emit("saved"); // the list reads again while the form does
     asForm.value!.rebaseOnto({ value: await read() }); // the new token, for the next save
     toast("good", `Saved ${title.value}`);
-    emit("saved");
   } catch (error) {
     await refused(error);
   }

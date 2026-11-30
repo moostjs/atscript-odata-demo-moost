@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// A coffee's cell: its bag, then its name with its ID, as the default cell arranges them. Read the row live.
+// A coffee's cell: its bag, then its name with its ID, as the default cell arranges them.
 import { arrangeText } from "@atscript/ui";
 
 import LabelArt from "./LabelArt.vue";

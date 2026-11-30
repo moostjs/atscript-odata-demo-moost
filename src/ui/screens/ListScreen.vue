@@ -1,10 +1,9 @@
 <script setup lang="ts">
-// A list screen: an entity set's table with its toolbar, and one record in a side sheet (`/<screen>/:id`,
-// `/<screen>/new`) or on its own page. Configured per set in routes.ts.
-// The table names its entity set by URL (setUrl), its controller on the server. The set's /meta follows the live
-// $metadata, so the columns, filters, value helps and the service's bound actions (row and toolbar actions) need no
-// code here. With every loaded row selected, the table offers all rows the filter matches (select-all-matching): the
-// server runs an action on that query. https://odata.atscript.dev/guide/operations#several-rows
+// An entity set's table and toolbar, a record in a side sheet or on its own page (routes.ts configures each set).
+// The set's controller on the server answers its /meta from the live $metadata, so its columns, filters, value helps
+// and the service's bound actions need no code here. With every loaded row selected, the table offers all rows the
+// filter matches (select-all-matching): the server runs an action on that query.
+// https://odata.atscript.dev/guide/operations#several-rows
 import { AsTableRoot, AsWindowTable, createDefaultCellTypes, useTableUrlQuery, type ActionResult, type TVueTableActionInfo } from "@atscript/vue-table";
 import { ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -32,17 +31,23 @@ const root = ref<InstanceType<typeof AsTableRoot>>();
 
 const open = (id: unknown) => router.push({ path: `${props.screen.path}/${id}`, query: props.screen.page ? {} : route.query });
 const close = () => router.push({ path: props.screen.path, query: route.query });
+const refresh = () => root.value?.state.query({ silent: true });
 
-function settled(action: TVueTableActionInfo, ids: unknown[], result: ActionResult) {
-  actionToast(action, ids, result);
-  if (result.kind === "custom") root.value?.state.query({ silent: true }); // our own actions may have written
+function settled(action: TVueTableActionInfo, _ids: unknown[], result: ActionResult) {
+  actionToast(action, result);
+  if (result.kind === "custom") refresh(); // our own actions may have written
+}
+
+function saved(id?: unknown) {
+  refresh();
+  if (id !== undefined) open(id);
 }
 </script>
 
 <template>
   <AsTableRoot
     ref="root"
-    v-slot="{ tableDef, totalCount, query }"
+    v-slot="{ tableDef, totalCount }"
     v-model:url-query="urlQuery"
     v-model:column-names="columnNames"
     v-model:filter-fields="filterFields"
@@ -82,7 +87,7 @@ function settled(action: TVueTableActionInfo, ids: unknown[], result: ActionResu
         :item="screen.item"
         :name="screen.name"
         @close="close"
-        @saved="(id) => (query({ silent: true }), id !== undefined && open(id))"
+        @saved="saved"
       >
         <template v-if="screen.art" #art="{ row }"><LabelArt :row /></template>
       </RecordForm>
