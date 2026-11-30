@@ -1,4 +1,5 @@
-// The app's UI hints over the generated types: column widths, the form grid, hidden fields and custom cells.
+// The app's UI hints over the generated types: column widths, the column that fills a wide table, the form grid,
+// hidden fields and custom cells.
 // The blocks change the generated types in place; src/odata.ts imports this file once, before the types are used.
 // https://odata.atscript.dev/guide/generating-models#enrich-the-generated-types
 import { Cafe, Coffee, Order, OrderItem } from '../generated/roastery'
@@ -11,6 +12,7 @@ annotate Coffee {
     @ui.table.selectWith 'process_code'
     @ui.table.selectWith 'roastLevel'
     @ui.table.width '28ch'
+    @ui.table.fill
     ID
 
     @ui.form.grid.colSpan 'half', 'half'
@@ -84,6 +86,7 @@ annotate Order {
 
     @ui.form.grid.colSpan 'half', 'half'
     @ui.table.width '25ch'
+    @ui.table.fill
     cafe_ID
 
     @ui.form.grid.colSpan 'half', 'half'
@@ -129,6 +132,7 @@ annotate OrderItem {
 
     @ui.table.type 'text'
     @ui.table.width '32ch'
+    @ui.table.fill
     coffee_ID
 
     @ui.form.grid.colSpan 'half', 'half'
@@ -157,6 +161,7 @@ annotate Cafe {
     @ui.form.hidden
     @ui.table.type 'text'
     @ui.table.width '25ch'
+    @ui.table.fill
     ID
 
     @ui.form.grid.colSpan 'half', 'half'

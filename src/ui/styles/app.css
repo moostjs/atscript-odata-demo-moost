@@ -137,9 +137,10 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
   .stages li::before { display: none; }
   .stages .apart { margin-left: 0; }
 }
-/* Touch screens: vunor's buttons at 44 px through its fingertip size, the app's links too, and no zoom into a field */
+/* Touch screens: vunor's and Atscript UI's controls at 44 px through vunor's fingertip sizes (`html:root` outranks
+   vunor's own `:root`), the app's links and selection count too, and no zoom into a field */
+@media (pointer: coarse) { html:root { --v-fingertip: 44px; --v-fingertip-half: 22px; --v-fingertip-xs: 44px; --v-fingertip-s: 44px; --v-fingertip-m: 44px } }
 @media (pointer: coarse) {
-  :root { --v-fingertip: 44px; --v-fingertip-half: 22px; }
   input, select, textarea { font-size: 16px; }
   nav.main a, .more-filters, .crumbs a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
   .brand { min-height: 44px; }

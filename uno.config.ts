@@ -6,9 +6,6 @@ import { defineConfig } from "unocss";
 import { vunorShortcuts, whenCanHover } from "vunor/theme";
 
 const app = defineShortcuts({
-  // Text in a scope's colour that reads on both themes (700 on light, 300 on dark)
-  accent: { "": "text-scope-color-700", "dark:": "text-scope-color-300" },
-
   // The shell: panels are `layer-0` on the `layer-1` page
   hdr: "layer-0",
   "page-hd": "[&_:is(p,.count)]:text-current/60",
@@ -22,8 +19,8 @@ const app = defineShortcuts({
 
   // Lists, records and the order page
   search: { "": "scope-primary layer-0 h-fingertip current-outline-hl", "focus-within:": "current-border-hl outline i8-apply-outline", "[&>span]:": "text-current/60" },
-  "more-filters": "scope-primary accent",
-  selcount: "scope-primary bg-current-hl/15 accent", // as Atscript UI's filter chips
+  "more-filters": "scope-primary text-current-hl",
+  selcount: "scope-primary bg-current-hl/15 text-current-hl", // as Atscript UI's filter chips
   roast: { "[&_b]:": "scope-secondary bg-scope-color-500/25", "[&_b.on]:": "bg-scope-color-500" },
   pill: {
     "": "scope-grey surface-100", // Delivered
@@ -32,15 +29,15 @@ const app = defineShortcuts({
     "[&[data-status=S]]:": "scope-secondary",
     "[&[data-status=X]]:": "scope-error",
   },
-  crumbs: { "": "text-current/60", "[&_a]:": "scope-primary accent" },
+  crumbs: { "": "text-current/60", "[&_a]:": "scope-primary text-current-hl" },
   "order-who": "text-current/80",
   figures: "[&_dt]:text-current/60",
   "items-hd": "[&_.count]:text-current/60",
 
   // Overview: bars in the brand's violet, the current month in amber
   stages: { "[&_li]:before:": "text-current/40", "[&_.meter]:": "scope-primary bg-current-hl" },
-  months: { "[&_li]:": "scope-primary text-current/80", "[&_li.now]:": "scope-warn", "[&_.col]:": "bg-current-hl", "[&_.m]:": "text-current/60", "[&_.now_:is(.v,.m)]:": "accent" },
-  best: { "[&_a]:before:": "scope-primary accent", "[&_small]:": "text-current/60", [whenCanHover]: { "[&_a:hover_b]:": "scope-primary accent" } },
+  months: { "[&_li]:": "scope-primary text-current/80", "[&_li.now]:": "scope-warn", "[&_.col]:": "bg-current-hl", "[&_.m]:": "text-current/60", "[&_.now_:is(.v,.m)]:": "text-current-hl" },
+  best: { "[&_a]:before:": "scope-primary text-current-hl", "[&_small]:": "text-current/60", [whenCanHover]: { "[&_a:hover_b]:": "scope-primary text-current-hl" } },
   bars: { "[&_.bar]:": "scope-primary bg-current-hl" },
 
   // Atscript UI's own hooks, overridden as the docs say: one variant key each, `!` to win over the baked utility
@@ -58,7 +55,7 @@ export default defineConfig({
       // secondary is the kraft of a coffee bag; warn is an amber kept as bright as a yellow is (less flatness)
       colors: { primary: "#471aec", neutral: "#3d22c4", grey: "#6b6490", secondary: "#c49b68", warn: { color: "#f2a516", flatness: 0.5 }, error: "#d3204c", good: "#17885a" },
       darkest: 0.18, // a deep violet dark theme
-      layerPalette: { desaturate: 0.5, saturate: { dark: 0, light: 0 } }, // layers keep half the hue, the ends included
+      layerPalette: { desaturate: 0.5 }, // layers keep half the hue
     },
   }),
   shortcuts: [vunorShortcuts(mergeVunorShortcuts([allShortcuts, app]))],
