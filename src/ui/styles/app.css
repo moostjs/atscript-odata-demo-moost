@@ -1,0 +1,150 @@
+/* Layout and type. Colours come from vunor's layers and scopes, set by class (`layer-0`, `scope-primary`, `c8-*`) or
+   by the app's shortcuts in uno.config.ts. Borders take vunor's colour. */
+@font-face {
+  font-family: "Archivo";
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url(/fonts/archivo-var-latin.woff2) format("woff2");
+}
+:root {
+  --display: "Archivo", "Inter Variable", system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --hdr: 58px; /* the sticky header, which the side sheet sits under */
+}
+:root.dark { color-scheme: dark; } /* native selects and scrollbars */
+body { font: 14px/1.45 "Inter Variable", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+#app { min-height: 100vh; display: flex; flex-direction: column; }
+:focus-visible { outline: 2px solid rgb(var(--current-hl)); outline-offset: 2px; }
+
+/* Header */
+.hdr { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 8px 18px; height: var(--hdr); padding: 0 16px; border-bottom-width: 1px; position: sticky; top: 0; z-index: 20; }
+.brand { display: flex; align-items: center; gap: 10px; flex: none; font: 760 19px/1 var(--display); font-stretch: 118%; letter-spacing: 0.02em; text-transform: uppercase; }
+.brand img { width: 26px; height: 26px; }
+nav.main { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+nav.main a { white-space: nowrap; padding: 7px 11px; font-weight: 520; }
+.spacer { flex: 1; }
+.hdr .btn { font-size: 13px; }
+
+/* Layout: the screen, with a side sheet on the right when a record is open */
+main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
+.screen { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100%; }
+.screen.with-sheet { grid-template-columns: minmax(0, 1fr) 440px; }
+.page { padding: 22px 24px 28px; }
+.page-hd h1, .order-top h1 { font: 760 30px/1 var(--display); font-stretch: 118%; letter-spacing: -0.01em; text-transform: uppercase; }
+.page-hd .count { font: 500 15px/1 var(--display); font-stretch: 85%; letter-spacing: 0; vertical-align: 6px; }
+.page-hd p { margin: 6px 0 16px; }
+.down { width: min(34rem, 100% - 32px); margin: 14vh auto; padding: 28px 30px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.down h1 { font: 700 22px/1.3 var(--display); font-stretch: 110%; }
+.card { border-width: 1px; border-radius: 12px; overflow: hidden; }
+
+/* Toolbar: search and filters, actions, and the table tools on the right; one row while it fits */
+.toolbar { padding: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; border-bottom-width: 1px; }
+.search { display: flex; align-items: center; gap: 8px; padding: 0 10px; width: 190px; border-width: 1px; border-radius: 8px; }
+.search input { flex: 1; min-width: 0; background: none; outline: none; }
+.more-filters { font-weight: 560; font-size: 13px; padding: 0 6px; }
+.selcount { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px 0 6px; border-radius: 9px; font-weight: 650; font-size: 13px; }
+.selcount button { display: inline-flex; padding: 3px; border-radius: 6px; }
+.push { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+:is(.toolbar, .sheet-ft, .actionbar, .items-hd, .down) .btn { font-size: 13px; }
+
+/* Table and its cells */
+.list-table { height: calc(100vh - 290px); min-height: 320px; font-size: 13px; }
+.named { display: flex; align-items: center; gap: 9px; white-space: normal; line-height: 1.3; }
+.label-art { width: 24px; flex: none; }
+.label-art text { font: 700 6.5px var(--display); font-stretch: 112%; text-anchor: middle; dominant-baseline: central; }
+.roast { display: inline-flex; gap: 3px; }
+.roast b { width: 7px; height: 7px; border-radius: 50%; }
+
+/* Order status: a pill with its name, never colour alone */
+.pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px 0 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* The order page: header card with its actions and figures, the details form, the items */
+.crumbs { margin-bottom: 14px; font-size: 13px; }
+.crumbs a { font-weight: 560; }
+.order-hd { padding: 18px 20px 16px; margin-bottom: 16px; overflow: visible; }
+.order-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.actionbar { display: flex; gap: 8px; margin-left: auto; }
+.order-who { margin: 8px 0 14px; }
+.figures { display: flex; flex-wrap: wrap; gap: 10px 40px; padding-top: 14px; border-top-width: 1px; }
+.figures dt { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.figures dd { font: 620 21px/1.2 var(--display); font-stretch: 85%; font-variant-numeric: tabular-nums; }
+.details { margin-bottom: 16px; }
+.details .sheet-title, .items-hd h2, .ov-card h2 { font: 720 14px/1 var(--display); font-stretch: 112%; letter-spacing: 0.06em; text-transform: uppercase; }
+.details .sheet-ft { margin-top: 12px; }
+.items-hd { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 10px 16px; border-bottom-width: 1px; }
+
+/* Side sheet */
+.sheet { position: sticky; top: var(--hdr); height: calc(100vh - var(--hdr)); display: flex; flex-direction: column; min-width: 0; border-left-width: 1px; }
+.sheet-hd { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-bottom-width: 1px; }
+.sheet-hd .kind { margin-right: auto; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+.sheet-title { display: flex; align-items: center; gap: 12px; padding: 16px 16px 4px; font: 740 20px/1.15 var(--display); font-stretch: 112%; }
+.sheet-title .label-art { width: 44px; }
+.notice { margin: 8px 16px 0; padding: 8px 10px; border-radius: 8px; font-size: 13px; }
+.sheet-form { flex: 1; overflow: auto; padding: 8px 16px 0; display: flex; flex-direction: column; }
+.sheet-ft { position: sticky; bottom: 0; margin: auto -16px 0; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px 12px; border-top-width: 1px; }
+.stamp { flex-basis: 100%; font-size: 12px; }
+
+/* Overview: single-series bars in violet; the current month in amber, labelled */
+.ov { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
+.ov .wide { grid-column: 1 / -1; }
+.ov-card { padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 12px; }
+.ov-card h2 small { margin-left: 6px; font: 500 12px "Inter Variable", sans-serif; letter-spacing: 0; text-transform: none; opacity: 0.6; }
+.stages { display: flex; gap: 12px; }
+.stages li { flex: 1; min-width: 0; position: relative; }
+.stages li:not(:first-child, .apart)::before { content: "›"; position: absolute; left: -10px; top: 38%; font-size: 16px; }
+.stages .apart { margin-left: 20px; }
+.stages a { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 12px 12px; }
+.stages b { font: 640 30px/1 var(--display); font-stretch: 85%; font-variant-numeric: tabular-nums; }
+.meter, .bar { height: 8px; width: max(4px, calc(var(--v) * 100%)); border-radius: 0 4px 4px 0; }
+.months { display: flex; align-items: flex-end; height: 236px; }
+.months li { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.col { width: 56%; height: calc(var(--v) * 176px); border-radius: 4px 4px 0 0; }
+.months .m { align-self: stretch; padding-top: 6px; border-top-width: 1px; text-align: center; white-space: nowrap; }
+.months .now :is(.v, .m) { font-weight: 650; }
+.best { counter-reset: rank; }
+.best li { counter-increment: rank; border-top-width: 1px; }
+.best li:first-child { border: 0; }
+.best a { display: grid; grid-template-columns: 1.6em 22px 1fr; column-gap: 10px; align-items: center; padding: 8px 0; }
+.best .label-art { grid-row: span 2; width: 22px; }
+.best a::before { content: counter(rank); grid-row: span 2; font: 700 20px/1.1 var(--display); font-stretch: 85%; }
+.best small { font-size: 12px; }
+.bars { columns: 2 300px; column-gap: 36px; }
+.bars li { display: grid; grid-template-columns: 9em 1fr 3em; align-items: center; gap: 10px; padding: 3px 0; break-inside: avoid; font-size: 13px; }
+.bars b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Toasts (vunor's, in the toast's tone) and the footer */
+.toast-root { white-space: pre-line; border-left: 4px solid rgb(var(--current-hl)); }
+.ftr { padding: 14px 24px 18px; border-top-width: 1px; font-size: 12.5px; }
+
+/* Narrower: the nav on a row of its own; the sheet over the screen; on phones, one column */
+@media (max-width: 1150px) {
+  :root { --hdr: 100px; }
+  nav.main { order: 2; flex: 1 0 100%; margin: 0 -16px; padding: 0 12px; }
+}
+@media (max-width: 1023px) {
+  .screen.with-sheet, .ov { grid-template-columns: minmax(0, 1fr); }
+  .sheet { position: fixed; inset: var(--hdr) 0 0 auto; width: min(440px, 100vw); z-index: 24; }
+}
+@media (max-width: 719px) {
+  :root { --hdr: 0px; }
+  .hdr { position: static; height: auto; padding: 10px 16px 6px; column-gap: 4px; }
+  .brand { gap: 8px; margin-right: 6px; font-size: 16px; }
+  .brand img { width: 24px; height: 24px; }
+  .hdr .btn { padding-inline: 10px; }
+  .page { padding: 16px; }
+  .stages { flex-wrap: wrap; }
+  .stages li { flex-basis: 96px; }
+  .stages li::before { display: none; }
+  .stages .apart { margin-left: 0; }
+}
+/* Touch screens: vunor's buttons at 44 px through its fingertip size, the app's links too, and no zoom into a field */
+@media (pointer: coarse) {
+  :root { --v-fingertip: 44px; --v-fingertip-half: 22px; }
+  input, select, textarea { font-size: 16px; }
+  nav.main a, .more-filters, .crumbs a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+  .brand { min-height: 44px; }
+  .selcount { height: 44px; }
+  .selcount button { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+}

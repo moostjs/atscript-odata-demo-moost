@@ -1,0 +1,58 @@
+{
+  "name": "atscript-odata-demo-moost",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Roastery, a wholesale desk whose page talks to its own Moost server, which talks to an OData v4 service with Atscript OData",
+  "license": "MIT",
+  "author": "Artem Maltsev <artem@maltsev.nl>",
+  "type": "module",
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "generate": "atscript-odata fetch https://demo.odata.atscript.dev/odata/v4/roastery --out src/generated/roastery.xml --language EN && asc -f dts",
+    "prepare": "asc -f dts",
+    "dev": "vite",
+    "build": "vite build",
+    "check": "asc -f dts && vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@aooth/auth": "0.2.37",
+    "@aooth/auth-moost": "0.2.37",
+    "@atscript/core": "0.2.28",
+    "@atscript/db": "0.1.203",
+    "@atscript/db-client": "0.1.203",
+    "@atscript/db-odata": "0.0.3",
+    "@atscript/moost-db": "0.1.203",
+    "@atscript/moost-odata": "0.0.3",
+    "@atscript/odata": "0.0.3",
+    "@atscript/typescript": "0.2.28",
+    "@atscript/ui": "0.1.200",
+    "@atscript/ui-styles": "0.1.200",
+    "@atscript/vue-form": "0.1.200",
+    "@atscript/vue-table": "0.1.200",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@moostjs/event-http": "0.7.13",
+    "@moostjs/vite": "0.7.13",
+    "@tanstack/vue-virtual": "^3.13.26",
+    "@uniqu/core": "0.2.2",
+    "@vueuse/core": "^14.3.0",
+    "moost": "0.7.13",
+    "reka-ui": "^2.9.8",
+    "vue": "^3.5.0",
+    "vue-router": "^4.6.0",
+    "vunor": "0.4.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@unocss/preset-icons": "^66.7.0",
+    "@unocss/reset": "^66.7.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "typescript": "~5.9.0",
+    "unocss": "^66.7.0",
+    "unplugin-atscript": "0.2.28",
+    "vite": "^8.0.0",
+    "vue-tsc": "^3.2.0"
+  }
+}

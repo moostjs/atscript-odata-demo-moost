@@ -1,0 +1,91 @@
+<script setup lang="ts">
+// A list screen: an entity set's table with its toolbar, and one record in a side sheet (`/<screen>/:id`,
+// `/<screen>/new`) or on its own page. Configured per set in routes.ts.
+// The table names its entity set by URL (setUrl), its controller on the server. The set's /meta follows the live
+// $metadata, so the columns, filters, value helps and the service's bound actions (row and toolbar actions) need no
+// code here. With every loaded row selected, the table offers all rows the filter matches (select-all-matching): the
+// server runs an action on that query. https://odata.atscript.dev/guide/operations#several-rows
+import { AsTableRoot, AsWindowTable, createDefaultCellTypes, useTableUrlQuery, type ActionResult, type TVueTableActionInfo } from "@atscript/vue-table";
+import { ref } from "vue";
+import { useRoute, useRouter } from "vue-router";
+
+import { setUrl } from "../api";
+import CoffeeCell from "../components/CoffeeCell.vue";
+import LabelArt from "../components/LabelArt.vue";
+import RecordForm from "../components/RecordForm.vue";
+import RoastCell from "../components/RoastCell.vue";
+import StatusCell from "../components/StatusCell.vue";
+import TableToolbar from "../components/TableToolbar.vue";
+import { actionToast } from "../lib/toasts";
+import type { ListConfig } from "../routes";
+
+const props = defineProps<{ screen: ListConfig }>();
+const route = useRoute();
+const router = useRouter();
+const url = setUrl(props.screen.set);
+const urlQuery = useTableUrlQuery(route, router); // filters, sorters and search live in the URL
+const columnNames = ref([...props.screen.columns]);
+const filterFields = ref([...props.screen.filters]);
+const types = createDefaultCellTypes();
+const components = { coffee: CoffeeCell, roast: RoastCell, status: StatusCell }; // @ui.table.component in roastery.ui.as
+const root = ref<InstanceType<typeof AsTableRoot>>();
+
+const open = (id: unknown) => router.push({ path: `${props.screen.path}/${id}`, query: props.screen.page ? {} : route.query });
+const close = () => router.push({ path: props.screen.path, query: route.query });
+
+function settled(action: TVueTableActionInfo, ids: unknown[], result: ActionResult) {
+  actionToast(action, ids, result);
+  if (result.kind === "custom") root.value?.state.query({ silent: true }); // our own actions may have written
+}
+</script>
+
+<template>
+  <AsTableRoot
+    ref="root"
+    v-slot="{ tableDef, totalCount, query }"
+    v-model:url-query="urlQuery"
+    v-model:column-names="columnNames"
+    v-model:filter-fields="filterFields"
+    :url
+    :types
+    :components
+    :row-actions="screen.rowActions"
+    :block-size="screen.blockSize"
+    select-all-matching
+    @action="settled"
+  >
+    <div class="screen" :class="{ 'with-sheet': route.params.id }">
+      <div class="page">
+        <header class="page-hd">
+          <h1>{{ screen.title }} <span class="count">{{ totalCount }}</span></h1>
+          <p>{{ screen.lead }}</p>
+        </header>
+        <section class="card layer-0">
+          <TableToolbar :item="screen.item" :title="screen.title" @create="open('new')" />
+          <AsWindowTable
+            class="list-table"
+            select="multi"
+            select-on="control"
+            row-actions-column="last"
+            :row-height="48"
+            @row-click="(row) => open(row[tableDef!.primaryKeys[0]!])"
+            @main-action="(row) => open(row[tableDef!.primaryKeys[0]!])"
+          />
+        </section>
+      </div>
+      <RecordForm
+        v-if="route.params.id"
+        sheet
+        :key="String(route.params.id)"
+        :url
+        :id="String(route.params.id)"
+        :item="screen.item"
+        :name="screen.name"
+        @close="close"
+        @saved="(id) => (query({ silent: true }), id !== undefined && open(id))"
+      >
+        <template v-if="screen.art" #art="{ row }"><LabelArt :row /></template>
+      </RecordForm>
+    </div>
+  </AsTableRoot>
+</template>

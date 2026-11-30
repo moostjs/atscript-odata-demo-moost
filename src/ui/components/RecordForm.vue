@@ -1,0 +1,140 @@
+<script setup lang="ts">
+// One record in a side sheet, or in a card on its own page, its form built from the set's /meta. "new" creates one.
+// A save sends only the changed fields, with the row's version token, which the server passes on to the service. If
+// someone changed the row since, the save is refused: read it again and keep the user's edits on top. A message the
+// service puts on a field shows there.
+// https://odata.atscript.dev/guide/writes#version-tokens, https://odata.atscript.dev/guide/errors#messages-by-field
+import { ClientError, VersionMismatchError } from "@atscript/db-client";
+import { FORM_ERROR_KEY, getMetaEntry, validatorErrorsToMap, type FormDef, type MetaResponse } from "@atscript/ui";
+import { AsForm, createAsFormDef, createDefaultTypes, type AsFormExposed } from "@atscript/vue-form";
+import { onKeyStroke } from "@vueuse/core";
+import { computed, ref, shallowRef } from "vue";
+
+import { errorText, toast } from "../lib/toasts";
+
+type Row = Record<string, unknown>;
+const props = defineProps<{ url: string; id: string; item: string; name: string; sheet?: boolean; preset?: Row }>();
+const emit = defineEmits<{ close: []; saved: [id?: unknown]; loaded: [row: Row] }>();
+defineExpose({ reread });
+
+const entry = getMetaEntry(props.url); // the set's client, /meta and type, as the table already loaded them
+const client = entry.client;
+const types = createDefaultTypes();
+const creating = props.id === "new";
+const key: Row = {};
+const meta = shallowRef<MetaResponse>();
+const form = shallowRef<{ def: FormDef; formData: { value: Row } }>();
+const asForm = ref<AsFormExposed<{ value: Row }> | null>(null);
+const errors = ref<Record<string, string>>({});
+const notice = ref("");
+const title = computed(() => (creating ? `New ${props.item}` : String(form.value?.formData.value[props.name] ?? "")));
+// When the row last changed: the service stamps every row it writes, and that stamp is its version token.
+const stamp = computed(() => {
+  const row = form.value?.formData.value;
+  if (creating || !row?.modifiedAt) return "";
+  return `Changed ${new Date(String(row.modifiedAt)).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`;
+});
+
+onKeyStroke("Escape", (event) => {
+  if (props.sheet && !event.defaultPrevented && !document.querySelector("[role=listbox], [role=menu], [role=dialog]")) emit("close"); // a picker closes first
+});
+
+async function read(): Promise<Row> {
+  const row = await client.one(key);
+  if (!row) throw new Error(`This ${props.item} is gone.`);
+  emit("loaded", row);
+  return row;
+}
+
+async function load() {
+  meta.value = await entry.meta;
+  key[meta.value.primaryKeys[0]!] = /^\d+$/.test(props.id) ? Number(props.id) : props.id;
+  const mode = creating ? "create" : "edit";
+  const built = createAsFormDef(await entry.type, undefined, { metaFields: meta.value.fields, versionColumn: meta.value.versionColumn, mode });
+  if (!creating) built.formData.value = await read();
+  else Object.assign(built.formData.value as Row, props.preset);
+  form.value = built as typeof form.value;
+}
+load().catch((error) => toast("bad", `Could not open the ${props.item}`, errorText(error)));
+
+async function save(data: unknown) {
+  errors.value = {};
+  notice.value = "";
+  try {
+    if (creating) {
+      const { insertedId } = await client.insert(data as Row);
+      toast("good", `Created ${props.item} ${insertedId}`);
+      return emit("saved", insertedId);
+    }
+    const patch = asForm.value!.getPatch();
+    if (Object.keys(patch).length === 0) return;
+    await client.update({ ...patch, ...key }); // the patch carries the token the row was read with
+    asForm.value!.rebaseOnto({ value: await read() }); // the new token, for the next save
+    toast("good", `Saved ${title.value}`);
+    emit("saved");
+  } catch (error) {
+    await refused(error);
+  }
+}
+
+async function remove() {
+  try {
+    await client.remove(key);
+    toast("good", `Deleted ${title.value}`);
+    emit("saved");
+    emit("close");
+  } catch (error) {
+    await refused(error);
+  }
+}
+
+/** The row changed through something else (its items, an action): its new values and token, the edits kept. */
+async function reread() {
+  try {
+    asForm.value?.rebaseOnto({ value: await read() }, { conflict: "ours" });
+  } catch (error) {
+    toast("bad", `Could not read the ${props.item} again`, errorText(error));
+  }
+}
+
+/** Back to the row as last read (or saved): the form's change-tracking baseline. */
+function discard() {
+  asForm.value!.revert();
+  errors.value = {};
+  notice.value = "";
+}
+
+async function refused(error: unknown) {
+  if (error instanceof VersionMismatchError) {
+    await reread();
+    notice.value = "Changed by someone else since you opened it. Your edits are kept on top of the new version; save again.";
+  } else if (error instanceof ClientError) {
+    errors.value = validatorErrorsToMap(error.errors);
+    if (Object.keys(errors.value).length === 0) errors.value = { [FORM_ERROR_KEY]: error.message };
+  } else {
+    toast("bad", `Could not save the ${props.item}`, errorText(error));
+  }
+}
+</script>
+
+<template>
+  <component :is="sheet ? 'aside' : 'section'" :class="sheet ? 'sheet' : 'card layer-0 details'" :aria-label="title">
+    <header v-if="sheet" class="sheet-hd">
+      <span class="kind">{{ creating ? "New" : "Edit" }} {{ item }}</span>
+      <button type="button" class="c8-flat btn btn-square" aria-label="Close" @click="emit('close')"><span class="i-as-close" /></button>
+    </header>
+    <h2 class="sheet-title"><slot v-if="form" name="art" :row="form.formData.value" />{{ sheet ? title : "Details" }}</h2>
+    <p v-if="notice" class="notice" role="status">{{ notice }}</p>
+    <AsForm v-if="form" ref="asForm" class="sheet-form" :def="form.def" :form-data="form.formData" :types :errors track-changes hide-root-title @submit="save">
+      <template #form.submit>
+        <footer class="sheet-ft">
+          <p v-if="stamp" class="stamp">{{ stamp }}</p>
+          <button v-if="!creating && meta?.crud.remove" type="button" class="scope-error c8-outlined btn" @click="remove">Delete</button>
+          <span class="spacer" />
+          <button type="button" class="c8-flat btn" @click="discard">Discard</button>
+          <button type="submit" class="scope-primary c8-filled btn">{{ creating ? `Create ${item}` : "Save" }}</button>
+        </footer>
+      </template>
+    </AsForm>
+  </component>
+</template>
