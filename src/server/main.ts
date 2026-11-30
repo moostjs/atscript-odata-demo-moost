@@ -22,14 +22,16 @@ for (let attempt = 1; ; attempt++) {
 }
 
 // A warning or an error (Moost DB logs each failed call to the service) as one line, without its stack
-const line = (...args: unknown[]) => console.error(args.map((a) => (a instanceof Error ? `${a.name}: ${a.message}` : typeof a === "string" ? a : inspect(a, { depth: 1, breakLength: Infinity }))).join(" "));
+const textOf = (arg: unknown) => (arg instanceof Error ? `${arg.name}: ${arg.message}` : typeof arg === "string" ? arg : inspect(arg, { depth: 1, breakLength: Infinity }));
+const line = (...args: unknown[]) => console.error(args.map(textOf).join(" "));
 const silent = () => {};
+const logger = { error: line, warn: line, log: line, info: line, debug: silent, trace: silent };
 // TRUST_PROXY: set when running behind a reverse proxy, as its hop count or its addresses; the rate limits then
 // count each visitor by the address the proxy names. Unset, the client is the socket peer.
 const { TRUST_PROXY } = process.env;
 const trustProxy = !TRUST_PROXY ? false : /^\d+$/.test(TRUST_PROXY) ? Number(TRUST_PROXY) : TRUST_PROXY;
 // disableDuplicatePath: app.init() refuses a path registered twice instead of keeping both
-const http = new MoostHttp({ trustProxy, router: { disableDuplicatePath: true }, logger: { error: line, warn: line, log: line, info: line, debug: silent, trace: silent } });
+const http = new MoostHttp({ trustProxy, router: { disableDuplicatePath: true }, logger });
 
 const app = new Moost();
 // One request budget per visitor across every route (a page load is a dozen calls), counted in memory.
