@@ -6,7 +6,7 @@ server, in Atscript DB's REST protocol, and the server talks to an OData v4 serv
 [Atscript OData](https://odata.atscript.dev): one technical user, rules and hooks of your own, no OData code in the
 page.
 
-![The Coffees list, with the Sold column the server adds](.github/screenshot.png)
+![The Coffees list, with the Ordered column the server adds](.github/screenshot.png)
 
 [Open the live app](https://moost.demo.odata.atscript.dev) · [Read the walkthrough](https://odata.atscript.dev/demo/moost)
 
@@ -50,7 +50,7 @@ It is the same service, so nothing is regenerated.
 | `atscript.config.ts` | you | Atscript's plugins; the OData plugin turns `src/generated/roastery.xml` into types and controller bases on every build |
 | `src/generated/` | the tools | `roastery.xml` (the service's `$metadata`), `roastery.value-helps.json` (the language it was read in), `roastery.as` (the types), `roastery.model.gen.ts` (the service model and the operation handles), `roastery.controllers.gen.ts` (controller bases with the service's operations). Never edit these files: `pnpm generate` and the build write them |
 | `src/model/roastery.ui.as` | you | `annotate` blocks over the generated types: column widths, the form grid, hidden fields, custom cells |
-| `src/model/coffee-sales.as` | you | the Sold column the server adds to Coffees |
+| `src/model/coffee-sales.as` | you | the Ordered column the server adds to Coffees |
 | `src/server/space.ts` | you | the service as an Atscript DB space, with the server's credentials |
 | `src/server/controllers.ts` | you | one controller per entity set, and the routes of the service's unbound operations |
 | `src/server/main.ts` | you | the Moost server: connects to the service, then registers the controllers, rate limits and value-help sets |

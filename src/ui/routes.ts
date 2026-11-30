@@ -57,7 +57,7 @@ const coffees: ListConfig = {
   lead: "Green-coffee lots on sale to cafés, by the kilo.",
   item: "coffee",
   name: "name",
-  columns: ["ID", "origin_code", "process_code", "roastLevel", "score", "price", "stockKg", "soldKg"], // soldKg: the server adds it
+  columns: ["ID", "origin_code", "process_code", "roastLevel", "score", "price", "stockKg", "orderedKg"], // orderedKg: the server adds it
   filters: ["origin_code", "process_code", "active"],
   art: true,
   rowActions: { extra: [receiveBeans] },
