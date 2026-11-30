@@ -14,7 +14,7 @@ export const setUrl = (set: string) => `/api/roastery/${set}`;
 /** Calls one of the service's unbound operations; a refusal throws a ClientError, its messages by parameter. */
 export async function callOperation(name: string, params: Record<string, unknown>): Promise<any> {
   const res = await serviceFetch(`/api/roastery/ops/${name}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(params) });
-  const body = await res.json();
+  const body = await res.json().catch(() => ({ message: res.statusText || `HTTP ${res.status}` })); // a proxy's error page
   if (!res.ok) throw new ClientError(res.status, body);
   return body;
 }

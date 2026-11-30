@@ -68,6 +68,9 @@ importers:
       '@vueuse/core':
         specifier: ^14.3.0
         version: 14.4.0(vue@3.5.46(typescript@5.9.3))
+      '@wooksjs/event-http':
+        specifier: 0.8.8
+        version: 0.8.8(@prostojs/logger@0.4.3)(@prostojs/router@0.3.7)(@wooksjs/event-core@0.8.8)(wooks@0.8.8)
       moost:
         specifier: 0.7.13
         version: 0.7.13

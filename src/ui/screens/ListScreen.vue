@@ -28,19 +28,21 @@ const filterFields = ref([...props.screen.filters]);
 const types = createDefaultCellTypes();
 const components = { coffee: CoffeeCell, roast: RoastCell, status: StatusCell }; // @ui.table.component in roastery.ui.as
 const root = ref<InstanceType<typeof AsTableRoot>>();
+const sheet = ref<InstanceType<typeof RecordForm>>();
 
-const open = (id: unknown) => router.push({ path: `${props.screen.path}/${id}`, query: props.screen.page ? {} : route.query });
+const open = (id: unknown, replace = false) => router[replace ? "replace" : "push"]({ path: `${props.screen.path}/${id}`, query: props.screen.page ? {} : route.query });
 const close = () => router.push({ path: props.screen.path, query: route.query });
 const refresh = () => root.value?.state.query({ silent: true });
 
 function settled(action: TVueTableActionInfo, _ids: unknown[], result: ActionResult) {
   actionToast(action, result);
   if (result.kind === "custom") refresh(); // our own actions may have written
+  if (result.ok && route.params.id !== "new") sheet.value?.reread(); // the open record may have changed too
 }
 
 function saved(id?: unknown) {
   refresh();
-  if (id !== undefined) open(id);
+  if (id !== undefined) open(id, true); // the new record takes the place of the blank form in the history
 }
 </script>
 
@@ -80,6 +82,7 @@ function saved(id?: unknown) {
       </div>
       <RecordForm
         v-if="route.params.id"
+        ref="sheet"
         sheet
         :key="String(route.params.id)"
         :url

@@ -7,13 +7,17 @@ import { toast, toasts } from "./toasts";
 export const service = reactive({ down: false });
 
 export const serviceFetch: typeof fetch = async (input, init) => {
+  // Only a read (a GET) can find the service down. A write that fails says so on its form or in a toast, and the
+  // screen stays.
+  const read = (init?.method ?? "GET") === "GET";
   const res = await fetch(input, init).catch((error) => {
-    service.down = true;
+    if (read) service.down = true;
     throw error;
   });
   // A 502, or a 503 or 504 that is not the service's own JSON answer: the service is not reachable.
   // It stays down until the page reloads: the screen it replaced made the calls.
-  if (res.status === 502 || ([503, 504].includes(res.status) && !res.headers.get("content-type")?.includes("json"))) service.down = true;
+  const unreachable = res.status === 502 || ([503, 504].includes(res.status) && !res.headers.get("content-type")?.includes("json"));
+  if (read && unreachable) service.down = true;
   if (res.status === 429 && !toasts.value.some((t) => t.class === "calm")) {
     toast("calm", "Too many requests", `Try again in ${res.headers.get("retry-after") ?? "a few"} s.`);
   }
