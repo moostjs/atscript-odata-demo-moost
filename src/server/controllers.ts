@@ -16,8 +16,8 @@ import { space } from "./space";
 @TableController(roastery.Coffee, "api/roastery/Coffees")
 @DbDecorations(CoffeeSales, { requires: { orderedKg: ["ID"] } })
 export class CoffeesController extends CoffeesBase {
-  // Rows of Coffees: `requires` reads their ID whenever orderedKg is asked for
-  protected override async decorateRows(rows: (Pick<roastery.Coffee, "ID"> & Pick<CoffeeSales, "orderedKg">)[], ctx: TDbDecorateContext) {
+  // `requires` reads each row's ID whenever orderedKg is asked for
+  protected override async decorateRows(rows: Pick<roastery.Coffee & CoffeeSales, "ID" | "orderedKg">[], ctx: TDbDecorateContext) {
     if (!ctx.decorations.has("orderedKg") || rows.length === 0) return;
     const ordered = await space.getTable(roastery.OrderItem).aggregate({
       filter: { coffee_ID: { $in: rows.map((row) => row.ID) } },

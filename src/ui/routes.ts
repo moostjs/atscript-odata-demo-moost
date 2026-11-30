@@ -1,5 +1,5 @@
 // The screens. A list screen is one component, configured per entity set.
-import type { TAtscriptAnnotatedType, TAtscriptDataType } from "@atscript/typescript/utils";
+import type { TAtscriptAnnotatedType } from "@atscript/typescript/utils";
 import type { LocalRowAction, RowActionsConfig } from "@atscript/vue-table";
 import type { RouteRecordRaw } from "vue-router";
 
@@ -13,22 +13,20 @@ import ListScreen from "./screens/ListScreen.vue";
 import OrderScreen from "./screens/OrderScreen.vue";
 import OverviewScreen from "./screens/OverviewScreen.vue";
 
-/** A field of the records of type T, or of the fields the server adds to them (Extra). */
-type Field<T extends TAtscriptAnnotatedType, Extra = {}> = keyof (TAtscriptDataType<T> & Extra) & string;
-
-export interface ListConfig<T extends TAtscriptAnnotatedType = TAtscriptAnnotatedType, Extra = {}> {
+/** A list screen. Its field names are checked against R, the type of its rows. */
+export interface ListConfig<R = Record<string, unknown>> {
   path: string;
-  /** The entity set's type: its URL, and the fields below are its own (or Extra's). */
-  type: T;
+  /** The entity set's type, which gives its URL. */
+  type: TAtscriptAnnotatedType;
   title: string;
   lead: string;
   /** One record, in a sentence: "coffee". */
   item: string;
   /** The field that names a record in the side sheet. */
-  name: Field<T, Extra>;
+  name: keyof R;
   /** Columns shown at first (the rest are in Columns), and the filters shown at first. */
-  columns: Field<T, Extra>[];
-  filters: Field<T, Extra>[];
+  columns: (keyof R)[];
+  filters: (keyof R)[];
   /** A record opens on its own page (`<path>/:id`) instead of the side sheet. */
   page?: boolean;
   /** The rows' menu: the service's actions, and our own after them (`extra`). */
@@ -38,9 +36,6 @@ export interface ListConfig<T extends TAtscriptAnnotatedType = TAtscriptAnnotate
   /** Rows read per call as the table scrolls (Atscript UI's default when not set). */
   blockSize?: number;
 }
-
-/** A list screen, its field names checked against its type. */
-const list = <T extends TAtscriptAnnotatedType, Extra = {}>(config: ListConfig<T, Extra>) => config;
 
 /** "Receive beans…" on a coffee: an `extra` row action over the service's unbound action receiveBeans, its
  *  parameters in a dialog, posted to the server's operations route (a message the service puts on a parameter
@@ -61,7 +56,7 @@ const receiveBeans: LocalRowAction = {
 };
 
 // Coffees with Ordered, the column the server adds (src/model/coffee-sales.as)
-const coffees = list<typeof roastery.Coffee, CoffeeSales>({
+const coffees: ListConfig<roastery.Coffee & CoffeeSales> = {
   path: "/coffees",
   type: roastery.Coffee,
   title: "Coffees",
@@ -72,9 +67,9 @@ const coffees = list<typeof roastery.Coffee, CoffeeSales>({
   filters: ["origin_code", "process_code", "active"],
   art: true,
   rowActions: { extra: [receiveBeans] },
-});
+};
 
-const orders = list({
+const orders: ListConfig<roastery.Order> = {
   path: "/orders",
   type: roastery.Order,
   title: "Orders",
@@ -85,9 +80,9 @@ const orders = list({
   filters: ["status_code", "country_code", "cafe_ID", "orderDate"],
   page: true,
   blockSize: 15, // fewer rows than a filter matches, so the table offers "Select all N matching"
-});
+};
 
-const cafes = list({
+const cafes: ListConfig<roastery.Cafe> = {
   path: "/cafes",
   type: roastery.Cafe,
   title: "Cafés",
@@ -96,7 +91,7 @@ const cafes = list({
   name: "name",
   columns: ["ID", "country_code", "city", "email"],
   filters: ["country_code", "city"],
-});
+};
 
 export const nav = [{ path: "/", title: "Overview" }, coffees, orders, cafes];
 

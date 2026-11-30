@@ -6,7 +6,7 @@ import { shallowRef } from "vue";
 
 import * as roastery from "../../generated/roastery.as";
 import { ops } from "../../generated/roastery.model.gen";
-import { callOperation, table } from "../api";
+import { callOperation, client } from "../api";
 import LabelArt from "../components/LabelArt.vue";
 import { errorText } from "../lib/toasts";
 
@@ -19,7 +19,7 @@ const sixMonths = [-5, -4, -3, -2, -1, 0].map((offset) => {
 const thisMonth = sixMonths[5];
 const ORDER = ["N", "C", "S", "D", "X"]; // the pipeline's stages; Cancelled stands apart
 
-const orders = table(roastery.Order);
+const orders = client(roastery.Order);
 const overview = Promise.all([
   orders.aggregate({
     controls: { $groupBy: ["status_code", "statusName"], $select: ["status_code", "statusName", { $fn: "count", $field: "*", $as: "orders" }] },
@@ -28,7 +28,7 @@ const overview = Promise.all([
     filter: { status_code: { $ne: "X" }, orderMonth: { $gte: sixMonths[0] } },
     controls: { $groupBy: ["orderMonth", "currency_code"], $select: ["orderMonth", "currency_code", { $fn: "sum", $field: "total", $as: "revenue" }] },
   }),
-  table(roastery.Coffee).aggregate({
+  client(roastery.Coffee).aggregate({
     filter: { active: true },
     controls: { $groupBy: ["origin_code", "originName"], $select: ["origin_code", "originName", { $fn: "sum", $field: "stockKg", $as: "kg" }] },
   }),

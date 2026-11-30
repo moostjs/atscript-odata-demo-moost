@@ -5,7 +5,7 @@ import { computed } from "vue";
 
 import type { Coffee } from "../../generated/roastery.as";
 
-const props = defineProps<{ row: Partial<Pick<Coffee, "origin_code" | "process_code" | "roastLevel">> }>();
+const props = defineProps<{ row: Partial<Coffee> }>();
 // A printed label: the palette's fixed colours, the same in both themes.
 const stickers: Record<string, [fill: string, ink: string]> = {
   W: ["fill-primary-700", "fill-white"],
@@ -14,7 +14,7 @@ const stickers: Record<string, [fill: string, ink: string]> = {
   A: ["fill-neutral-900", "fill-white"],
 };
 const sticker = computed(() => stickers[String(props.row.process_code)] ?? ["fill-white", "fill-neutral-600"]);
-const roast = computed(() => Number(props.row.roastLevel ?? 0));
+const roast = computed(() => props.row.roastLevel ?? 0);
 </script>
 
 <template>

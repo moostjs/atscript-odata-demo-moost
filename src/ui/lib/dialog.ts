@@ -2,7 +2,7 @@
 import type { TAtscriptAnnotatedType, TAtscriptDataType } from "@atscript/typescript/utils";
 import { shallowRef } from "vue";
 
-/** A form of type T: its data and what its submit gets are T's. */
+/** A form for `type`: `data` prefills it, `submit` gets its values. */
 export interface DialogRequest<T extends TAtscriptAnnotatedType = TAtscriptAnnotatedType> {
   title: string;
   submitText: string;
