@@ -36,7 +36,7 @@ const overview = Promise.all([
 ]).then(([stages, months, origins, best]) => ({
   stages: stages.sort((a, b) => ORDER.indexOf(a.status_code ?? "") - ORDER.indexOf(b.status_code ?? "")),
   // all six, also this one on its first day: a month without orders is a 0
-  months: sixMonths.map((month) => ({ month, revenue: months.find((r) => r.orderMonth === month)?.revenue ?? 0 })),
+  months: sixMonths.map((month) => ({ month, revenue: Number(months.find((r) => r.orderMonth === month)?.revenue ?? 0) })),
   currency: months[0]?.currency_code,
   origins: origins.sort((a, b) => b.kg - a.kg),
   best: best.value,

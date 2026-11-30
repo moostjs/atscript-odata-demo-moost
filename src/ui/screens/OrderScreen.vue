@@ -18,13 +18,13 @@ const router = useRouter();
 const orders = urlOf(roastery.Order);
 const items = urlOf(roastery.OrderItem);
 const types = createDefaultCellTypes();
-const itemColumns = ref<string[]>(["coffee_ID", "quantityKg", "unitPrice", "amount"] satisfies (keyof roastery.OrderItem)[]);
+const itemColumns = ref<(keyof roastery.OrderItem)[]>(["coffee_ID", "quantityKg", "unitPrice", "amount"]);
 const details = ref<InstanceType<typeof RecordForm>>();
-const order = shallowRef<Record<string, unknown>>();
+const order = shallowRef<Partial<roastery.Order>>();
 const item = computed(() => route.query.item as string | undefined);
 const ofOrder = computed(() => ({ order_ID: Number(props.id) }));
 
-const money = (value: unknown) => formatDecimalForDisplay({ value: value as string, currency: order.value?.currency_code as string }); // as the table's cells
+const money = (value?: decimal) => formatDecimalForDisplay({ value, currency: order.value?.currency_code }); // as the table's cells
 const day = (value: unknown) => (value ? new Date(String(value)).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "—");
 const openItem = (id: unknown) => router.replace({ query: { item: String(id) } });
 const closeItem = () => router.replace({ query: {} });

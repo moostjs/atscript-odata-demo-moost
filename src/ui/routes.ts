@@ -16,8 +16,8 @@ import OverviewScreen from "./screens/OverviewScreen.vue";
 /** A list screen. Its field names are checked against R, the type of its rows. */
 export interface ListConfig<R = Record<string, unknown>> {
   path: string;
-  /** The entity set's type, which gives its URL. */
-  type: TAtscriptAnnotatedType;
+  /** The entity set's type (a type whose rows are R), which gives its URL. */
+  type: TAtscriptAnnotatedType & (new () => R);
   title: string;
   lead: string;
   /** One record, in a sentence: "coffee". */
