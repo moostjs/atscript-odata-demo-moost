@@ -3,7 +3,15 @@
 // tables. https://ui.atscript.dev/styling/
 import { allShortcuts, asPresetVunor, defineShortcuts, mergeVunorShortcuts } from "@atscript/ui-styles";
 import { defineConfig } from "unocss";
-import { vunorShortcuts, whenCanHover } from "vunor/theme";
+import { replaceShortcut, vunorShortcuts, whenCanHover } from "vunor/theme";
+
+// Popups and dialogs come and go: a keyframe animation each way (keyframes in the preflight below), since reka-ui keeps
+// a closing one mounted until its exit animation ends. Menus grow from their trigger; dialogs rise; overlays fade.
+const motion = (name: string) => ({
+  "motion-safe:data-[state=open]:": `[animation:app-${name}-in_150ms_ease-out]`,
+  "motion-safe:data-[state=closed]:": `[animation:app-${name}-out_100ms_ease-in_forwards]`,
+});
+const dialogs = ["action-form", "config-dialog", "confirm-dialog", "filter-dialog", "preset-dialog", "value-help-dialog"];
 
 const app = defineShortcuts({
   // The shell: panels are `layer-0` on the `layer-1` page
@@ -45,6 +53,12 @@ const app = defineShortcuts({
   "as-table": { "[&_:is(th,td):not(.as-td-select)]:": "!px-[8px]" },
   "as-filter-field": "!min-w-0 !max-w-[20em]",
   "as-filter-field-search": { "": "!w-[4em] !min-w-[4em] transition-[width] duration-150", "[.as-filter-field:focus-within_&]:": "!w-[7.5em]", "[&[placeholder]]:": "!w-[7.5em]" },
+
+  // Popups: vunor's popup-card (Atscript UI's menus, popovers and dropdowns, and the toolbar's) one layer above the
+  // panels under it, in place of the panels' own layer-0; the shadow shows on dark too
+  "popup-card": replaceShortcut({ "": "layer-1 rounded-r2 overflow-hidden shadow-popup z-[100] border current-border-grey-400 border-current/20 origin-[var(--reka-popper-transform-origin)]", ...motion("pop") }),
+  "shadow-popup": { "dark:": "shadow-[0_2px_8px_rgba(0,0,0,0.5),0_12px_36px_rgba(0,0,0,0.7)]" },
+  ...Object.fromEntries(dialogs.flatMap((name) => [[`as-${name}-content`, motion("rise")], [`as-${name}-overlay`, motion("fade")]])),
 });
 
 export default defineConfig({
@@ -59,4 +73,15 @@ export default defineConfig({
     },
   }),
   shortcuts: [vunorShortcuts(mergeVunorShortcuts([allShortcuts, app]))],
+  preflights: [
+    {
+      getCSS: () => `
+        @keyframes app-pop-in { from { opacity: 0; scale: 0.96; } }
+        @keyframes app-pop-out { to { opacity: 0; scale: 0.96; } }
+        @keyframes app-rise-in { from { opacity: 0; translate: 0 8px; } }
+        @keyframes app-rise-out { to { opacity: 0; translate: 0 8px; } }
+        @keyframes app-fade-in { from { opacity: 0; } }
+        @keyframes app-fade-out { to { opacity: 0; } }`,
+    },
+  ],
 });
