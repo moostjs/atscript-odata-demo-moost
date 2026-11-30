@@ -13,8 +13,5 @@ export default defineConfig(({ mode }) => {
   Object.assign(process.env, loadEnv(mode, process.cwd(), "ODATA_"));
   return {
     plugins: [atscript(), uno(), vue(), moostVite({ entry: "/src/server/main.ts", middleware: true, prefix: "/api" })],
-    // The server bundles its dependencies, except the Atscript compiler that Atscript DB imports: it loads a native
-    // module, which only resolves from node_modules.
-    ssr: { external: ["@atscript/core"] },
   };
 });
