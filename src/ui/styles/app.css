@@ -54,9 +54,9 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .roast { display: inline-flex; gap: 3px; }
 .roast b { width: 7px; height: 7px; border-radius: 50%; }
 
-/* Order status: a pill with its name, never colour alone */
-.pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px 0 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+/* Order status and cup grade: a pill with its name, never colour alone */
+:is(.pill, .grade) { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px 0 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+:is(.pill, .grade)::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
 /* The order page, centred at most 1200 px wide: the header card with its actions and figures across it, then the
    items and, beside them in a 360 px column, the details form. The columns follow the page's own width, which the item
@@ -89,6 +89,35 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .sheet-form { flex: 1; overflow: auto; padding: 8px 16px 0; display: flex; flex-direction: column; }
 .sheet-ft { position: sticky; bottom: 0; margin: auto -16px 0; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px 12px; border-top-width: 1px; }
 .stamp { flex-basis: 100%; font-size: 12px; }
+
+/* The custom form fields (components/forms/). Controls take vunor's fingertip sizes, 44 px on a touch screen.
+   The switch's field is a settings row: its label, then the switch at the right end */
+.as-default-field.switch-field { flex-flow: row wrap; align-items: center; column-gap: 12px; }
+.switch-field > .as-field-header-row { flex: 1; }
+.switch-field > :not(.as-field-header-row, .as-field-input-row) { flex-basis: 100%; }
+.switch { flex: none; width: 42px; height: 24px; padding: 2px; border-radius: 999px; transition: background-color 150ms; }
+.switch > span { display: block; width: 20px; height: 20px; border-radius: 50%; transition: translate 150ms; }
+.switch[aria-checked="true"] > span { translate: 18px 0; }
+/* The roast scale: five segments, then the chosen roast's name, which goes under them where they would get narrower
+   than a fingertip */
+.roast-scale { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.roast-steps { flex: 1 1 calc(5 * var(--v-fingertip-xs) + 16px); display: flex; gap: 4px; }
+.roast-steps > button { flex: 1; height: var(--v-fingertip-xs); border-radius: 6px; }
+.roast-steps > [aria-checked="true"] { box-shadow: inset 0 0 0 2px rgb(var(--current-bg)), 0 0 0 1px rgb(var(--current-hl) / 0.9); }
+.roast-name { flex: none; min-width: 8.4em; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Tasting notes: chips and the input after them in one box that wraps */
+.chips.as-input-shell { height: auto; min-height: var(--v-fingertip-m); flex-wrap: wrap; gap: 4px; padding: 4px; }
+.chip { display: inline-flex; align-items: center; height: var(--v-fingertip-xs); padding-left: 10px; border-radius: 999px; font-size: 13px; font-weight: 520; white-space: nowrap; }
+.chip button { display: inline-grid; place-items: center; width: var(--v-fingertip-xs); height: 100%; border-radius: 999px; opacity: 0.7; }
+.chips input { flex: 1 0 5em; height: var(--v-fingertip-xs) !important; padding-inline: 6px !important; }
+/* The cup score's grade keeps its width beside the input */
+.grade { flex: none; }
+/* The quantity: −, the kg, +, and the line under them */
+.stepper { display: flex; gap: 6px; }
+.stepper input { min-width: 0; text-align: center; font-variant-numeric: tabular-nums; }
+.stepper .btn { flex: none; border-width: 1px; }
+.stepper .btn > span { font-size: 18px; font-weight: 500; }
+.line-total { font-size: 12.5px; font-variant-numeric: tabular-nums; }
 
 /* Overview: single-series bars in violet; the current month in amber, labelled */
 .ov { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }

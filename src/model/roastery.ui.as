@@ -1,5 +1,5 @@
 // The app's UI hints over the generated types: column widths, the column that fills a wide table, the form grid,
-// hidden fields and custom cells.
+// hidden fields, custom cells and custom form fields (components/forms/, registered in RecordForm.vue).
 // The blocks change the generated types in place; src/odata.ts imports this file once, before the types are used.
 // https://odata.atscript.dev/guide/generating-models#enrich-the-generated-types
 import { Cafe, Coffee, Order, OrderItem } from '../generated/roastery'
@@ -15,6 +15,11 @@ annotate Coffee {
     @ui.table.fill
     ID
 
+    // The form shows these five first, so the cup score sits beside the process and the roast scale has a row
+    @ui.form.order 1
+    name
+
+    @ui.form.order 2
     @ui.form.grid.colSpan 'half', 'half'
     @ui.table.width '15ch'
     origin_code
@@ -22,6 +27,7 @@ annotate Coffee {
     @ui.form.hidden
     originName
 
+    @ui.form.order 3
     @ui.form.grid.colSpan 'half', 'half'
     @ui.table.width '15ch'
     region_code
@@ -29,23 +35,29 @@ annotate Coffee {
     @ui.form.hidden
     regionName
 
-    @ui.form.grid.colSpan 'third', 'third'
+    @ui.form.order 4
+    @ui.form.grid.colSpan 'half', 'half'
     @ui.table.width '11ch'
     process_code
 
     @ui.form.hidden
     processName
 
+    // A new coffee's form starts at the service's defaults (DefaultValue in its $metadata), which the generated
+    // types do not carry: roast 3 here, on sale below; no stock and no notes are the form's own empty values
+    @meta.default '3'
+    @ui.form.component 'roast-scale'
     @ui.table.component 'roast'
-    @ui.form.grid.colSpan 'third', 'third'
     @ui.table.width '9ch'
     roastLevel
 
-    @ui.form.grid.colSpan 'third', 'third'
+    @ui.form.order 5
+    @ui.form.component 'cup-score'
+    @ui.form.grid.colSpan 'half', 'half'
     @ui.table.width '13ch'
     score
 
-    @ui.type 'textarea'
+    @ui.form.component 'tags'
     notes
 
     @ui.form.grid.colSpan 'half', 'half'
@@ -62,6 +74,8 @@ annotate Coffee {
     @ui.table.width '13ch'
     stockKg
 
+    @meta.default 'true'
+    @ui.form.component 'switch'
     active
 
     @ui.form.hidden
@@ -134,6 +148,7 @@ annotate OrderItem {
     @ui.table.fill
     coffee_ID
 
+    @ui.form.component 'quantity'
     @ui.form.grid.colSpan 'half', 'half'
     @ui.table.width '15ch'
     quantityKg

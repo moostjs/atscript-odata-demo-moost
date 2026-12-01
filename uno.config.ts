@@ -48,8 +48,25 @@ const app = defineShortcuts({
   best: { "[&_a]:before:": "scope-primary text-current-hl", "[&_small]:": "text-current/60", [whenCanHover]: { "[&_a:hover_b]:": "scope-primary text-current-hl" } },
   bars: { "[&_.bar]:": "scope-primary bg-current-hl" },
 
+  // The custom form fields (components/forms/): the roast scale in the roast dots' colours, the switch, the chips
+  // and the cup grade, a pill like the order statuses
+  "roast-scale": { "[&_[role=radio]]:": "scope-secondary bg-scope-color-500/25", "[&_[role=radio].on]:": "bg-scope-color-500" },
+  switch: { "": "scope-grey bg-scope-color-300 dark:bg-scope-color-700", "[&:is([aria-checked=true])]:": "scope-primary !bg-scope-color-600", "[&>span]:": "bg-scope-light-0 shadow-sm" },
+  chips: { "[&_.chip]:": "scope-grey surface-100" },
+  grade: { "": "scope-grey surface-100", "[&[data-grade=good]]:": "scope-secondary", "[&[data-grade=excellent]]:": "scope-primary", "[&[data-grade=outstanding]]:": "scope-good" },
+  "line-total": "text-current/60",
+
   // Atscript UI's own hooks, overridden as the docs say: one variant key each, `!` to win over the baked utility
   "as-cell-number": "!font-inherit",
+  // A changed field: no left rail, its label in the primary highlight and a Changed pill after it, styled as the
+  // status pills (the root already has `scope-primary` then; the label's own ::after is the required " *").
+  // https://ui.atscript.dev/forms/change-tracking#the-default-marker-and-how-to-restyle-it
+  "as-default-field": {
+    "[&:is([data-dirty])]:before:": "!hidden",
+    "[&:is([data-dirty])_.as-field-label]:": "text-current-hl",
+    "[&:is([data-dirty])_.as-field-header-content]:after:":
+      "content-['Changed'] surface-100 inline-flex items-center h-[18px] px-[7px] rounded-full text-[11px] font-600 leading-none tracking-[0.01em]",
+  },
   "as-table": { "[&_:is(th,td):not(.as-td-select)]:": "!px-[8px]" },
   "as-filter-field": "!min-w-0 !max-w-[20em]",
   "as-filter-field-search": { "": "!w-[4em] !min-w-[4em] transition-[width] duration-150", "[.as-filter-field:focus-within_&]:": "!w-[7.5em]", "[&[placeholder]]:": "!w-[7.5em]" },

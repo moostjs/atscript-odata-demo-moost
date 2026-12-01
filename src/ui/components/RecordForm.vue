@@ -12,6 +12,11 @@ import { onKeyStroke } from "@vueuse/core";
 import { computed, ref, shallowRef } from "vue";
 
 import { errorText, toast } from "../lib/toasts";
+import CupScore from "./forms/CupScore.vue";
+import QuantityStepper from "./forms/QuantityStepper.vue";
+import RoastScale from "./forms/RoastScale.vue";
+import SwitchField from "./forms/SwitchField.vue";
+import TagsField from "./forms/TagsField.vue";
 
 type Row = Record<string, unknown>;
 const props = defineProps<{ url: string; id: string; item: string; name: string; sheet?: boolean; preset?: Row }>();
@@ -22,6 +27,9 @@ const entry = getMetaEntry(props.url); // the set's client, /meta and type, load
 const table = useTableContextOptional(); // the table the form sits in: its confirm dialog asks before a delete
 const client = entry.client;
 const types = createDefaultTypes();
+// The app's own field components, by the names `@ui.form.component` gives fields in src/model/roastery.ui.as.
+// https://ui.atscript.dev/forms/customization#level-2-per-field-named-component
+const components = { switch: SwitchField, "roast-scale": RoastScale, tags: TagsField, "cup-score": CupScore, quantity: QuantityStepper };
 const creating = props.id === "new";
 const key: Row = {};
 const meta = shallowRef<MetaResponse>();
@@ -128,7 +136,7 @@ async function refused(error: unknown) {
     </header>
     <h2 class="sheet-title"><slot v-if="form" name="art" :row="form.formData.value" />{{ sheet ? title : "Details" }}</h2>
     <p v-if="notice" class="notice" role="status">{{ notice }}</p>
-    <AsForm v-if="form" ref="asForm" class="sheet-form" :def="form.def" :form-data="form.formData" :types :errors track-changes hide-root-title @submit="save">
+    <AsForm v-if="form" ref="asForm" class="sheet-form" :def="form.def" :form-data="form.formData" :types :components :errors track-changes hide-root-title @submit="save">
       <template #form.submit>
         <footer class="sheet-ft">
           <p v-if="stamp" class="stamp">{{ stamp }}</p>

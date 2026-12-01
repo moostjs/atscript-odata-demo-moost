@@ -28,6 +28,9 @@ const details = ref<InstanceType<typeof RecordForm>>();
 const order = shallowRef<Partial<roastery.Order>>();
 const item = computed(() => route.query.item as string | undefined);
 const ofOrder = computed(() => ({ order_ID: Number(props.id) }));
+// A new item starts in its order's currency, which its form shows on the price and the line total (the service sets it):
+// the item's sheet opens once the order is read
+const newItem = computed(() => ({ ...ofOrder.value, currency_code: order.value?.currency_code }));
 
 const money = (value?: decimal) => formatDecimalForDisplay({ value, currency: order.value?.currency_code }); // as the table's cells
 const day = (value: unknown) => (value ? new Date(String(value)).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "—");
@@ -76,14 +79,14 @@ function itemSaved(query: (opts: { silent: boolean }) => unknown, id?: unknown) 
         </div>
       </div>
       <RecordForm
-        v-if="item"
+        v-if="item && order"
         :key="item"
         sheet
         :url="items"
         :id="item"
         item="item"
         name="coffeeName"
-        :preset="ofOrder"
+        :preset="newItem"
         @close="closeItem"
         @saved="(created) => itemSaved(query, created)"
       />
