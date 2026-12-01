@@ -66,7 +66,7 @@ export interface Coffee {
     processName?: string
 
     @meta.label 'Roast'
-    roastLevel?: number.int.int32
+    roastLevel: number.int.int32
 
     @meta.label 'Cup score'
     @db.column.precision 3, 1
@@ -74,7 +74,7 @@ export interface Coffee {
 
     @meta.label 'Tasting notes'
     @expect.maxLength 120
-    notes?: string
+    notes: string
 
     @meta.label 'Price per kg'
     @db.column.precision 9, 2
@@ -96,10 +96,10 @@ export interface Coffee {
     currency_code?: string
 
     @meta.label 'Stock (kg)'
-    stockKg?: number.int.int32
+    stockKg: number.int.int32
 
     @meta.label 'On sale'
-    active?: boolean
+    active: boolean
 
     @meta.label 'Changed at'
     @meta.readonly
@@ -144,7 +144,7 @@ export interface Cafe {
 
     @meta.label 'City'
     @expect.maxLength 40
-    city?: string
+    city: string
 
     @meta.label 'E-mail'
     @expect.maxLength 80
@@ -204,7 +204,7 @@ export interface Order {
 
     @meta.label 'Ship-to city'
     @expect.maxLength 40
-    city?: string
+    city: string
 
     @meta.label 'Ordered on'
     @expect.pattern '^\d{4}-\d{2}-\d{2}$', '', 'Invalid date (expected YYYY-MM-DD).'
@@ -249,7 +249,7 @@ export interface Order {
 
     @meta.label 'Note'
     @expect.maxLength 200
-    note?: string
+    note: string
 
     @meta.label 'Can be confirmed'
     @meta.readonly
