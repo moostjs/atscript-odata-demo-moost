@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The shell: header, the routed screen, toasts, the form dialog and a note on the sample data.
+// The shell: header, the routed screen, toasts, the form dialog, and a footer with a note on the sample data.
 import VuAppToasts from "vunor/AppToasts";
 
 import AppHeader from "./components/AppHeader.vue";
@@ -19,5 +19,8 @@ import { service } from "./lib/service";
   </main>
   <VuAppToasts v-if="!service.down" />
   <FormDialog />
-  <footer class="ftr">Sample data, shared with everyone and reset every 30 minutes.</footer>
+  <footer class="ftr">
+    <span>Sample data, shared with everyone and reset every 30 minutes.</span>
+    <a href="https://odata.atscript.dev" target="_blank" rel="noopener">Powered by <b>Atscript OData</b></a>
+  </footer>
 </template>

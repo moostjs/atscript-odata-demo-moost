@@ -24,7 +24,7 @@ const app = defineShortcuts({
   "sheet-ft": "bg-current",
   stamp: "text-current/60",
   notice: "scope-warn surface-100",
-  ftr: "text-current/60",
+  ftr: { "": "text-current/60", [whenCanHover]: { "[&_a:hover]:": "scope-primary text-current-hl" } },
   "toast-root": { "": "layer-0 shadow-popup", "[&.good]:": "current-hl-good-500", "[&.bad]:": "current-hl-error-500", "[&.calm]:": "current-hl-warn-500" },
 
   // Lists, records and the order page
@@ -76,7 +76,9 @@ const app = defineShortcuts({
 
   // Popups (Atscript UI's menus, popovers and dropdowns, and the toolbar's) grow from their trigger
   "popup-card": { "": "origin-[var(--reka-popper-transform-origin)]", ...motion("pop") },
-  ...Object.fromEntries(dialogs.flatMap((name) => [[`as-${name}-content`, motion("rise")], [`as-${name}-overlay`, motion("fade")]])),
+  // Dialogs rise over a dimmed page: espresso in light; in dark, black over the espresso page (the dialogs are its
+  // darkest layer already). Atscript UI's overlay is black at 30 %: `!` beats it
+  ...Object.fromEntries(dialogs.flatMap((name) => [[`as-${name}-content`, motion("rise")], [`as-${name}-overlay`, { "": "!bg-neutral-dark-0/58 dark:!bg-black/68", ...motion("fade") }]])),
 });
 
 export default defineConfig({

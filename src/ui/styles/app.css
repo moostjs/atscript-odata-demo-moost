@@ -160,9 +160,11 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .about-dialog .powered { font-size: 16px; font-weight: 600; }
 .about-dialog .note { font-size: 12.5px; }
 
-/* Toasts (vunor's, in the toast's tone) and the footer */
+/* Toasts (vunor's, in the toast's tone), and the footer: the note, then Powered by on its right, or under it where the
+   row is too narrow */
 .toast-root { white-space: pre-line; border-left: 4px solid rgb(var(--current-hl)); }
-.ftr { padding: 14px 24px 18px; border-top-width: 1px; font-size: 12.5px; }
+.ftr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding: 14px 24px 18px; border-top-width: 1px; font-size: 12.5px; }
+.ftr b { font-weight: 600; }
 
 /* Narrower: the nav on a row of its own; the sheet over the screen; on phones, one column */
 @media (max-width: 1150px) {
@@ -210,6 +212,7 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 @media (pointer: coarse) {
   input, select, textarea { font-size: 16px; }
   nav.main a, .more-filters, .crumbs a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+  .ftr a { padding-block: 13px; }
   .brand { min-height: 44px; }
   .selcount { height: 44px; }
   .selcount button { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
