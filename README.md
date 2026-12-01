@@ -23,26 +23,6 @@ Open the URL Vite prints. Vite serves the page and runs the Moost server in the 
 uses the public service at `https://demo.odata.atscript.dev/odata/v4/roastery`. Everyone shares its data, and it
 resets every 30 minutes.
 
-## Use a local service
-
-Run [the Roastery service](https://github.com/moostjs/atscript-odata-demo-service) on your machine, then point the
-server at it:
-
-```sh
-ODATA_URL=http://localhost:4010/odata/v4/roastery pnpm dev
-```
-
-Or put the settings in `.env.local`:
-
-```sh
-ODATA_URL=http://localhost:4010/odata/v4/roastery
-# the server's credentials for your own service; the Roastery service needs none
-ODATA_USER=
-ODATA_PASSWORD=
-```
-
-It is the same service, so nothing is regenerated.
-
 ## What's where
 
 | Path | Written by | What |
@@ -85,7 +65,15 @@ bases from it. Commit the changes.
 ## Your own service
 
 1. Put its URL in the `generate` script of `package.json` and run `pnpm generate`.
-2. Set `ODATA_URL` to it, and `ODATA_USER` and `ODATA_PASSWORD` to the server's credentials.
+2. Set `ODATA_URL` to it, and `ODATA_USER` and `ODATA_PASSWORD` to the server's credentials, in the shell or in
+   `.env.local`:
+
+   ```sh
+   ODATA_URL=https://my-sap-host/sap/opu/odata/sap/ZMY_SERVICE_SRV/
+   ODATA_USER=
+   ODATA_PASSWORD=
+   ```
+
 3. List the entity sets the server writes in `writable` of `atscript.config.ts`, and declare their controllers in
    `src/server/controllers.ts`.
 4. Write your own `annotate` blocks and screens for its types: these screens are for the Roastery's.
