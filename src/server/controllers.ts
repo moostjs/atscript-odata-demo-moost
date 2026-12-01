@@ -1,30 +1,29 @@
-// One controller per entity set the page writes, each serving Atscript DB's REST endpoints at /api/roastery/<set>.
-// The generated bases add the service's bound actions (Retire, Ship, …) as db actions; the code lists the forms and
-// filters pick from get read-only controllers in main.ts. https://odata.atscript.dev/guide/server,
-// https://odata.atscript.dev/guide/operations#the-controllers-module
-import { DbDecorations, TableController, type TDbDecorateContext } from "@atscript/moost-db";
+// One controller per entity set the page writes, each serving Atscript DB's REST endpoints at /api/roastery/<set>
+// (Coffees at /api/roastery/CoffeeRows, its view). The generated bases add the service's bound actions (Retire,
+// Ship, …) as db actions; the code lists the forms and filters pick from get read-only controllers in main.ts.
+// https://odata.atscript.dev/guide/server, https://odata.atscript.dev/guide/operations#the-controllers-module
+import { TableController, type TDbComputeHostContext } from "@atscript/moost-db";
 import { ODataTableController } from "@atscript/moost-odata";
 import { Controller, Inherit } from "moost";
 
 import * as roastery from "../generated/roastery.as";
 import { CoffeesBase, OrdersBase, RoasteryOperationsBase } from "../generated/roastery.controllers.gen";
-import { CoffeeSales } from "../model/coffee-sales.as";
+import { CoffeeRow } from "../model/coffee-row.as";
 import { space } from "./space";
 
-/** Coffees, plus Ordered, a column the service doesn't have: the kg of every order's items, summed per coffee by one
- *  aggregate() on OrderItems per page of rows. https://odata.atscript.dev/guide/server */
-@TableController(roastery.Coffee, "api/roastery/Coffees")
-@DbDecorations(CoffeeSales, { requires: { orderedKg: ["ID"] } })
+/** Coffees as the page reads them (CoffeeRow): reads through the view, writes to the Coffees entity set.
+ *  https://odata.atscript.dev/guide/server#computed-columns */
+@TableController(CoffeeRow, "api/roastery/CoffeeRows")
 export class CoffeesController extends CoffeesBase {
-  // `requires` reads each row's ID whenever orderedKg is asked for
-  protected override async decorateRows(rows: Pick<roastery.Coffee & CoffeeSales, "ID" | "orderedKg">[], ctx: TDbDecorateContext) {
-    if (!ctx.decorations.has("orderedKg") || rows.length === 0) return;
-    const ordered = await space.getTable(roastery.OrderItem).aggregate({
-      filter: { coffee_ID: { $in: rows.map((row) => row.ID) } },
+  // Sold: one aggregate() on OrderItems per page of rows. The browser app fills it with the same body (src/odata.ts).
+  protected override async computeHost(rows: Partial<CoffeeRow>[], ctx: TDbComputeHostContext<CoffeeRow>) {
+    if (!ctx.fields.has("soldKg") || rows.length === 0) return;
+    const sold = await space.getTable(roastery.OrderItem).aggregate({
+      filter: { coffee_ID: { $in: rows.map((row) => row.ID!) }, order: { $some: { status_code: { $ne: "X" } } } },
       controls: { $groupBy: ["coffee_ID"], $select: ["coffee_ID", { $fn: "sum", $field: "quantityKg", $as: "kg" }] },
     });
-    const kg = new Map(ordered.map((group) => [group.coffee_ID, Number(group.kg)])); // the server's aggregate() rows are untyped
-    for (const row of rows) row.orderedKg = kg.get(row.ID) ?? 0;
+    const kg = new Map(sold.map((group) => [group.coffee_ID, Number(group.kg)])); // the server's aggregate() rows are untyped
+    for (const row of rows) row.soldKg = kg.get(row.ID!) ?? 0;
   }
 }
 

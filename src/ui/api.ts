@@ -10,8 +10,9 @@ import { serviceFetch } from "./lib/service";
 
 setDefaultClientFactory((url, options) => new Client(url, { ...options, fetch: serviceFetch }));
 
-/** An entity set's URL, from its type's @db.table: its controller on the server (src/server/controllers.ts). */
-export const urlOf = (type: TAtscriptAnnotatedType) => `/api/roastery/${type.metadata.get("db.table")}`;
+/** An entity set's or a view's URL, from its type's @db.table or @db.view: its controller on the server
+ *  (src/server/controllers.ts). */
+export const urlOf = (type: TAtscriptAnnotatedType) => `/api/roastery/${type.metadata.get("db.table") ?? type.metadata.get("db.view")}`;
 
 /** An entity set's client, typed by its type: filters, fields, rows and aggregates are checked against it. */
 export const client = <T extends TAtscriptAnnotatedType>(type: T) => getDefaultClientFactory()<T>(urlOf(type));

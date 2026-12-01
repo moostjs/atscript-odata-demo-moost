@@ -6,6 +6,7 @@ import { shallowRef } from "vue";
 
 import * as roastery from "../../generated/roastery.as";
 import { ops } from "../../generated/roastery.model.gen";
+import { CoffeeRow } from "../../model/coffee-row.as";
 import { client, roasteryOps } from "../api";
 import LabelArt from "../components/LabelArt.vue";
 import { errorText } from "../lib/toasts";
@@ -28,7 +29,7 @@ const overview = Promise.all([
     filter: { status_code: { $ne: "X" }, orderMonth: { $gte: sixMonths[0] } },
     controls: { $groupBy: ["orderMonth", "currency_code"], $select: ["orderMonth", "currency_code", { $fn: "sum", $field: "total", $as: "revenue" }] },
   }),
-  client(roastery.Coffee).aggregate({
+  client(CoffeeRow).aggregate({ // the server serves Coffees through their view (src/server/controllers.ts)
     filter: { active: true },
     controls: { $groupBy: ["origin_code", "originName"], $select: ["origin_code", "originName", { $fn: "sum", $field: "stockKg", $as: "kg" }] },
   }),

@@ -18,20 +18,20 @@
     "check": "asc -f dts && vue-tsc --noEmit"
   },
   "dependencies": {
-    "@aooth/auth": "0.2.39",
-    "@aooth/auth-moost": "0.2.39",
-    "@atscript/core": "0.2.28",
-    "@atscript/db": "0.1.204",
-    "@atscript/db-client": "0.1.204",
-    "@atscript/db-odata": "0.0.4",
-    "@atscript/moost-db": "0.1.204",
-    "@atscript/moost-odata": "0.0.4",
-    "@atscript/odata": "0.0.4",
-    "@atscript/typescript": "0.2.28",
-    "@atscript/ui": "0.1.202",
-    "@atscript/ui-styles": "0.1.202",
-    "@atscript/vue-form": "0.1.202",
-    "@atscript/vue-table": "0.1.202",
+    "@aooth/auth": "0.2.40",
+    "@aooth/auth-moost": "0.2.40",
+    "@atscript/core": "0.2.29",
+    "@atscript/db": "0.1.206",
+    "@atscript/db-client": "0.1.206",
+    "@atscript/db-odata": "0.0.5",
+    "@atscript/moost-db": "0.1.206",
+    "@atscript/moost-odata": "0.0.5",
+    "@atscript/odata": "0.0.5",
+    "@atscript/typescript": "0.2.29",
+    "@atscript/ui": "0.1.203",
+    "@atscript/ui-styles": "0.1.203",
+    "@atscript/vue-form": "0.1.203",
+    "@atscript/vue-table": "0.1.203",
     "@fontsource-variable/inter": "^5.2.0",
     "@moostjs/event-http": "0.7.13",
     "@moostjs/vite": "0.7.13",
@@ -43,7 +43,7 @@
     "reka-ui": "^2.9.8",
     "vue": "^3.5.0",
     "vue-router": "^4.6.0",
-    "vunor": "0.5.0"
+    "vunor": "0.5.1"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
@@ -52,7 +52,7 @@
     "@vitejs/plugin-vue": "^6.0.0",
     "typescript": "~5.9.0",
     "unocss": "^66.7.0",
-    "unplugin-atscript": "0.2.28",
+    "unplugin-atscript": "0.2.29",
     "vite": "^8.0.0",
     "vue-tsc": "^3.2.0"
   }
