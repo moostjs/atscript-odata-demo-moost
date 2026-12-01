@@ -119,14 +119,24 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .stepper .btn > span { font-size: 18px; font-weight: 500; }
 .line-total { font-size: 12.5px; font-variant-numeric: tabular-nums; }
 
-/* Overview, centred at most 1320 px wide. Its banner: the whole roaster on its own paper, the image as tall as the
-   banner and anchored right, its paper running on to the left; on a phone, a shorter crop with the roaster small at
-   the bottom right, under the greeting. Then single-series bars in caramel, the current month in amber, labelled */
+/* Overview, centred at most 1320 px wide. Its banner (components/HeroBanner.vue): the whole roaster on its own paper,
+   the image as tall as the banner and anchored right, its paper running on to the left; the text in a column clear of
+   the roaster. Below 720 px, the paper alone and the text across. Then single-series bars in caramel, the current
+   month in amber, labelled */
 .page.overview { width: 100%; max-width: 1320px; margin-inline: auto; }
-.banner { height: clamp(220px, 20vw, 300px); margin-bottom: 16px; padding: 0 clamp(20px, 3vw, 40px); display: flex; flex-direction: column; justify-content: center; gap: 12px; background-image: url(/brand/roaster.webp); background-position: right center; background-size: auto 100%; background-repeat: no-repeat; }
-.banner h1 { font: 800 clamp(38px, 4.4vw, 62px)/0.92 var(--display); letter-spacing: 0.01em; text-transform: uppercase; }
-.banner p { min-height: 1.45em; font-size: 15px; font-weight: 500; }
-@media (max-width: 559px) { .banner { height: 260px; justify-content: flex-start; padding: 20px; background-image: url(/brand/roaster-narrow.webp); } }
+.banner { min-height: clamp(220px, 20vw, 300px); margin-bottom: 16px; padding: 26px clamp(20px, 3vw, 40px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px; background-image: url(/brand/roaster.webp); background-position: right center; background-size: auto 100%; background-repeat: no-repeat; }
+.banner > * { max-width: min(36rem, 60%); }
+.banner .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.banner h2 { font: 800 clamp(34px, 3.6vw, 50px)/0.95 var(--display); letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; }
+.slides { display: grid; font-size: 15px; }
+.slides > p { grid-area: 1 / 1; visibility: hidden; }
+.slides > .on { visibility: visible; }
+.slides b { display: block; margin-bottom: 2px; } /* the title on its own line */
+@media (prefers-reduced-motion: no-preference) { .slides > .on { animation: app-rise-in 400ms ease-out; } }
+.hero-ft { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 4px; }
+.dots { display: flex; }
+.dots button { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
+.dots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; transition: background-color 150ms; }
 .ov { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
 .ov .wide { grid-column: 1 / -1; }
 .ov-card { padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 12px; }
@@ -185,6 +195,8 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
   /* The order: its title a size down, so the status fits beside it; its actions on a row of their own under them;
      its figures two by two; its items table in the list tables' 13 px, so its three columns fit */
   .order-top h1 { font-size: 32px; }
+  .banner { min-height: 0; padding: 18px 20px; gap: 8px; background-position: left center; }
+  .banner > * { max-width: none; }
   .order-hd .actionbar { flex-basis: 100%; margin: 0 0 4px; flex-wrap: wrap; }
   .order-hd .actionbar:empty { display: none; }
   .figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -211,7 +223,7 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 @media (pointer: coarse) { html:root { --v-fingertip: 44px; --v-fingertip-half: 22px; --v-fingertip-xs: 44px; --v-fingertip-s: 44px; --v-fingertip-m: 44px } }
 @media (pointer: coarse) {
   input, select, textarea { font-size: 16px; }
-  nav.main a, .more-filters, .crumbs a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+  nav.main a, .more-filters, .crumbs a, .dots button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
   .ftr a { padding-block: 13px; }
   .brand { min-height: 44px; }
   .selcount { height: 44px; }

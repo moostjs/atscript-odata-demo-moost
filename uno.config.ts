@@ -15,9 +15,18 @@ const dialogs = ["action-form", "config-dialog", "confirm-dialog", "filter-dialo
 
 const app = defineShortcuts({
   // The shell: panels are `layer-0` on the `layer-1` page. The header and Overview's banner carry `dark` in their
-  // templates: vunor's dark layers apply inside them in both themes, an espresso band
+  // templates: vunor's dark layers apply inside them in both themes, an espresso band. The banner's headline is crema,
+  // as the wordmark, its eyebrow and slide titles crema amber, its current dot too
   hdr: { "": "layer-0", "[&_.c8-flat-selected]:": "text-current-hl" }, // the screen's link in light caramel
-  banner: { "": "layer-0 scope-warn", "[&_h1]:": "text-scope-color-100", "[&_p]:": "text-current-hl" }, // crema, as the wordmark
+  banner: {
+    "": "layer-0 scope-warn",
+    "[&_h2]:": "text-scope-color-100",
+    "[&_:is(.eyebrow,.slides_b)]:": "text-current-hl",
+    "[&_.slides]:": "text-current/80",
+    "[&_.dots_button]:before:": "bg-scope-color-100/35",
+    "[&_.dots_.on]:before:": "bg-current-hl",
+    [whenCanHover]: { "[&_.dots_button:not(.on):hover]:before:": "bg-scope-color-100/70" },
+  },
   "page-hd": "[&_:is(p,.count)]:text-current/60",
   sheet: { "": "layer-0", "lt-lg:": "shadow-popup" }, // below 1024 px the sheet lies over the screen
   "sheet-hd": "[&_.kind]:text-current/60",
