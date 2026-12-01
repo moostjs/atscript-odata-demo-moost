@@ -120,17 +120,18 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .line-total { font-size: 12.5px; font-variant-numeric: tabular-nums; }
 
 /* Overview, centred at most 1320 px wide. Its banner (components/HeroBanner.vue): the Atscript latte on the right, on
-   the roastery's paper (a tile as tall as the banner); the text in a column clear of the cup. Below 720 px, the paper
-   alone and the text across. Then single-series bars in caramel, the current month in amber, labelled */
+   the roastery's paper (a tile as tall as the banner); the text in a column clear of the cup, each slide's title the
+   headline. Below 720 px, the paper alone, the text across, the titles smaller. Then single-series bars in caramel, the
+   current month in amber, labelled */
 .page.overview { width: 100%; max-width: 1320px; margin-inline: auto; }
 .banner { min-height: clamp(220px, 20vw, 300px); margin-bottom: 16px; padding: 26px clamp(20px, 3vw, 40px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px; background-image: url(/brand/latte-cup.webp), url(/brand/paper.webp); background-position: right clamp(12px, 4vw, 64px) center, 0 0; background-size: clamp(180px, 18vw, 256px) auto, auto 100%; background-repeat: no-repeat, repeat-x; }
 .banner > * { max-width: min(36rem, 60%); }
 .banner .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
-.banner h2 { font: 800 clamp(34px, 3.6vw, 50px)/0.95 var(--display); letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; }
-.slides { display: grid; font-size: 15px; }
-.slides > p { grid-area: 1 / 1; visibility: hidden; }
+.slides { display: grid; }
+.slides > div { grid-area: 1 / 1; visibility: hidden; }
 .slides > .on { visibility: visible; }
-.slides b { display: block; margin-bottom: 2px; } /* the title on its own line */
+.slides h2 { margin-bottom: 10px; font: 800 clamp(30px, 3.4vw, 48px)/0.95 var(--display); letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; }
+.slides p { font-size: 16px; }
 @media (prefers-reduced-motion: no-preference) { .slides > .on { animation: app-rise-in 400ms ease-out; } }
 .hero-ft { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 4px; }
 .dots { display: flex; }
@@ -196,6 +197,8 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
   .order-top h1 { font-size: 32px; }
   .banner { min-height: 0; padding: 18px 20px; gap: 8px; background-image: none, url(/brand/paper.webp); }
   .banner > * { max-width: none; }
+  .slides h2 { font-size: 27px; }
+  .slides p { font-size: 15px; }
   .order-hd .actionbar { flex-basis: 100%; margin: 0 0 4px; flex-wrap: wrap; }
   .order-hd .actionbar:empty { display: none; }
   .figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -5,10 +5,10 @@ import { useDocumentVisibility, useElementHover, useFocusWithin, useIntervalFn, 
 import { ref, watchEffect } from "vue";
 
 const slides = [
-  ["Typed from $metadata", "Models, value helps and operations are generated from the service, and every filter, select and aggregate is checked as you type."],
-  ["Screens from annotations", "Labels, value helps and field rules come from the service's annotations; Atscript UI turns them into tables, filters and forms."],
-  ["In the browser or on your server", "Call the service from the page, or put a Moost server in front with your own rules and columns. The same API either way."],
-  ["The look is yours", "One palette, your fonts, your fields. This app is Atscript UI's components in a brand of its own."],
+  ["Typed from $metadata", "Models, value helps and operations are generated from the service. Every filter, select and aggregate is checked as you type."],
+  ["Screens from annotations", "Labels, value helps and field rules come from the service's annotations. Atscript UI turns them into tables, filters and forms."],
+  ["Customize any field", "Put your own component on a form field or a table cell; the rest stays generated. This app's look is a palette, two fonts and a few images."],
+  ["Browser or server", "Call the service from the page, or put a Moost server in front with your own users and rules. Your screens stay the same."],
   ["OData v2 and v4", "Batches, version tokens, actions and messages by field, with nothing to change on the service."],
 ];
 const at = ref(0);
@@ -26,12 +26,13 @@ const choose = (i: number) => ((at.value = i), (chosen.value = true));
 <template>
   <section ref="hero" class="card banner dark" aria-roledescription="carousel" aria-label="Why Atscript OData">
     <p class="eyebrow">Atscript OData</p>
-    <h2>Keep your OData. Own your app.</h2>
-    <!-- every slide in one grid cell, the current one visible: the area is as tall as the longest at any width -->
+    <!-- every slide in one grid cell, the current one visible: the area is as tall as the longest at any width. Each
+         slide's title is the banner's headline -->
     <div class="slides" :aria-live="chosen ? 'polite' : 'off'">
-      <p v-for="([title, text], i) in slides" :key="title" role="group" aria-roledescription="slide" :aria-label="`${i + 1} of ${slides.length}`" :class="{ on: i === at }">
-        <b>{{ title }}</b> {{ text }}
-      </p>
+      <div v-for="([title, text], i) in slides" :key="title" role="group" aria-roledescription="slide" :aria-label="`${i + 1} of ${slides.length}`" :class="{ on: i === at }">
+        <h2>{{ title }}</h2>
+        <p>{{ text }}</p>
+      </div>
     </div>
     <div class="hero-ft">
       <span class="dots">

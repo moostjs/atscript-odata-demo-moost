@@ -15,14 +15,14 @@ const dialogs = ["action-form", "config-dialog", "confirm-dialog", "filter-dialo
 
 const app = defineShortcuts({
   // The shell: panels are `layer-0` on the `layer-1` page. The header and Overview's banner carry `dark` in their
-  // templates: vunor's dark layers apply inside them in both themes, an espresso band. The banner's headline is crema,
-  // as the wordmark, its eyebrow and slide titles crema amber, its current dot too. The screen's link in the header is
-  // vunor's own `c8-flat-selected`, in light caramel there
+  // templates: vunor's dark layers apply inside them in both themes, an espresso band. The banner's headline (each
+  // slide's title) is crema, as the wordmark; its eyebrow crema amber, its current dot too. The screen's link in the
+  // header is vunor's own `c8-flat-selected`, in light caramel there
   hdr: "layer-0",
   banner: {
     "": "layer-0 scope-warn",
     "[&_h2]:": "text-scope-color-100",
-    "[&_:is(.eyebrow,.slides_b)]:": "text-current-hl",
+    "[&_.eyebrow]:": "text-current-hl",
     "[&_.slides]:": "text-current/80",
     "[&_.dots_button]:before:": "bg-scope-color-100/35",
     "[&_.dots_.on]:before:": "bg-current-hl",
