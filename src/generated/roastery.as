@@ -66,6 +66,7 @@ export interface Coffee {
     processName?: string
 
     @meta.label 'Roast'
+    @meta.default '3'
     roastLevel: number.int.int32
 
     @meta.label 'Cup score'
@@ -73,6 +74,7 @@ export interface Coffee {
     score?: decimal
 
     @meta.label 'Tasting notes'
+    @meta.default ''
     @expect.maxLength 120
     notes: string
 
@@ -96,9 +98,11 @@ export interface Coffee {
     currency_code?: string
 
     @meta.label 'Stock (kg)'
+    @meta.default '0'
     stockKg: number.int.int32
 
     @meta.label 'On sale'
+    @meta.default 'true'
     active: boolean
 
     @meta.label 'Changed at'
@@ -143,6 +147,7 @@ export interface Cafe {
     countryName?: string
 
     @meta.label 'City'
+    @meta.default ''
     @expect.maxLength 40
     city: string
 
@@ -203,6 +208,7 @@ export interface Order {
     cafeName?: string
 
     @meta.label 'Ship-to city'
+    @meta.default ''
     @expect.maxLength 40
     city: string
 
@@ -248,6 +254,7 @@ export interface Order {
     currency_code?: string
 
     @meta.label 'Note'
+    @meta.default ''
     @expect.maxLength 200
     note: string
 

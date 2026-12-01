@@ -27,7 +27,7 @@ function onInput(event: Event) {
   const input = event.target as HTMLInputElement;
   const digits = input.value.replace(/\D/g, "");
   input.value = digits; // only digits stay in the box
-  props.model.value = digits ? Number(digits) : props.optional ? undefined : null;
+  props.model.value = digits ? Number(digits) : (props.emptiedValue as null | undefined);
 }
 
 const ARROWS: Record<string, 1 | -1> = { ArrowUp: 1, ArrowDown: -1 };

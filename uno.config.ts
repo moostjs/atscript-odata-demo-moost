@@ -16,8 +16,9 @@ const dialogs = ["action-form", "config-dialog", "confirm-dialog", "filter-dialo
 const app = defineShortcuts({
   // The shell: panels are `layer-0` on the `layer-1` page. The header and Overview's banner carry `dark` in their
   // templates: vunor's dark layers apply inside them in both themes, an espresso band. The banner's headline is crema,
-  // as the wordmark, its eyebrow and slide titles crema amber, its current dot too
-  hdr: { "": "layer-0", "[&_.c8-flat-selected]:": "text-current-hl" }, // the screen's link in light caramel
+  // as the wordmark, its eyebrow and slide titles crema amber, its current dot too. The screen's link in the header is
+  // vunor's own `c8-flat-selected`, in light caramel there
+  hdr: "layer-0",
   banner: {
     "": "layer-0 scope-warn",
     "[&_h2]:": "text-scope-color-100",
@@ -68,13 +69,15 @@ const app = defineShortcuts({
   "line-total": "text-current/60",
   "about-dialog": { "[&_.powered]:": "scope-primary text-current-hl", "[&_.note]:": "text-current/60" },
 
-  // Atscript UI's own hooks, overridden as the docs say: one variant key each, `!` to win over the baked utility
+  // Atscript UI's own hooks, overridden as the docs say: one variant key each, `!` to win over the baked utility,
+  // `""` to drop the baked classes of that key
   "as-cell-number": "!font-inherit",
-  // A changed field: no left rail, its label in the primary highlight and a Changed pill after it, styled as the
-  // status pills (the root already has `scope-primary` then; the label's own ::after is the required " *").
+  // A changed field: no left rail (`""` drops it), its label in the primary highlight and a Changed pill after it,
+  // styled as the status pills (the root already has `scope-primary` then; the label's own ::after is the required
+  // " *").
   // https://ui.atscript.dev/forms/change-tracking#the-default-marker-and-how-to-restyle-it
   "as-default-field": {
-    "[&:is([data-dirty])]:before:": "!hidden",
+    "[&:is([data-dirty])]:before:": "",
     "[&:is([data-dirty])_.as-field-label]:": "text-current-hl",
     "[&:is([data-dirty])_.as-field-header-content]:after:":
       "content-['Changed'] surface-100 inline-flex items-center h-[18px] px-[7px] rounded-full text-[11px] font-600 leading-none tracking-[0.01em]",

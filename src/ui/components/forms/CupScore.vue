@@ -2,7 +2,8 @@
 // A cup score with its SCA grade beside it, which follows what is typed: below 80 "Below specialty", then
 // "Very good", "Excellent" from 85 and "Outstanding" from 90. On Coffee's score by `@ui.form.component 'cup-score'`.
 // The number goes through useAsDecimal, as in the default decimal input: read and written in the user's locale, kept
-// as a decimal string, and emptied it unsets the optional field. The grade is tied to the input by aria-describedby.
+// as a decimal string, and emptied it writes the field's emptiedValue (null on an edit form, so a save clears the
+// score; unset on a new coffee's). The grade is tied to the input by aria-describedby.
 // https://ui.atscript.dev/forms/custom-components#useasdate-useasnumber-useasdecimal-useasdualinput
 import { AsFieldShell, useAsDecimal, type TAsComponentProps } from "@atscript/vue-form";
 import { computed, ref } from "vue";
@@ -12,7 +13,7 @@ const { displayValue, rawValue, setFromInput } = useAsDecimal({
   modelValue: () => props.model.value,
   scale: () => props.scale,
   storageScale: () => props.precisionScale,
-  onCommit: (value) => (props.model.value = value === null ? (props.optional ? undefined : null) : String(value)),
+  onCommit: (value) => (props.model.value = value === null ? (props.emptiedValue as null | undefined) : String(value)),
 });
 const typing = ref<string>(); // the text as typed while the input has focus; formatted once it leaves
 const GRADES = [

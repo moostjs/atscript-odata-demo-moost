@@ -1,6 +1,7 @@
 // The app's UI hints over the generated types: column widths, the column that fills a wide table, the form grid,
 // hidden fields, custom cells and custom form fields (components/forms/, registered in RecordForm.vue).
 // The blocks change the generated types in place; src/odata.ts imports this file once, before the types are used.
+// A new record's form starts at the service's defaults (roast 3, on sale), which the generator writes as @meta.default.
 // https://odata.atscript.dev/guide/generating-models#enrich-the-generated-types
 import { Cafe, Coffee, Order, OrderItem } from '../generated/roastery'
 
@@ -43,9 +44,6 @@ annotate Coffee {
     @ui.form.hidden
     processName
 
-    // A new coffee's form starts at the service's defaults (DefaultValue in its $metadata), which the generated
-    // types do not carry: roast 3 here, on sale below; no stock and no notes are the form's own empty values
-    @meta.default '3'
     @ui.form.component 'roast-scale'
     @ui.table.component 'roast'
     @ui.table.width '9ch'
@@ -74,7 +72,6 @@ annotate Coffee {
     @ui.table.width '13ch'
     stockKg
 
-    @meta.default 'true'
     @ui.form.component 'switch'
     active
 

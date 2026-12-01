@@ -40,7 +40,7 @@ function onFocusout(event: FocusEvent) {
 </script>
 
 <template>
-  <AsFieldShell v-bind="$props" hide-empty-placeholder>
+  <AsFieldShell v-bind="$props">
     <template #default="{ inputId }">
       <div
         class="roast-scale"
