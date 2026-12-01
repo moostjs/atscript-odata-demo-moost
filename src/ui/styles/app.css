@@ -58,7 +58,14 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px 0 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
 .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
-/* The order page: header card with its actions and figures, the details form, the items */
+/* The order page, centred at most 1200 px wide: the header card with its actions and figures across it, then the
+   items and, beside them in a 360 px column, the details form. The columns follow the page's own width, which the item
+   sheet narrows, not the viewport's; below 880 px of it, one column: the items, then the details. A new order is its
+   form alone, at a form's width */
+.page.order { container: order / inline-size; width: 100%; max-width: 1200px; margin-inline: auto; }
+.order-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+@container order (min-width: 880px) { .order-cols { grid-template-columns: minmax(0, 1fr) 360px; } }
+.page.order > .details { max-width: 640px; }
 .crumbs { margin-bottom: 14px; font-size: 13px; }
 .crumbs a { font-weight: 560; }
 .order-hd { padding: 18px 20px 16px; margin-bottom: 16px; overflow: visible; }
@@ -68,7 +75,6 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .figures { display: flex; flex-wrap: wrap; gap: 10px 40px; padding-top: 14px; border-top-width: 1px; }
 .figures dt { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .figures dd { font: 620 21px/1.2 var(--display); font-stretch: 85%; font-variant-numeric: tabular-nums; }
-.details { margin-bottom: 16px; }
 .details .sheet-title, .items-hd h2, .ov-card h2 { font: 720 14px/1 var(--display); font-stretch: 112%; letter-spacing: 0.06em; text-transform: uppercase; }
 .details .sheet-ft { margin-top: 12px; }
 .items-hd { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 10px 16px; border-bottom-width: 1px; }
@@ -132,6 +138,13 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
   .brand img { width: 24px; height: 24px; }
   .hdr .btn { padding-inline: 10px; }
   .page { padding: 16px; }
+  /* The order: its title a size down, so the status fits beside it; its actions on a row of their own under them;
+     its figures two by two; its items table in the list tables' 13 px, so its three columns fit */
+  .order-top h1 { font-size: 26px; }
+  .order-hd .actionbar { flex-basis: 100%; margin: 0 0 4px; flex-wrap: wrap; }
+  .order-hd .actionbar:empty { display: none; }
+  .figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .order-cols .as-table { font-size: 13px; }
   .stages { flex-wrap: wrap; }
   .stages li { flex-basis: 96px; }
   .stages li::before { display: none; }

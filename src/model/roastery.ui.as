@@ -79,19 +79,19 @@ annotate Order {
     @ui.table.width '13ch'
     status_code
 
-    @ui.form.grid.colSpan 'half', 'half'
+    @ui.form.grid.colSpan 'half'
     @ui.table.width '21ch'
     country_code
 
-    @ui.form.grid.colSpan 'half', 'half'
+    @ui.form.grid.colSpan 'half'
     @ui.table.width '25ch'
     @ui.table.fill
     cafe_ID
 
-    @ui.form.grid.colSpan 'half', 'half'
+    @ui.form.grid.colSpan 'half'
     city
 
-    @ui.form.grid.colSpan 'half', 'half'
+    @ui.form.grid.colSpan 'half'
     @ui.table.width '13ch'
     deliveryDate
 
@@ -130,7 +130,7 @@ annotate OrderItem {
     order_ID
 
     @ui.table.type 'text'
-    @ui.table.width '32ch'
+    @ui.table.width '16ch'
     @ui.table.fill
     coffee_ID
 
@@ -143,7 +143,7 @@ annotate OrderItem {
     unitPrice
 
     @ui.form.hidden
-    @ui.table.width '15ch'
+    @ui.table.width '11ch'
     amount
 
     @ui.form.hidden

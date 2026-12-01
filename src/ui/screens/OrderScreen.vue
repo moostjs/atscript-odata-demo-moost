@@ -4,7 +4,8 @@
 // form, keeping unsaved edits. https://odata.atscript.dev/guide/relations
 import { formatDecimalForDisplay } from "@atscript/ui";
 import { AsTable, AsTableRoot, createDefaultCellTypes } from "@atscript/vue-table";
-import { computed, ref, shallowRef } from "vue";
+import { useMediaQuery } from "@vueuse/core";
+import { computed, ref, shallowRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
 import * as roastery from "../../generated/roastery.as";
@@ -18,7 +19,11 @@ const router = useRouter();
 const orders = urlOf(roastery.Order);
 const items = urlOf(roastery.OrderItem);
 const types = createDefaultCellTypes();
-const itemColumns = ref<(keyof roastery.OrderItem)[]>(["coffee_ID", "quantityKg", "unitPrice", "amount"]);
+// On a phone the items table keeps to the columns its width holds; the item's sheet shows the price per kg
+const phone = useMediaQuery("(max-width: 719px)");
+const columnsFor = (narrow: boolean): (keyof roastery.OrderItem)[] => (narrow ? ["coffee_ID", "quantityKg", "amount"] : ["coffee_ID", "quantityKg", "unitPrice", "amount"]);
+const itemColumns = ref(columnsFor(phone.value));
+watch(phone, (narrow) => (itemColumns.value = columnsFor(narrow)));
 const details = ref<InstanceType<typeof RecordForm>>();
 const order = shallowRef<Partial<roastery.Order>>();
 const item = computed(() => route.query.item as string | undefined);
@@ -37,13 +42,13 @@ function itemSaved(query: (opts: { silent: boolean }) => unknown, id?: unknown) 
 </script>
 
 <template>
-  <div v-if="id === 'new'" class="page">
+  <div v-if="id === 'new'" class="page order">
     <nav class="crumbs"><RouterLink to="/orders">Orders</RouterLink> / New order</nav>
     <RecordForm :url="orders" id="new" item="order" name="ID" @saved="(created) => router.replace(`/orders/${created}`)" />
   </div>
   <AsTableRoot v-else :key="id" v-slot="{ totalCount, query }" v-model:column-names="itemColumns" :url="items" :types :force-filters="ofOrder">
     <div class="screen" :class="{ 'with-sheet': item }">
-      <div class="page">
+      <div class="page order">
         <nav class="crumbs"><RouterLink to="/orders">Orders</RouterLink> / Order {{ id }}</nav>
         <header v-if="order" class="card layer-0 order-hd">
           <div class="order-top">
@@ -59,14 +64,16 @@ function itemSaved(query: (opts: { silent: boolean }) => unknown, id?: unknown) 
             <div><dt>Deliver by</dt><dd>{{ day(order.deliveryDate) }}</dd></div>
           </dl>
         </header>
-        <RecordForm ref="details" :url="orders" :id item="order" name="ID" @loaded="(row) => (order = row)" />
-        <section class="card layer-0">
-          <header class="items-hd">
-            <h2>Items <span class="count">{{ totalCount }}</span></h2>
-            <button type="button" class="c8-chrome btn" @click="openItem('new')"><span class="i-as-plus" /> Add item</button>
-          </header>
-          <AsTable @row-click="(row) => openItem(row.ID)" @main-action="(row) => openItem(row.ID)" />
-        </section>
+        <div class="order-cols">
+          <section class="card layer-0">
+            <header class="items-hd">
+              <h2>Items <span class="count">{{ totalCount }}</span></h2>
+              <button type="button" class="c8-chrome btn" @click="openItem('new')"><span class="i-as-plus" /> Add item</button>
+            </header>
+            <AsTable @row-click="(row) => openItem(row.ID)" @main-action="(row) => openItem(row.ID)" />
+          </section>
+          <RecordForm ref="details" :url="orders" :id item="order" name="ID" @loaded="(row) => (order = row)" />
+        </div>
       </div>
       <RecordForm
         v-if="item"
