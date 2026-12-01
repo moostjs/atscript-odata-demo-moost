@@ -22,7 +22,7 @@ export class CoffeesController extends CoffeesBase {
       filter: { coffee_ID: { $in: rows.map((row) => row.ID!) }, order: { $some: { status_code: { $ne: "X" } } } },
       controls: { $groupBy: ["coffee_ID"], $select: ["coffee_ID", { $fn: "sum", $field: "quantityKg", $as: "kg" }] },
     });
-    const kg = new Map(sold.map((group) => [group.coffee_ID, Number(group.kg)])); // the server's aggregate() rows are untyped
+    const kg = new Map(sold.map((group) => [group.coffee_ID, group.kg]));
     for (const row of rows) row.soldKg = kg.get(row.ID!) ?? 0;
   }
 }
