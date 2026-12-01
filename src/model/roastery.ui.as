@@ -62,7 +62,6 @@ annotate Coffee {
     @ui.table.width '13ch'
     stockKg
 
-    @ui.form.grid.colSpan 'half', 'half'
     active
 
     @ui.form.hidden
