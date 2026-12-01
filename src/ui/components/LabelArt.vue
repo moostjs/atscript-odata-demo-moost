@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // A coffee's bag drawn from its row, no image files. The sticker carries the origin code in the
-// process's colour (washed violet, natural white, honey amber, anaerobic ink); five beans show the roast.
+// process's colour (washed caramel, natural white, honey amber, anaerobic ink); five beans show the roast.
 import { computed } from "vue";
 
 import type { Coffee } from "../../generated/roastery.as";

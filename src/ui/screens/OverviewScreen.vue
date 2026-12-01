@@ -2,7 +2,7 @@
 // The roastery at a glance. Three grouped reads with the clients' aggregate(), which the server passes on to the
 // service as $apply, and the service's bestsellers function through the server's operations route. The rows are
 // typed by what each call selects. https://odata.atscript.dev/guide/aggregation
-import { shallowRef } from "vue";
+import { computed, shallowRef } from "vue";
 
 import * as roastery from "../../generated/roastery.as";
 import { ops } from "../../generated/roastery.model.gen";
@@ -47,6 +47,15 @@ const data = shallowRef<Awaited<typeof overview>>();
 const failed = shallowRef("");
 overview.then((value) => (data.value = value), (error) => (failed.value = errorText(error)));
 
+// The banner: a greeting by the local hour, and the pipeline's next steps, new orders to confirm and confirmed ones to ship
+const hour = new Date().getHours();
+const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+const todo = computed(() => {
+  if (!data.value) return "";
+  const [toConfirm, toShip] = ["N", "C"].map((code) => data.value!.stages.find((s) => s.status_code === code)?.orders ?? 0);
+  return `${toConfirm} new order${toConfirm === 1 ? "" : "s"} to confirm · ${toShip} to ship`;
+});
+
 /** The largest value of a column, at least 1: the full length of its bars. */
 const max = <R>(rows: R[] = [], key: keyof R) => Math.max(1, ...rows.map((r) => Number(r[key])));
 const compact = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
@@ -54,10 +63,10 @@ const monthName = (m: string) => new Date(`${m}-01T12:00`).toLocaleDateString(un
 </script>
 
 <template>
-  <div class="page">
-    <header class="page-hd">
-      <h1>Overview</h1>
-      <p>The roastery at a glance.</p>
+  <div class="page overview">
+    <header class="card banner dark">
+      <h1>{{ greeting }}</h1>
+      <p>{{ todo }}</p>
     </header>
     <p v-if="failed" class="notice">{{ failed }}</p>
     <div class="ov">

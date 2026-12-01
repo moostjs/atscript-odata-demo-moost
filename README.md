@@ -56,9 +56,9 @@ It is the same service, so nothing is regenerated.
 | `src/server/main.ts` | you | the Moost server: connects to the service, then registers the controllers, rate limits and value-help sets |
 | `src/ui/api.ts` | you | the page's side: entity set and view URLs under `/api`, and calls of the unbound operations |
 | `src/ui/main.ts`, `src/ui/routes.ts`, `src/ui/screens/` | you | the page and its screens: one list screen for every entity set, the order page, the overview |
-| `src/ui/components/`, `src/ui/lib/` | you | the toolbar, the record form, the action bar, custom cells, toasts, the form dialog |
+| `src/ui/components/`, `src/ui/lib/` | you | the toolbar, the record form, the action bar, custom cells, toasts, the form dialog, About |
 | `vite.config.ts` | you | the Vite plugins, Moost's among them |
-| `uno.config.ts`, `src/ui/styles/app.css` | you | the theme (one palette, on vunor) and the layout |
+| `uno.config.ts`, `src/ui/styles/app.css`, `public/` | you | the look: one palette on vunor, the fonts and the brand's images, and the layout |
 
 Read the code in this order:
 

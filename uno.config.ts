@@ -1,6 +1,6 @@
-// Atscript UI's styles over vunor. The palette is set once, here; every surface reads vunor's layers and scopes from
-// it: the app's own (the shortcuts below, by the class names the templates use) and Atscript UI's dialogs, menus and
-// tables. https://ui.atscript.dev/styling/
+// The whole look is this app's: one palette here, and vunor derives every surface from it, the app's own (the
+// shortcuts below, by the class names the templates use) and Atscript UI's dialogs, menus and tables. The fonts and the
+// brand's images are in src/styles/app.css and public/brand/. https://ui.atscript.dev/styling/
 import { allShortcuts, asPresetVunor, defineShortcuts, mergeVunorShortcuts } from "@atscript/ui-styles";
 import { defineConfig } from "unocss";
 import { vunorShortcuts, whenCanHover } from "vunor/theme";
@@ -14,8 +14,10 @@ const motion = (name: string) => ({
 const dialogs = ["action-form", "config-dialog", "confirm-dialog", "filter-dialog", "preset-dialog", "value-help-dialog"];
 
 const app = defineShortcuts({
-  // The shell: panels are `layer-0` on the `layer-1` page
-  hdr: "layer-0",
+  // The shell: panels are `layer-0` on the `layer-1` page. The header and Overview's banner carry `dark` in their
+  // templates: vunor's dark layers apply inside them in both themes, an espresso band
+  hdr: { "": "layer-0", "[&_.c8-flat-selected]:": "text-current-hl" }, // the screen's link in light caramel
+  banner: { "": "layer-0 scope-warn", "[&_h1]:": "text-scope-color-100", "[&_p]:": "text-current-hl" }, // crema, as the wordmark
   "page-hd": "[&_:is(p,.count)]:text-current/60",
   sheet: { "": "layer-0", "lt-lg:": "shadow-popup" }, // below 1024 px the sheet lies over the screen
   "sheet-hd": "[&_.kind]:text-current/60",
@@ -32,9 +34,9 @@ const app = defineShortcuts({
   roast: { "[&_b]:": "scope-secondary bg-scope-color-500/25", "[&_b.on]:": "bg-scope-color-500" },
   pill: {
     "": "scope-grey surface-100", // Delivered
-    "[&[data-status=N]]:": "scope-primary",
-    "[&[data-status=C]]:": "scope-good",
-    "[&[data-status=S]]:": "scope-secondary",
+    "[&[data-status=N]]:": "scope-primary surface-700", // New, to confirm: the one solid pill
+    "[&[data-status=C]]:": "scope-warn",
+    "[&[data-status=S]]:": "scope-good",
     "[&[data-status=X]]:": "scope-error",
   },
   crumbs: { "": "text-current/60", "[&_a]:": "scope-primary text-current-hl" },
@@ -42,7 +44,7 @@ const app = defineShortcuts({
   figures: "[&_dt]:text-current/60",
   "items-hd": "[&_.count]:text-current/60",
 
-  // Overview: bars in the brand's violet, the current month in amber
+  // Overview: bars in the roast caramel, the current month in crema amber
   stages: { "[&_li]:before:": "text-current/40", "[&_.meter]:": "scope-primary bg-current-hl" },
   months: { "[&_li]:": "scope-primary text-current/80", "[&_li.now]:": "scope-warn", "[&_.col]:": "bg-current-hl", "[&_.m]:": "text-current/60", "[&_.now_:is(.v,.m)]:": "text-current-hl" },
   best: { "[&_a]:before:": "scope-primary text-current-hl", "[&_small]:": "text-current/60", [whenCanHover]: { "[&_a:hover_b]:": "scope-primary text-current-hl" } },
@@ -55,6 +57,7 @@ const app = defineShortcuts({
   chips: { "[&_.chip]:": "scope-grey surface-100" },
   grade: { "": "scope-grey surface-100", "[&[data-grade=good]]:": "scope-secondary", "[&[data-grade=excellent]]:": "scope-primary", "[&[data-grade=outstanding]]:": "scope-good" },
   "line-total": "text-current/60",
+  "about-dialog": { "[&_.powered]:": "scope-primary text-current-hl", "[&_.note]:": "text-current/60" },
 
   // Atscript UI's own hooks, overridden as the docs say: one variant key each, `!` to win over the baked utility
   "as-cell-number": "!font-inherit",
@@ -80,11 +83,13 @@ export default defineConfig({
   presets: asPresetVunor({
     baseRadius: "8px",
     palette: {
-      // neutral and grey are the brand's violet, so the page and Atscript UI's dialogs share the table's tint;
-      // secondary is the kraft of a coffee bag; warn is an amber kept as bright as a yellow is (less flatness)
-      colors: { primary: "#471aec", neutral: "#3d22c4", grey: "#6b6490", secondary: "#c49b68", warn: { color: "#f2a516", flatness: 0.5 }, error: "#d3204c", good: "#17885a" },
-      darkest: 0.18, // a deep violet dark theme
-      layerPalette: { desaturate: 0.5 }, // layers keep half the hue
+      // Roastery's coffee: primary a roast caramel; neutral an espresso and grey a roasted taupe, the page's warm paper
+      // and Atscript UI's dialogs and tables; secondary the kraft of a coffee bag; warn the amber of crema, kept as
+      // bright as a yellow is (less flatness); error a coffee cherry; good a coffee leaf
+      colors: { primary: "#a5592a", neutral: "#3a2418", grey: "#76645a", secondary: "#c49b68", warn: { color: "#e3a33a", flatness: 0.5 }, error: "#c0283a", good: "#3c7d46" },
+      darkest: 0.16, // a deep espresso dark theme
+      layersDepth: 0.1, // the page a shade deeper than its panels: paper under cards
+      layerPalette: { desaturate: 0.5, saturate: { dark: 0.3 } }, // paper, not cream; the darkest layers keep their brown
     },
   }),
   shortcuts: [vunorShortcuts(mergeVunorShortcuts([allShortcuts, app]))],

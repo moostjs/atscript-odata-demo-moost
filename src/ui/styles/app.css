@@ -1,25 +1,26 @@
 /* Layout and type. Colours come from vunor's layers and scopes, set by class (`layer-0`, `scope-primary`, `c8-*`) or
    by the app's shortcuts in uno.config.ts. Borders take vunor's colour. */
-@font-face {
-  font-family: "Archivo";
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
-  src: url(/fonts/archivo-var-latin.woff2) format("woff2");
-}
+/* The brand's type, self-hosted: IBM Plex Sans for the app (Atscript UI inherits it), and the stencil of the roastery's
+   sacks, Big Shoulders Stencil, for titles and big figures only */
+@font-face { font-family: "IBM Plex Sans"; font-weight: 100 700; font-display: swap; src: url(/fonts/ibm-plex-sans-latin.woff2) format("woff2"); }
+@font-face { font-family: "Big Shoulders Stencil"; font-weight: 100 900; font-display: swap; src: url(/fonts/big-shoulders-stencil-latin.woff2) format("woff2"); }
 :root {
-  --display: "Archivo", "Inter Variable", system-ui, sans-serif;
+  --display: "Big Shoulders Stencil", "IBM Plex Sans", system-ui, sans-serif;
   --hdr: 58px; /* the sticky header, which the side sheet sits under */
 }
 :root.dark { color-scheme: dark; } /* native selects and scrollbars */
-body { font: 14px/1.45 "Inter Variable", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { font: 14px/1.45 "IBM Plex Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+/* The page's paper: the bean tile (public/brand/beans.svg) at 3 % of the text colour (4 % on dark), a mask over
+   currentColor so it follows the theme. It stays put under the page; panels cover it */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-color: currentColor; opacity: 0.03; mask: url(/brand/beans.svg) 0 0 / 280px; }
+:root.dark body::before { opacity: 0.04; }
 #app { min-height: 100vh; display: flex; flex-direction: column; }
 :focus-visible { outline: 2px solid rgb(var(--current-hl)); outline-offset: 2px; }
 
 /* Header */
 .hdr { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 8px 18px; height: var(--hdr); padding: 0 16px; border-bottom-width: 1px; position: sticky; top: 0; z-index: 20; }
-.brand { display: flex; align-items: center; gap: 10px; flex: none; font: 760 19px/1 var(--display); font-stretch: 118%; letter-spacing: 0.02em; text-transform: uppercase; }
-.brand img { width: 26px; height: 26px; }
+.brand { display: flex; align-items: center; flex: none; }
+.brand img { width: auto; height: 23px; }
 nav.main { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
 nav.main a { white-space: nowrap; padding: 7px 11px; font-weight: 520; }
 .spacer { flex: 1; }
@@ -29,11 +30,11 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .screen { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100%; }
 .screen.with-sheet { grid-template-columns: minmax(0, 1fr) 440px; }
 .page { padding: 22px 24px 28px; }
-.page-hd h1, .order-top h1 { font: 760 30px/1 var(--display); font-stretch: 118%; letter-spacing: -0.01em; text-transform: uppercase; }
-.page-hd .count { font: 500 15px/1 var(--display); font-stretch: 85%; letter-spacing: 0; vertical-align: 6px; }
+.page-hd h1, .order-top h1 { font: 800 38px/1 var(--display); letter-spacing: 0.01em; text-transform: uppercase; }
+.page-hd .count { font: 600 19px/1 var(--display); vertical-align: 9px; }
 .page-hd p { margin: 6px 0 16px; }
 .down { width: min(34rem, 100% - 32px); margin: 14vh auto; padding: 28px 30px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
-.down h1 { font: 700 22px/1.3 var(--display); font-stretch: 110%; }
+.down h1 { font-size: 20px; font-weight: 600; line-height: 1.35; }
 .card { border-width: 1px; border-radius: 12px; overflow: hidden; }
 
 /* Toolbar: search and filters, actions, and the table tools on the right; one row while it fits */
@@ -50,13 +51,12 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .list-table { height: calc(100vh - 290px); min-height: 320px; font-size: 13px; }
 .named { display: flex; align-items: center; gap: 9px; white-space: normal; line-height: 1.3; }
 .label-art { width: 24px; flex: none; }
-.label-art text { font: 700 6.5px var(--display); font-stretch: 112%; text-anchor: middle; dominant-baseline: central; }
+.label-art text { font: 800 8px var(--display); text-anchor: middle; dominant-baseline: central; }
 .roast { display: inline-flex; gap: 3px; }
 .roast b { width: 7px; height: 7px; border-radius: 50%; }
 
 /* Order status and cup grade: a pill with its name, never colour alone */
-:is(.pill, .grade) { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px 0 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
-:is(.pill, .grade)::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+:is(.pill, .grade) { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 
 /* The order page, centred at most 1200 px wide: the header card with its actions and figures across it, then the
    items and, beside them in a 360 px column, the details form. The columns follow the page's own width, which the item
@@ -74,8 +74,8 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .order-who { margin: 8px 0 14px; }
 .figures { display: flex; flex-wrap: wrap; gap: 10px 40px; padding-top: 14px; border-top-width: 1px; }
 .figures dt { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.figures dd { font: 620 21px/1.2 var(--display); font-stretch: 85%; font-variant-numeric: tabular-nums; }
-.details .sheet-title, .items-hd h2, .ov-card h2 { font: 720 14px/1 var(--display); font-stretch: 112%; letter-spacing: 0.06em; text-transform: uppercase; }
+.figures dd { font: 700 27px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.details .sheet-title, .items-hd h2, .ov-card h2 { font: 800 18px/1 var(--display); letter-spacing: 0.05em; text-transform: uppercase; }
 .details .sheet-ft { margin-top: 12px; }
 .items-hd { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 10px 16px; border-bottom-width: 1px; }
 
@@ -83,7 +83,7 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .sheet { position: sticky; top: var(--hdr); height: calc(100vh - var(--hdr)); display: flex; flex-direction: column; min-width: 0; border-left-width: 1px; }
 .sheet-hd { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-bottom-width: 1px; }
 .sheet-hd .kind { margin-right: auto; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
-.sheet-title { display: flex; align-items: center; gap: 12px; padding: 16px 16px 4px; font: 740 20px/1.15 var(--display); font-stretch: 112%; }
+.sheet-title { display: flex; align-items: center; gap: 12px; padding: 16px 16px 4px; font-size: 20px; font-weight: 600; line-height: 1.2; }
 .sheet-title .label-art { width: 44px; }
 .notice { margin: 8px 16px 0; padding: 8px 10px; border-radius: 8px; font-size: 13px; }
 .sheet-form { flex: 1; overflow: auto; padding: 8px 16px 0; display: flex; flex-direction: column; }
@@ -119,17 +119,24 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .stepper .btn > span { font-size: 18px; font-weight: 500; }
 .line-total { font-size: 12.5px; font-variant-numeric: tabular-nums; }
 
-/* Overview: single-series bars in violet; the current month in amber, labelled */
+/* Overview, centred at most 1320 px wide. Its banner: the whole roaster on its own paper, the image as tall as the
+   banner and anchored right, its paper running on to the left; on a phone, a shorter crop with the roaster small at
+   the bottom right, under the greeting. Then single-series bars in caramel, the current month in amber, labelled */
+.page.overview { width: 100%; max-width: 1320px; margin-inline: auto; }
+.banner { height: clamp(220px, 20vw, 300px); margin-bottom: 16px; padding: 0 clamp(20px, 3vw, 40px); display: flex; flex-direction: column; justify-content: center; gap: 12px; background-image: url(/brand/roaster.webp); background-position: right center; background-size: auto 100%; background-repeat: no-repeat; }
+.banner h1 { font: 800 clamp(38px, 4.4vw, 62px)/0.92 var(--display); letter-spacing: 0.01em; text-transform: uppercase; }
+.banner p { min-height: 1.45em; font-size: 15px; font-weight: 500; }
+@media (max-width: 559px) { .banner { height: 260px; justify-content: flex-start; padding: 20px; background-image: url(/brand/roaster-narrow.webp); } }
 .ov { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
 .ov .wide { grid-column: 1 / -1; }
 .ov-card { padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 12px; }
-.ov-card h2 small { margin-left: 6px; font: 500 12px "Inter Variable", sans-serif; letter-spacing: 0; text-transform: none; opacity: 0.6; }
+.ov-card h2 small { margin-left: 6px; font: 500 12px "IBM Plex Sans", system-ui, sans-serif; letter-spacing: 0; text-transform: none; opacity: 0.6; }
 .stages { display: flex; gap: 12px; }
 .stages li { flex: 1; min-width: 0; position: relative; }
 .stages li:not(:first-child, .apart)::before { content: "›"; position: absolute; left: -10px; top: 38%; font-size: 16px; }
 .stages .apart { margin-left: 20px; }
 .stages a { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 12px 12px; }
-.stages b { font: 640 30px/1 var(--display); font-stretch: 85%; font-variant-numeric: tabular-nums; }
+.stages b { font: 800 38px/1 var(--display); font-variant-numeric: tabular-nums; }
 .meter, .bar { height: 8px; width: max(4px, calc(var(--v) * 100%)); border-radius: 0 4px 4px 0; }
 .months { display: flex; align-items: flex-end; height: 236px; }
 .months li { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-variant-numeric: tabular-nums; }
@@ -141,11 +148,17 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .best li:first-child { border: 0; }
 .best a { display: grid; grid-template-columns: 1.6em 22px 1fr; column-gap: 10px; align-items: center; padding: 8px 0; }
 .best .label-art { grid-row: span 2; width: 22px; }
-.best a::before { content: counter(rank); grid-row: span 2; font: 700 20px/1.1 var(--display); font-stretch: 85%; }
+.best a::before { content: counter(rank); grid-row: span 2; font: 800 26px/1 var(--display); }
 .best small { font-size: 12px; }
 .bars { columns: 2 300px; column-gap: 36px; }
 .bars li { display: grid; grid-template-columns: 9em 1fr 3em; align-items: center; gap: 10px; padding: 3px 0; break-inside: avoid; font-size: 13px; }
 .bars b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* About (components/AboutDialog.vue): the latte in a circle, the app in two lines, centred */
+.about-dialog .as-action-form-body { align-items: center; justify-content: center; gap: 8px; padding-block: 24px 20px; text-align: center; text-wrap: balance; }
+.about-dialog img { width: 136px; height: 136px; margin-bottom: 8px; border-radius: 50%; }
+.about-dialog .powered { font-size: 16px; font-weight: 600; }
+.about-dialog .note { font-size: 12.5px; }
 
 /* Toasts (vunor's, in the toast's tone) and the footer */
 .toast-root { white-space: pre-line; border-left: 4px solid rgb(var(--current-hl)); }
@@ -163,13 +176,13 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 719px) {
   :root { --hdr: 0px; }
   .hdr { position: static; height: auto; padding: 10px 16px 6px; column-gap: 4px; }
-  .brand { gap: 8px; margin-right: 6px; font-size: 16px; }
-  .brand img { width: 24px; height: 24px; }
+  .brand { margin-right: 6px; }
+  .brand img { height: 20px; }
   .hdr .btn { padding-inline: 10px; }
   .page { padding: 16px; }
   /* The order: its title a size down, so the status fits beside it; its actions on a row of their own under them;
      its figures two by two; its items table in the list tables' 13 px, so its three columns fit */
-  .order-top h1 { font-size: 26px; }
+  .order-top h1 { font-size: 32px; }
   .order-hd .actionbar { flex-basis: 100%; margin: 0 0 4px; flex-wrap: wrap; }
   .order-hd .actionbar:empty { display: none; }
   .figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }

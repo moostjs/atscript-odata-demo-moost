@@ -2,7 +2,6 @@
 // once: each table and form reads its set's /meta.
 import "./api";
 import "@unocss/reset/tailwind.css";
-import "@fontsource-variable/inter";
 import "virtual:uno.css";
 import "./styles/app.css";
 import { createApp } from "vue";
