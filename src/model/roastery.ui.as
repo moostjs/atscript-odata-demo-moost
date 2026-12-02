@@ -3,7 +3,7 @@
 // The blocks change the generated types in place; src/odata.ts imports this file once, before the types are used.
 // A new record's form starts at the service's defaults (roast 3, on sale), which the generator writes as @meta.default.
 // https://odata.atscript.dev/guide/generating-models#enrich-the-generated-types
-import { Cafe, Coffee, Order, OrderItem } from '../generated/roastery'
+import { Cafe, Coffee, CoffeeRepriceParams, Order, OrderItem } from '../generated/roastery'
 
 annotate Coffee {
     @ui.form.hidden
@@ -58,11 +58,15 @@ annotate Coffee {
     @ui.form.component 'tags'
     notes
 
+    // A required decimal left empty is a type error ("Expected string (decimal), got undefined"): @expect.message
+    // words it for the form. https://atscript.dev/packages/typescript/validation-reference#custom-message-for-a-wrong-type
     @ui.form.grid.colSpan 'half', 'half'
     @ui.table.width '14ch'
+    @expect.message 'Enter a price per kg'
     price
 
     @ui.form.grid.colSpan 'half', 'half'
+    @expect.message 'Enter a cost per kg'
     costPrice
 
     @ui.form.hidden
@@ -77,6 +81,12 @@ annotate Coffee {
 
     @ui.form.hidden
     modifiedAt
+}
+
+// The Reprice action's dialog
+annotate CoffeeRepriceParams {
+    @expect.message 'Enter a change in percent'
+    percent
 }
 
 annotate Order {
