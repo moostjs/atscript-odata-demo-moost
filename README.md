@@ -87,9 +87,9 @@ bases from it. Commit the changes.
 | `pnpm check` | type-checks the page and the server |
 | `pnpm build` | builds the page into `dist/client/` and the server into `dist/server/` |
 
-`pnpm check` prints four warnings that an `annotate` block "applies only in builds including this file". They are
-expected: the generated `roastery.as` cannot import your blocks, so `src/server/space.ts` imports them before the
-types are used.
+`pnpm check` prints one warning, that the `annotate` block on `Coffee` "applies only in builds including this
+file": `src/model/coffee-row.as` uses `Coffee` and cannot import `src/model/roastery.ui.as`, which has no type to import.
+It is expected: `src/server/space.ts` imports the blocks before the types are used.
 
 ## License
 

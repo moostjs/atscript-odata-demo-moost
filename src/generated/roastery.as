@@ -380,7 +380,7 @@ export interface Country {
 
     @meta.label 'Country name'
     @expect.maxLength 40
-    @ui.dict.label
+    @ui.dict.label 'keyText'
     name?: string
 
     @meta.label 'Grows coffee'
@@ -402,7 +402,7 @@ export interface Region {
 
     @meta.label 'Region name'
     @expect.maxLength 40
-    @ui.dict.label
+    @ui.dict.label 'text'
     name?: string
 
     @meta.label 'Country'
@@ -426,7 +426,7 @@ export interface Process {
 
     @meta.label 'Process name'
     @expect.maxLength 20
-    @ui.dict.label
+    @ui.dict.label 'text'
     name?: string
 }
 
@@ -442,7 +442,7 @@ export interface OrderStatus {
 
     @meta.label 'Status name'
     @expect.maxLength 20
-    @ui.dict.label
+    @ui.dict.label 'text'
     name?: string
 }
 
@@ -458,7 +458,7 @@ export interface Currency {
 
     @meta.label 'Currency name'
     @expect.maxLength 40
-    @ui.dict.label
+    @ui.dict.label 'keyText'
     name?: string
 }
 
