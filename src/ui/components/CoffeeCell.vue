@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // A coffee's cell: its bag, then its name with its ID, as the default cell arranges them. @ui.table.component 'coffee'
-// puts it on Coffee's ID (src/model/roastery.ui.as), and so on CoffeeRow's, which extends Coffee. The row is
-// partial: a page may not select every field.
+// puts it on CoffeeRow's ID (src/model/coffee-row.as), the Coffees list's type. The row is partial: a page may not
+// select every field.
 import { arrangeText } from "@atscript/ui";
 
 import type { Coffee } from "../../generated/roastery.as";

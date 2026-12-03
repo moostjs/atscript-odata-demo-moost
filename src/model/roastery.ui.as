@@ -10,7 +10,6 @@ import { Cafe, Coffee, CoffeeRepriceParams, Order, OrderItem } from '../generate
 export annotate Coffee {
     @ui.form.hidden
     @ui.table.type 'text'
-    @ui.table.component 'coffee'
     @ui.table.selectWith 'origin_code'
     @ui.table.selectWith 'process_code'
     @ui.table.selectWith 'roastLevel'

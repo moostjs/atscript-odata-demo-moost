@@ -47,6 +47,7 @@ function onFocusout(event: FocusEvent) {
         role="radiogroup"
         :aria-label="label"
         :aria-describedby="ariaDescribedBy"
+        :aria-required="required || undefined"
         :aria-invalid="!!error || undefined"
         @keydown="onKeydown"
         @focusout="onFocusout"

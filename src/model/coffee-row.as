@@ -16,3 +16,10 @@ export interface CoffeeRow extends Coffee {
     @db.compute.host 'ID'
     soldKg?: number.int
 }
+
+// The Coffees list's cell for a coffee (components/CoffeeCell.vue), on CoffeeRow's ID rather than Coffee's: a field
+// typed Coffee.ID (OrderItem.coffee_ID) carries Coffee.ID's UI hints into tables that have no such cell.
+annotate CoffeeRow {
+    @ui.table.component 'coffee'
+    ID
+}
