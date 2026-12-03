@@ -1,11 +1,13 @@
 // The app's UI hints over the generated types: column widths, the column that fills a wide table, the form grid,
 // hidden fields, custom cells and custom form fields (components/forms/, registered in RecordForm.vue).
-// The blocks change the generated types in place; src/odata.ts imports this file once, before the types are used.
+// The blocks change the generated types in place; src/server/space.ts imports this file before the types are used.
 // A new record's form starts at the service's defaults (roast 3, on sale), which the generator writes as @meta.default.
 // https://odata.atscript.dev/guide/generating-models#enrich-the-generated-types
 import { Cafe, Coffee, CoffeeRepriceParams, Order, OrderItem } from '../generated/roastery'
 
-annotate Coffee {
+// `export annotate` also exports Coffee from this file: coffee-row.as imports it from here, so CoffeeRow gets these
+// hints in every build that includes it. https://atscript.dev/packages/typescript/ad-hoc-annotations#export-rules
+export annotate Coffee {
     @ui.form.hidden
     @ui.table.type 'text'
     @ui.table.component 'coffee'

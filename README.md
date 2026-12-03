@@ -29,7 +29,7 @@ resets every 30 minutes.
 | --- | --- | --- |
 | `atscript.config.ts` | you | Atscript's plugins; the OData plugin turns `src/generated/roastery.xml` into types and controller bases on every build |
 | `src/generated/` | the tools | `roastery.xml` (the service's `$metadata`), `roastery.value-helps.json` (the language it was read in), `roastery.as` (the types), `roastery.model.gen.ts` (the service model and the operation handles), `roastery.controllers.gen.ts` (controller bases with the service's operations). Never edit these files: `pnpm generate` and the build write them |
-| `src/model/roastery.ui.as` | you | `annotate` blocks over the generated types: column widths, the form grid, hidden fields, custom cells |
+| `src/model/roastery.ui.as` | you | `annotate` blocks over the generated types: column widths, the form grid, hidden fields, custom cells. `Coffee`'s block is exported (`export annotate`), so `coffee-row.as` imports `Coffee` from here |
 | `src/model/coffee-row.as` | you | the Sold column the server adds to Coffees, on a view of Coffees |
 | `src/server/space.ts` | you | the service as an Atscript DB space, with the server's credentials |
 | `src/server/controllers.ts` | you | one controller per entity set (Coffees' reads through its view and fills Sold), and the routes of the service's unbound operations |
@@ -86,10 +86,6 @@ bases from it. Commit the changes.
 | `pnpm generate` | saves the `$metadata` again and regenerates the types |
 | `pnpm check` | type-checks the page and the server |
 | `pnpm build` | builds the page into `dist/client/` and the server into `dist/server/` |
-
-`pnpm check` prints one warning, that the `annotate` block on `Coffee` "applies only in builds including this
-file": `src/model/coffee-row.as` uses `Coffee` and cannot import `src/model/roastery.ui.as`, which has no type to import.
-It is expected: `src/server/space.ts` imports the blocks before the types are used.
 
 ## License
 

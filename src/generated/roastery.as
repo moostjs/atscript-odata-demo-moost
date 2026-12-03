@@ -76,6 +76,7 @@ export interface Coffee {
     @meta.label 'Tasting notes'
     @meta.default ''
     @expect.maxLength 120
+    @ui.form.type 'textarea'
     notes: string
 
     @meta.label 'Price per kg'
