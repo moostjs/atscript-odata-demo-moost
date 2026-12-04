@@ -33,7 +33,7 @@ const ofOrder = computed(() => ({ order_ID: Number(props.id) }));
 const newItem = computed(() => ({ ...ofOrder.value, currency_code: order.value?.currency_code }));
 
 const money = (value?: decimal) => formatDecimalForDisplay({ value, currency: order.value?.currency_code }); // as the table's cells
-const day = (value: unknown) => (value ? new Date(String(value)).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "—");
+const day = (value: unknown) => (value ? new Date(String(value)).toLocaleDateString(undefined, { day: "numeric", month: "short", timeZone: "UTC" }) : "—"); // a YYYY-MM-DD is midnight UTC: the day in UTC
 const openItem = (id: unknown) => router.replace({ query: { item: String(id) } });
 const closeItem = () => router.replace({ query: {} });
 
