@@ -108,8 +108,10 @@ async function reread() {
   }
 }
 
-/** Back to the row as last read (or saved): the form's change-tracking baseline. */
+/** A new record: leave it, as the sheet's X does. Else back to the row as last read (or saved): the form's
+ *  change-tracking baseline. Its `isDirty` keeps the button off until there is an edit. */
 function discard() {
+  if (creating) return emit("close");
   asForm.value!.revert();
   errors.value = {};
   notice.value = "";
@@ -137,12 +139,12 @@ async function refused(error: unknown) {
     <h2 class="sheet-title"><slot v-if="form" name="art" :row="form.formData.value" />{{ sheet ? title : "Details" }}</h2>
     <p v-if="notice" class="notice" role="status">{{ notice }}</p>
     <AsForm v-if="form" ref="asForm" class="sheet-form" :def="form.def" :form-data="form.formData" :types :components :errors track-changes hide-root-title @submit="save">
-      <template #form.submit>
+      <template #form.submit="{ isDirty }">
         <footer class="sheet-ft">
           <p v-if="stamp" class="stamp">{{ stamp }}</p>
           <button v-if="!creating && meta?.crud.remove" type="button" class="scope-error c8-outlined btn" @click="remove">Delete</button>
           <span class="spacer" />
-          <button type="button" class="c8-flat btn" @click="discard">Discard</button>
+          <button type="button" class="c8-flat btn" :disabled="!creating && !isDirty" @click="discard">{{ creating ? "Cancel" : "Discard" }}</button>
           <button type="submit" class="scope-primary c8-filled btn">{{ creating ? `Create ${item}` : "Save" }}</button>
         </footer>
       </template>

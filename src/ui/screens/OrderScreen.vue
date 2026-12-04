@@ -47,7 +47,7 @@ function itemSaved(query: (opts: { silent: boolean }) => unknown, id?: unknown) 
 <template>
   <div v-if="id === 'new'" class="page order">
     <nav class="crumbs"><RouterLink to="/orders">Orders</RouterLink> / New order</nav>
-    <RecordForm :url="orders" id="new" item="order" name="ID" @saved="(created) => router.replace(`/orders/${created}`)" />
+    <RecordForm :url="orders" id="new" item="order" name="ID" @close="router.push('/orders')" @saved="(created) => router.replace(`/orders/${created}`)" />
   </div>
   <AsTableRoot v-else :key="id" v-slot="{ totalCount, query }" v-model:column-names="itemColumns" :url="items" :types :force-filters="ofOrder">
     <div class="screen" :class="{ 'with-sheet': item }">
