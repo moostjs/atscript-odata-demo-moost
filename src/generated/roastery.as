@@ -192,6 +192,7 @@ export interface Order {
     countryName?: string
 
     @meta.label 'Café'
+    @db.writable.create
     @ui.valueHelp Cafe, 'ID', `country_code = Order.country_code`
     @ui.valueHelp.fill 'cafeName', 'name'
     @ui.valueHelp.fill 'city', 'city'

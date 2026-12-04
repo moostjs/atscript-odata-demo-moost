@@ -59,15 +59,11 @@ export annotate Coffee {
     @ui.form.component 'tags'
     notes
 
-    // A required decimal left empty is a type error ("Expected string (decimal), got undefined"): @expect.message
-    // words it for the form. https://atscript.dev/packages/typescript/validation-reference#custom-message-for-a-wrong-type
     @ui.form.grid.colSpan 'half', 'half'
     @ui.table.width '14ch'
-    @expect.message 'Enter a price per kg'
     price
 
     @ui.form.grid.colSpan 'half', 'half'
-    @expect.message 'Enter a cost per kg'
     costPrice
 
     @ui.form.hidden
@@ -105,6 +101,9 @@ annotate Order {
     @ui.table.width '21ch'
     country_code
 
+    // Set on create only (Core.Immutable in the $metadata, @db.writable.create in the generated type): the edit form
+    // shows the café read-only and never sends it, and the server drops it from an update.
+    // https://odata.atscript.dev/guide/generating-models#the-as-file
     @ui.form.grid.colSpan 'half'
     @ui.table.width '25ch'
     @ui.table.fill
