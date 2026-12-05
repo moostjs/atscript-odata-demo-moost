@@ -27,7 +27,9 @@ export class CoffeesController extends CoffeesBase {
   }
 }
 
-/** Orders: Confirm, Ship and Cancel, on one row or on all rows a filter matches. */
+/** Orders: Confirm, Ship and Cancel, on one row or on all rows a filter matches. Orders and their items are
+ *  draft-enabled on the service: a save of either goes out as the draft steps (Edit, change, Prepare, Activate)
+ *  inside Atscript OData, so the server has no draft code. https://odata.atscript.dev/guide/drafts */
 @TableController(roastery.Order, "api/roastery/Orders")
 export class OrdersController extends OrdersBase {}
 

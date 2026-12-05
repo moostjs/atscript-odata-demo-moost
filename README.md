@@ -22,6 +22,7 @@ pnpm dev
 Open the URL Vite prints. Vite serves the page and runs the Moost server in the same process, under `/api`. The server
 uses the public service at `https://demo.odata.atscript.dev/odata/v4/roastery`. Everyone shares its data, and it
 resets every 30 minutes.
+Its orders are draft-enabled, as in SAP CAP, and the server saves them like any other record.
 
 ## What's where
 

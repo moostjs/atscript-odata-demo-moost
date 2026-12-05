@@ -3,6 +3,22 @@
 // Do not edit: the file is overwritten when the metadata changes.
 // To add labels, validation or UI hints, enrich these types with `annotate` blocks in your own .as files.
 
+export interface DRAFT_DraftAdministrativeData_DraftMessage {
+    code?: string
+
+    message?: string
+
+    target?: string
+
+    additionalTargets?: string[]
+
+    transition?: boolean
+
+    numericSeverity?: number.int.uint8
+
+    longtextUrl?: string
+}
+
 @db.table 'Coffees'
 @db.space 'roastery'
 @meta.label 'Coffee'
@@ -367,6 +383,44 @@ export interface OrderItem {
     @meta.label 'Coffee'
     @db.rel.to
     coffee?: Coffee
+}
+
+@meta.label 'Draft Administrative Data'
+export interface DraftAdministrativeData {
+    @meta.id
+    @meta.label 'Draft (Technical ID)'
+    @db.default.uuid
+    @ui.table.exclude
+    @ui.form.hidden
+    DraftUUID: string.uuid
+
+    @meta.label 'Draft Created On'
+    CreationDateTime?: string.isoDate
+
+    @meta.label 'Draft Created By'
+    @expect.maxLength 256
+    CreatedByUser?: string
+
+    @meta.label 'Draft Created By Me'
+    @ui.table.exclude
+    @ui.form.hidden
+    DraftIsCreatedByMe?: boolean
+
+    @meta.label 'Draft Last Changed On'
+    LastChangeDateTime?: string.isoDate
+
+    @meta.label 'Draft Last Changed By'
+    @expect.maxLength 256
+    LastChangedByUser?: string
+
+    @meta.label 'Draft In Process By'
+    @expect.maxLength 256
+    InProcessByUser?: string
+
+    @meta.label 'Draft In Process By Me'
+    @ui.table.exclude
+    @ui.form.hidden
+    DraftIsProcessedByMe?: boolean
 }
 
 @db.table 'Countries'
