@@ -32,6 +32,9 @@ importers:
       '@atscript/moost-odata':
         specifier: 0.0.16
         version: 0.0.16(8403c37bcaa3d9a84e7b1125fa85338d)
+      '@atscript/moost-wf':
+        specifier: 0.1.215
+        version: 0.1.215(aa05805631e99665a5e63b9fee6ddb6c)
       '@atscript/odata':
         specifier: 0.0.16
         version: 0.0.16(@atscript/core@0.2.39(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3))(@atscript/db@0.1.218)(@atscript/typescript@0.2.39)(@atscript/ui@0.1.215(@atscript/core@0.2.39(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3))(@atscript/db-client@0.1.218(@atscript/db@0.1.218)(@atscript/typescript@0.2.39))(@atscript/db@0.1.218)(@atscript/typescript@0.2.39))(@uniqu/core@0.4.2)
@@ -53,6 +56,9 @@ importers:
       '@moostjs/event-http':
         specifier: 0.7.17
         version: 0.7.17(@prostojs/infact@0.6.1)(@prostojs/logger@0.4.3)(@prostojs/router@0.3.7)(@wooksjs/event-core@0.8.11)(moost@0.7.17)(wooks@0.8.11)
+      '@moostjs/event-wf':
+        specifier: 0.7.17
+        version: 0.7.17(@prostojs/infact@0.6.1)(@prostojs/logger@0.4.3)(@prostojs/mate@0.5.1)(@prostojs/router@0.3.7)(@wooksjs/event-core@0.8.11)(@wooksjs/event-http@0.8.11(@prostojs/logger@0.4.3)(@prostojs/router@0.3.7)(@wooksjs/event-core@0.8.11)(wooks@0.8.11))(@wooksjs/http-body@0.8.11(@wooksjs/event-core@0.8.11)(@wooksjs/event-http@0.8.11(@prostojs/logger@0.4.3)(@prostojs/router@0.3.7)(@wooksjs/event-core@0.8.11)(wooks@0.8.11)))(moost@0.7.17)(wooks@0.8.11)
       '@moostjs/vite':
         specifier: 0.7.17
         version: 0.7.17(@moostjs/event-http@0.7.17(@prostojs/infact@0.6.1)(@prostojs/logger@0.4.3)(@prostojs/router@0.3.7)(@wooksjs/event-core@0.8.11)(moost@0.7.17)(wooks@0.8.11))(moost@0.7.17)(vite@8.4.0(@types/node@24.19.4)(jiti@2.7.0))
@@ -65,9 +71,15 @@ importers:
       '@vueuse/core':
         specifier: ^14.3.0
         version: 14.4.0(vue@3.5.46(typescript@5.9.3))
+      '@wooksjs/event-core':
+        specifier: 0.8.11
+        version: 0.8.11
       '@wooksjs/event-http':
         specifier: 0.8.11
         version: 0.8.11(@prostojs/logger@0.4.3)(@prostojs/router@0.3.7)(@wooksjs/event-core@0.8.11)(wooks@0.8.11)
+      '@wooksjs/http-body':
+        specifier: 0.8.11
+        version: 0.8.11(@wooksjs/event-core@0.8.11)(@wooksjs/event-http@0.8.11(@prostojs/logger@0.4.3)(@prostojs/router@0.3.7)(@wooksjs/event-core@0.8.11)(wooks@0.8.11))
       moost:
         specifier: 0.7.17
         version: 0.7.17
