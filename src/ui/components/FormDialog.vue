@@ -52,7 +52,8 @@ async function submit(data: unknown) {
         </header>
         <div class="as-action-form-body">
           <DialogDescription class="as-sr-only">{{ shown.title }}</DialogDescription>
-          <AsForm id="form-dialog" :def="form.def" :form-data="form.formData" :types :errors hide-root-title hide-submit @submit="submit" />
+          <!-- loading: the form is busy while the action runs (the submit button below is off for it too), so it can't be sent twice, and keyboard focus returns where it was -->
+          <AsForm id="form-dialog" :def="form.def" :form-data="form.formData" :types :errors :loading="busy" hide-root-title hide-submit @submit="submit" />
         </div>
         <footer class="as-action-form-footer">
           <DialogClose type="button" class="as-action-form-cancel">Cancel</DialogClose>
