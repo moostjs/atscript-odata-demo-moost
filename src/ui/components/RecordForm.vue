@@ -79,7 +79,7 @@ async function save(data: unknown) {
       return emit("saved", insertedId);
     }
     const patch = asForm.value!.getPatch();
-    if (Object.keys(patch).length === 0) return;
+    if (Object.keys(patch).length === 0) return toast("calm", "Nothing to save", "No field has changed."); // getPatch() is empty when no field changed
     await client.update({ ...patch, ...key }); // the patch carries the token the row was read with
     emit("saved"); // the list reads again while the form does
     asForm.value!.rebaseOnto({ value: await read() }); // the new token, for the next save
