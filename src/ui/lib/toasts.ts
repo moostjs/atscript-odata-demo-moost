@@ -1,9 +1,9 @@
 // The outcome of every save and action, in the service's words where it sent some.
 import { ClientError, VersionMismatchError, type TDbActionTargetSummary } from "@atscript/db-client";
 import type { ActionResult, TVueTableActionInfo } from "@atscript/vue-table";
-import { useAppToasts } from "vunor";
+import { useAppToasts } from "@vunor/vue";
 
-const { toasts, create } = useAppToasts(); // vunor's toasts, shown by <VuAppToasts> in App.vue
+const { toasts, create } = useAppToasts(); // @vunor/vue's toasts, shown by <VuAppToasts> in App.vue
 export { toasts };
 
 /** A toast in a tone, `good`, `bad` or `calm`; failures stay until dismissed. */

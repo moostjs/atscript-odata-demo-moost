@@ -2,7 +2,7 @@
 // The shell: header with the user menu, the routed screen, toasts, the form dialog, and a footer with a note on the
 // sample data.
 import { useTitle } from "@vueuse/core";
-import VuAppToasts from "vunor/AppToasts";
+import VuAppToasts from "@vunor/vue/AppToasts";
 import { useRoute } from "vue-router";
 
 import AppHeader from "./components/AppHeader.vue";

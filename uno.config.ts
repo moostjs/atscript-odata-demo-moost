@@ -2,6 +2,7 @@
 // shortcuts below, by the class names the templates use) and Atscript UI's dialogs, menus and tables. The fonts and the
 // brand's images are in src/styles/app.css and public/brand/. https://ui.atscript.dev/styling/
 import { allShortcuts, asPresetVunor, defineShortcuts, mergeVunorShortcuts } from "@atscript/ui-styles";
+import { presetVunorVue } from "@vunor/vue/preset";
 import { defineConfig } from "unocss";
 import { vunorShortcuts, whenCanHover } from "vunor/theme";
 
@@ -96,18 +97,21 @@ const app = defineShortcuts({
 });
 
 export default defineConfig({
-  presets: asPresetVunor({
-    baseRadius: "8px",
-    palette: {
-      // Roastery's coffee: primary a roast caramel; neutral an espresso and grey a roasted taupe, the page's warm paper
-      // and Atscript UI's dialogs and tables; secondary the kraft of a coffee bag; warn the amber of crema, kept as
-      // bright as a yellow is (less flatness); error a coffee cherry; good a coffee leaf
-      colors: { primary: "#a5592a", neutral: "#3a2418", grey: "#76645a", secondary: "#c49b68", warn: { color: "#e3a33a", flatness: 0.5 }, error: "#c0283a", good: "#3c7d46" },
-      darkest: 0.16, // a deep espresso dark theme
-      layersDepth: 0.1, // the page a shade deeper than its panels: paper under cards
-      layerPalette: { desaturate: 0.5, saturate: { dark: 0.3 } }, // paper, not cream; the darkest layers keep their brown
-    },
-  }),
+  presets: [
+    ...asPresetVunor({
+      baseRadius: "8px",
+      palette: {
+        // Roastery's coffee: primary a roast caramel; neutral an espresso and grey a roasted taupe, the page's warm paper
+        // and Atscript UI's dialogs and tables; secondary the kraft of a coffee bag; warn the amber of crema, kept as
+        // bright as a yellow is (less flatness); error a coffee cherry; good a coffee leaf
+        colors: { primary: "#a5592a", neutral: "#3a2418", grey: "#76645a", secondary: "#c49b68", warn: { color: "#e3a33a", flatness: 0.5 }, error: "#c0283a", good: "#3c7d46" },
+        darkest: 0.16, // a deep espresso dark theme
+        layersDepth: 0.1, // the page a shade deeper than its panels: paper under cards
+        layerPalette: { desaturate: 0.5, saturate: { dark: 0.3 } }, // paper, not cream; the darkest layers keep their brown
+      },
+    }),
+    presetVunorVue(), // the styles of @vunor/vue's components: the toasts
+  ],
   shortcuts: [vunorShortcuts(mergeVunorShortcuts([allShortcuts, app]))],
   preflights: [
     {
