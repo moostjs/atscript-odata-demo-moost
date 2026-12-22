@@ -40,6 +40,7 @@ const asForm = ref<AsFormExposed<{ value: Row }> | null>(null);
 const errors = ref<Record<string, string>>({});
 const saving = ref(false);
 const notice = ref("");
+const failed = ref(""); // why the record could not be read
 const root = ref<HTMLElement>();
 const title = computed(() => (creating ? `New ${props.item}` : String(form.value?.formData.value[props.name] ?? "")));
 // When the row last changed
@@ -81,7 +82,7 @@ async function load() {
   await nextTick();
   if (props.sheet || creating) focusFirstField(root.value);
 }
-load().catch((error) => toast("bad", `Could not open the ${props.item}`, errorText(error)));
+load().catch((error) => (failed.value = errorText(error)));
 
 async function save(data: unknown) {
   errors.value = {};
@@ -159,6 +160,11 @@ async function refused(error: unknown) {
     </header>
     <h2 class="sheet-title"><slot v-if="form" name="art" :row="form.formData.value" />{{ sheet ? title : "Details" }}</h2>
     <p v-if="notice" class="notice" role="status">{{ notice }}</p>
+    <div v-if="failed" class="notice" role="alert">
+      <p>{{ failed }}</p>
+      <button type="button" class="c8-chrome btn" @click="emit('close')">Back to the list</button>
+    </div>
+    <p v-else-if="!form" class="loading" role="status">Loading…</p>
     <!-- loading: the form is busy while the save runs, so it can't be sent twice, and keyboard focus returns where it was -->
     <AsForm v-if="form" ref="asForm" class="sheet-form" :def="form.def" :form-data="form.formData" :types :components :errors :loading="saving" track-changes hide-root-title @submit="save">
       <template #form.submit="{ isDirty }">

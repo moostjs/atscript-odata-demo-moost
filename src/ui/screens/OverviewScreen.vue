@@ -59,7 +59,7 @@ const monthName = (m: string) => new Date(`${m}-01T12:00`).toLocaleDateString(un
     <h1 class="sr-only">Overview</h1>
     <HeroBanner />
     <p v-if="failed" class="notice">{{ failed }}</p>
-    <div class="ov">
+    <div class="ov" :aria-busy="!data && !failed">
       <section class="card layer-0 ov-card wide">
         <h2>Order pipeline</h2>
         <ol class="stages">

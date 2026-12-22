@@ -68,14 +68,14 @@ function itemSaved(query: (opts: { silent: boolean }) => unknown, id?: unknown) 
           </dl>
         </header>
         <div class="order-cols">
-          <section class="card layer-0">
+          <section v-if="order" class="card layer-0">
             <header class="items-hd">
               <h2>Items <span class="count">{{ totalCount }}</span></h2>
               <button type="button" class="c8-chrome btn" @click="openItem('new')"><span class="i-as-plus" /> Add item</button>
             </header>
             <AsTable @row-click="(row) => openItem(row.ID)" @main-action="(row) => openItem(row.ID)" />
           </section>
-          <RecordForm ref="details" :url="orders" :id item="order" name="ID" @loaded="(row) => (order = row)" />
+          <RecordForm ref="details" :url="orders" :id item="order" name="ID" @loaded="(row) => (order = row)" @close="router.push('/orders')" />
         </div>
       </div>
       <RecordForm

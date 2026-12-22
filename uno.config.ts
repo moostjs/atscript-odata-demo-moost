@@ -34,6 +34,7 @@ const app = defineShortcuts({
   "sheet-ft": "bg-current",
   stamp: "text-current/60",
   notice: "scope-warn surface-100",
+  loading: "text-current/60",
   ftr: { "": "text-current/60", [whenCanHover]: { "[&_a:hover]:": "scope-primary text-current-hl" } },
   "toast-root": { "": "layer-0 shadow-popup", "[&.good]:": "current-hl-good-500", "[&.bad]:": "current-hl-error-500", "[&.calm]:": "current-hl-warn-500" },
 

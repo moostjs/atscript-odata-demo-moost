@@ -13,7 +13,7 @@ const dark = useDark(); // `dark` on <html>: vunor's dark mode; follows the syst
   <header class="hdr dark">
     <RouterLink to="/" class="brand"><img src="/brand/roastery.svg" alt="Roastery" width="131" height="23" /></RouterLink>
     <nav class="main" aria-label="Screens">
-      <RouterLink v-for="{ path, title } in nav" :key="path" :to="path" class="c8-flat" :class="{ 'scope-primary c8-flat-selected': $route.path === path || $route.path.startsWith(`${path}/`) }">
+      <RouterLink v-for="{ path, title } in nav" :key="path" :to="path" class="c8-flat" :class="{ 'scope-primary c8-flat-selected': $route.name && ($route.path === path || $route.path.startsWith(`${path}/`)) }">
         {{ title }}
       </RouterLink>
     </nav>

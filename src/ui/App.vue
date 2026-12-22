@@ -10,12 +10,15 @@ import { service } from "./lib/service";
 <template>
   <AppHeader />
   <main>
-    <section v-if="service.down" class="card layer-0 down" role="alert">
+    <section v-if="service.down" class="card layer-0 message" role="alert">
       <h1>The service is not answering. Try again in a minute.</h1>
       <button type="button" class="scope-primary c8-filled btn" @click="$router.go(0)">Try again</button>
     </section>
     <!-- keyed by route name: the list screens share one component, so /coffees → /orders must remount it -->
-    <RouterView v-else v-slot="{ Component, route }"><component :is="Component" :key="route.name" /></RouterView>
+    <RouterView v-else v-slot="{ Component, route: { name } }">
+      <component :is="Component" v-if="Component" :key="name" />
+      <p v-else class="loading" role="status">Loading…</p>
+    </RouterView>
   </main>
   <VuAppToasts v-if="!service.down" />
   <FormDialog />
