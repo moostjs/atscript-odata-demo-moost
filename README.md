@@ -34,10 +34,11 @@ Its orders are draft-enabled, as in SAP CAP, and the server saves them like any 
 | `src/model/coffee-row.as` | you | the Sold column the server adds to Coffees, on a view of Coffees |
 | `src/server/space.ts` | you | the service as an Atscript DB space, with the server's credentials |
 | `src/server/controllers.ts` | you | one controller per entity set (Coffees' reads through its view and fills Sold), and the routes of the service's unbound operations |
-| `src/server/main.ts` | you | the Moost server: connects to the service, then registers the controllers, rate limits and value-help sets |
+| `src/server/main.ts` | you | the Moost server: connects to the service, then registers the controllers and value-help sets |
+| `src/server/limits.ts`, `src/server/logger.ts` | you | the requests and writes a visitor may make, and one log line per failed call |
 | `src/ui/api.ts` | you | the page's side: entity set and view URLs under `/api`, and calls of the unbound operations |
 | `src/ui/main.ts`, `src/ui/routes.ts`, `src/ui/screens/` | you | the page and its screens: one list screen for every entity set, the order page, the overview |
-| `src/ui/components/`, `src/ui/lib/` | you | the toolbar, the record form, the action bar, custom cells, toasts, the form dialog, About |
+| `src/ui/components/`, `src/ui/lib/` | you | the toolbar, the record form, the action bar, custom cells, toasts, the form dialog, About; the guard of unsaved edits (`leave-guard.ts`) and the keyboard focus (`focus.ts`) |
 | `vite.config.ts` | you | the Vite plugins, Moost's among them |
 | `uno.config.ts`, `src/ui/styles/app.css`, `public/` | you | the look: one palette on vunor, the fonts and the brand's images, and the layout |
 
