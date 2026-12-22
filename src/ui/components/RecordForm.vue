@@ -2,15 +2,17 @@
 // One record in a side sheet, or in a card on its own page, its form built from the set's /meta. "new" creates one.
 // A save sends only the changed fields, with the row's version token, which the server passes on. If someone changed
 // the row since, the save is refused: read it again and keep the user's edits on top. A message the service puts on
-// a field shows there.
+// a field shows there. Leaving unsaved edits asks first (lib/leave-guard.ts).
 // https://odata.atscript.dev/guide/writes#version-tokens, https://odata.atscript.dev/guide/errors#messages-by-field
 import { ClientError, VersionMismatchError } from "@atscript/db-client";
 import { FORM_ERROR_KEY, getMetaEntry, validatorErrorsToMap, type FormDef, type MetaResponse } from "@atscript/ui";
 import { AsForm, createAsFormDef, createDefaultTypes, type AsFormExposed } from "@atscript/vue-form";
 import { useTableContextOptional } from "@atscript/vue-table";
 import { onKeyStroke } from "@vueuse/core";
-import { computed, ref, shallowRef } from "vue";
+import { computed, nextTick, ref, shallowRef } from "vue";
 
+import { focusFirstField, useFocusReturn } from "../lib/focus";
+import { useLeaveGuard } from "../lib/leave-guard";
 import { errorText, toast } from "../lib/toasts";
 import CupScore from "./forms/CupScore.vue";
 import QuantityStepper from "./forms/QuantityStepper.vue";
@@ -24,7 +26,7 @@ const emit = defineEmits<{ close: []; saved: [id?: unknown]; loaded: [row: Row] 
 defineExpose({ reread });
 
 const entry = getMetaEntry(props.url); // the set's client, /meta and type, loaded once per set and shared with its table
-const table = useTableContextOptional(); // the table the form sits in: its confirm dialog asks before a delete
+const table = useTableContextOptional(); // the table the form sits in: its confirm dialog asks before a delete, or before edits are lost
 const client = entry.client;
 const types = createDefaultTypes();
 // The app's own field components, by the names `@ui.form.component` gives fields in src/model/roastery.ui.as.
@@ -38,6 +40,7 @@ const asForm = ref<AsFormExposed<{ value: Row }> | null>(null);
 const errors = ref<Record<string, string>>({});
 const saving = ref(false);
 const notice = ref("");
+const root = ref<HTMLElement>();
 const title = computed(() => (creating ? `New ${props.item}` : String(form.value?.formData.value[props.name] ?? "")));
 // When the row last changed
 const stamp = computed(() => {
@@ -49,6 +52,16 @@ const stamp = computed(() => {
 onKeyStroke("Escape", (event) => {
   if (props.sheet && !event.defaultPrevented && !document.querySelector("[role=listbox], [role=menu], [role=dialog], [role=alertdialog]")) emit("close"); // a picker or dialog closes first
 });
+
+useFocusReturn(root);
+useLeaveGuard(
+  () => asForm.value?.isDirty,
+  async () => {
+    const question = `Leave this ${props.item} without saving your changes?`;
+    return table ? table.state.prompt(question, { confirmButton: "Leave", cancelButton: "Stay" }) : window.confirm(question);
+  },
+  (route) => (props.sheet ? `${route.path}?${route.query.item}` : route.path), // an order's items open by ?item=
+);
 
 async function read(): Promise<Row> {
   const row = await client.one(key);
@@ -65,6 +78,8 @@ async function load() {
   if (!creating) built.formData.value = await read();
   else Object.assign(built.formData.value as Row, props.preset);
   form.value = built as typeof form.value;
+  await nextTick();
+  if (props.sheet || creating) focusFirstField(root.value);
 }
 load().catch((error) => toast("bad", `Could not open the ${props.item}`, errorText(error)));
 
@@ -76,6 +91,7 @@ async function save(data: unknown) {
     if (creating) {
       const { insertedId } = await client.insert(data as Row);
       toast("good", `Created ${props.item} ${insertedId}`);
+      asForm.value!.rebase(); // nothing unsaved is left
       return emit("saved", insertedId);
     }
     const patch = asForm.value!.getPatch();
@@ -96,6 +112,7 @@ async function remove() {
   try {
     await client.remove(key);
     toast("good", `Deleted ${title.value}`);
+    asForm.value!.rebase();
     emit("saved");
     emit("close");
   } catch (error) {
@@ -135,9 +152,9 @@ async function refused(error: unknown) {
 </script>
 
 <template>
-  <component :is="sheet ? 'aside' : 'section'" :class="sheet ? 'sheet' : 'card layer-0 details'" :aria-label="title">
+  <component :is="sheet ? 'aside' : 'section'" ref="root" :class="sheet ? 'sheet' : 'card layer-0 details'" :aria-label="title">
     <header v-if="sheet" class="sheet-hd">
-      <span class="kind">{{ creating ? "New" : "Edit" }} {{ item }}</span>
+      <span class="kind">{{ creating ? "New " : "Edit " }}{{ item }}</span>
       <button type="button" class="c8-flat btn btn-square" aria-label="Close" @click="emit('close')"><span class="i-as-close" /></button>
     </header>
     <h2 class="sheet-title"><slot v-if="form" name="art" :row="form.formData.value" />{{ sheet ? title : "Details" }}</h2>

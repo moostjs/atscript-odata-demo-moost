@@ -7,6 +7,7 @@ import { DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPor
 import { computed, ref, shallowRef, watch } from "vue";
 
 import { closeDialog, dialog } from "../lib/dialog";
+import { focusFirstField } from "../lib/focus";
 import { errorText, toast } from "../lib/toasts";
 
 const types = createDefaultTypes();
@@ -25,6 +26,7 @@ watch(dialog, (request) => {
 });
 
 async function submit(data: unknown) {
+  if (busy.value) return; // Submit stays focusable while it is off
   const request = dialog.value!;
   busy.value = true;
   try {
@@ -45,19 +47,19 @@ async function submit(data: unknown) {
   <DialogRoot :open="!!dialog" @update:open="closeDialog">
     <DialogPortal>
       <DialogOverlay class="as-action-form-overlay" />
-      <DialogContent v-if="shown && form" class="as-action-form-content">
+      <DialogContent v-if="shown && form" class="as-action-form-content" @open-auto-focus.prevent="focusFirstField($event.target as Element)">
         <header class="as-action-form-header">
           <DialogTitle class="as-action-form-title">{{ shown.title }}</DialogTitle>
           <DialogClose type="button" class="as-action-form-close" aria-label="Close"><span class="i-as-close" aria-hidden="true" /></DialogClose>
         </header>
         <div class="as-action-form-body">
           <DialogDescription class="as-sr-only">{{ shown.title }}</DialogDescription>
-          <!-- loading: the form is busy while the action runs (the submit button below is off for it too), so it can't be sent twice, and keyboard focus returns where it was -->
+          <!-- loading: the form is busy while the action runs, so it can't be sent twice, and keyboard focus returns where it was -->
           <AsForm id="form-dialog" :def="form.def" :form-data="form.formData" :types :errors :loading="busy" hide-root-title hide-submit @submit="submit" />
         </div>
         <footer class="as-action-form-footer">
           <DialogClose type="button" class="as-action-form-cancel">Cancel</DialogClose>
-          <button type="submit" form="form-dialog" class="as-action-form-submit" :disabled="busy">{{ shown.submitText }}</button>
+          <button type="submit" form="form-dialog" class="as-action-form-submit" :aria-disabled="busy">{{ shown.submitText }}</button>
         </footer>
       </DialogContent>
     </DialogPortal>
