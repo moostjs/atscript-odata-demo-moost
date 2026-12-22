@@ -34,7 +34,7 @@ function onKeydown(event: KeyboardEvent) {
   if (event.key === "Enter") {
     event.preventDefault(); // a note, not a submit
     add();
-  } else if (event.key === "Backspace" && typed.value === "" && notes.value.length) {
+  } else if (event.key === "Backspace" && !props.readonly && typed.value === "" && notes.value.length) {
     event.preventDefault();
     write(notes.value.slice(0, -1));
   }
@@ -54,7 +54,7 @@ function onFocusout(event: FocusEvent) {
       <div class="as-input-shell chips" :class="{ error: !!error }" @focusout="onFocusout" @click.self="input?.focus()">
         <span v-for="note in notes" :key="note" class="chip">
           {{ note }}
-          <button type="button" :aria-label="`Remove ${note}`" :disabled="disabled || readonly" @click="remove(note)">
+          <button v-if="!readonly" type="button" :aria-label="`Remove ${note}`" :disabled="disabled" @click="remove(note)">
             <span class="i-as-close" aria-hidden="true" />
           </button>
         </span>

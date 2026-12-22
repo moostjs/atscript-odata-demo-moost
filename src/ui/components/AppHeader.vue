@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// The wordmark, the screens, the theme toggle and About. `dark` on the header: vunor's dark layers inside it in both
-// themes, an espresso band.
+// The wordmark, the screens, what the app adds (the slot), the theme toggle and About. `dark` on the header: vunor's
+// dark layers inside it in both themes, an espresso band.
 import { useDark } from "@vueuse/core";
 
 import { nav } from "../routes";
@@ -18,6 +18,7 @@ const dark = useDark(); // `dark` on <html>: vunor's dark mode; follows the syst
       </RouterLink>
     </nav>
     <span class="spacer" />
+    <slot />
     <button type="button" class="c8-flat btn btn-square" :aria-label="dark ? 'Light theme' : 'Dark theme'" @click="dark = !dark">
       <span :class="dark ? 'i-as-sun' : 'i-as-moon'" />
     </button>
