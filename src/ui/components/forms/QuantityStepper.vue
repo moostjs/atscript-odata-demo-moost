@@ -50,7 +50,7 @@ const line = computed(() => {
   <AsFieldShell v-bind="$props">
     <template #default="{ inputId }">
       <div class="stepper">
-        <button type="button" class="layer-0 c8-flat btn btn-square" aria-label="5 kg less" :aria-disabled="!kg || kg <= MIN" :disabled="disabled || readonly" @click="kg && kg > MIN && step(-1)">
+        <button v-if="!readonly" type="button" class="layer-0 c8-flat btn btn-square" aria-label="5 kg less" :aria-disabled="!kg || kg <= MIN" :disabled="disabled" @click="kg && kg > MIN && step(-1)">
           <span aria-hidden="true">−</span>
         </button>
         <input
@@ -71,7 +71,7 @@ const line = computed(() => {
           @keydown="onKeydown"
           @blur="onBlur"
         />
-        <button type="button" class="layer-0 c8-flat btn btn-square" aria-label="5 kg more" :disabled="disabled || readonly" @click="step(1)">
+        <button v-if="!readonly" type="button" class="layer-0 c8-flat btn btn-square" aria-label="5 kg more" :disabled="disabled" @click="step(1)">
           <span aria-hidden="true">+</span>
         </button>
       </div>

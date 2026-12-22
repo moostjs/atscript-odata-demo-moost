@@ -5,7 +5,7 @@
 // a field shows there. Leaving unsaved edits asks first (lib/leave-guard.ts).
 // https://odata.atscript.dev/guide/writes#version-tokens, https://odata.atscript.dev/guide/errors#messages-by-field
 import { ClientError, VersionMismatchError } from "@atscript/db-client";
-import { FORM_ERROR_KEY, getMetaEntry, validatorErrorsToMap, type FormDef, type MetaResponse } from "@atscript/ui";
+import { FORM_ERROR_KEY, getMetaEntry, validatorErrorsToMap, type FormDef, type FormObjectFieldDef, type MetaResponse } from "@atscript/ui";
 import { AsForm, createAsFormDef, createDefaultTypes, type AsFormExposed } from "@atscript/vue-form";
 import { useTableContextOptional } from "@atscript/vue-table";
 import { onKeyStroke } from "@vueuse/core";
@@ -21,7 +21,8 @@ import SwitchField from "./forms/SwitchField.vue";
 import TagsField from "./forms/TagsField.vue";
 
 type Row = Record<string, unknown>;
-const props = defineProps<{ url: string; id: string; item: string; name: string; sheet?: boolean; preset?: Row }>();
+/** `locked`: the service takes no change to the record any more, so the form only shows it. */
+const props = defineProps<{ url: string; id: string; item: string; name: string; sheet?: boolean; locked?: boolean; preset?: Row }>();
 const emit = defineEmits<{ close: []; saved: [id?: unknown]; loaded: [row: Row] }>();
 defineExpose({ reread });
 
@@ -43,6 +44,16 @@ const notice = ref("");
 const failed = ref(""); // why the record could not be read
 const root = ref<HTMLElement>();
 const title = computed(() => (creating ? `New ${props.item}` : String(form.value?.formData.value[props.name] ?? "")));
+// The form's fields: a new record's without the computed ones (Sold), which have no value yet; a locked one's as the
+// computed ones are, read-only and never sent.
+const def = computed(() => {
+  const whole = form.value?.def;
+  if (!whole || !(creating || props.locked)) return whole;
+  const fields = creating ? whole.fields.filter((field) => !field.derived) : whole.fields.map((field) => ({ ...field, derived: true as const }));
+  const shown: FormDef = { ...whole, fields, mainFields: fields };
+  shown.rootField = { ...whole.rootField, objectDef: shown } as FormObjectFieldDef;
+  return shown;
+});
 // When the row last changed
 const stamp = computed(() => {
   const row = form.value?.formData.value;
@@ -155,7 +166,7 @@ async function refused(error: unknown) {
 <template>
   <component :is="sheet ? 'aside' : 'section'" ref="root" :class="sheet ? 'sheet' : 'card layer-0 details'" :aria-label="title">
     <header v-if="sheet" class="sheet-hd">
-      <span class="kind">{{ creating ? "New " : "Edit " }}{{ item }}</span>
+      <span class="kind">{{ creating ? "New " : locked ? "" : "Edit " }}{{ item }}</span>
       <button type="button" class="c8-flat btn btn-square" aria-label="Close" @click="emit('close')"><span class="i-as-close" /></button>
     </header>
     <h2 class="sheet-title"><slot v-if="form" name="art" :row="form.formData.value" />{{ sheet ? title : "Details" }}</h2>
@@ -166,14 +177,16 @@ async function refused(error: unknown) {
     </div>
     <p v-else-if="!form" class="loading" role="status">Loading…</p>
     <!-- loading: the form is busy while the save runs, so it can't be sent twice, and keyboard focus returns where it was -->
-    <AsForm v-if="form" ref="asForm" class="sheet-form" :def="form.def" :form-data="form.formData" :types :components :errors :loading="saving" track-changes hide-root-title @submit="save">
+    <AsForm v-if="form && def" ref="asForm" :key="String(locked)" class="sheet-form" :def :form-data="form.formData" :types :components :errors :loading="saving" track-changes hide-root-title @submit="save">
       <template #form.submit="{ isDirty }">
         <footer class="sheet-ft">
           <p v-if="stamp" class="stamp">{{ stamp }}</p>
-          <button v-if="!creating && meta?.crud.remove" type="button" class="scope-error c8-outlined btn" @click="remove">Delete</button>
-          <span class="spacer" />
-          <button type="button" class="c8-flat btn" :disabled="!creating && !isDirty" @click="discard">{{ creating ? "Cancel" : "Discard" }}</button>
-          <button type="submit" class="scope-primary c8-filled btn">{{ creating ? `Create ${item}` : "Save" }}</button>
+          <template v-if="!locked">
+            <button v-if="!creating && meta?.crud.remove" type="button" class="scope-error c8-outlined btn" @click="remove">Delete</button>
+            <span class="spacer" />
+            <button type="button" class="c8-flat btn" :disabled="!creating && !isDirty" @click="discard">{{ creating ? "Cancel" : "Discard" }}</button>
+            <button type="submit" class="scope-primary c8-filled btn">{{ creating ? `Create ${item}` : "Save" }}</button>
+          </template>
         </footer>
       </template>
     </AsForm>

@@ -1,10 +1,15 @@
 <script setup lang="ts">
 // The shell: header, the routed screen, toasts, the form dialog, and a footer with a note on the sample data.
+import { useTitle } from "@vueuse/core";
 import VuAppToasts from "vunor/AppToasts";
+import { useRoute } from "vue-router";
 
 import AppHeader from "./components/AppHeader.vue";
 import FormDialog from "./components/FormDialog.vue";
 import { service } from "./lib/service";
+
+const route = useRoute();
+useTitle(() => [route.meta.title, route.params.id, "Roastery"].filter(Boolean).join(" · ")); // "Coffees · 3 · Roastery"
 </script>
 
 <template>

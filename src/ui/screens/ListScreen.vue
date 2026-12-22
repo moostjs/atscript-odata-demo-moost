@@ -24,6 +24,7 @@ const url = urlOf(props.screen.type);
 const urlQuery = useTableUrlQuery(route, router); // filters, sorters and search live in the URL
 const columnNames = ref([...props.screen.columns]);
 const filterFields = ref([...props.screen.filters]);
+const sorters = ref([...(props.screen.sorters ?? [])]);
 const types = createDefaultCellTypes();
 const components = { roast: RoastCell, status: StatusCell }; // @ui.table.component in roastery.ui.as
 const root = ref<InstanceType<typeof AsTableRoot>>();
@@ -53,6 +54,7 @@ function saved(id?: unknown) {
     v-model:url-query="urlQuery"
     v-model:column-names="columnNames"
     v-model:filter-fields="filterFields"
+    v-model:sorters="sorters"
     :url
     :types
     :components

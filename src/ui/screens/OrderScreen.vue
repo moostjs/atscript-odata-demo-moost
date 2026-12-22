@@ -34,6 +34,8 @@ const newItem = computed(() => ({ ...ofOrder.value, currency_code: order.value?.
 
 const money = (value?: decimal) => formatDecimalForDisplay({ value, currency: order.value?.currency_code }); // as the table's cells
 const day = (value: unknown) => (value ? new Date(String(value)).toLocaleDateString(undefined, { day: "numeric", month: "short", timeZone: "UTC" }) : "—"); // a YYYY-MM-DD is midnight UTC: the day in UTC
+// The list as it was left, with its filters in the URL (vue-router keeps where Back goes in the history's state)
+const list = String(history.state.back ?? "").startsWith("/orders?") ? String(history.state.back) : "/orders";
 const openItem = (id: unknown) => router.replace({ query: { item: String(id) } });
 const closeItem = () => router.replace({ query: {} });
 
@@ -46,13 +48,13 @@ function itemSaved(query: (opts: { silent: boolean }) => unknown, id?: unknown) 
 
 <template>
   <div v-if="id === 'new'" class="page order">
-    <nav class="crumbs"><RouterLink to="/orders">Orders</RouterLink> / New order</nav>
-    <RecordForm :url="orders" id="new" item="order" name="ID" @close="router.push('/orders')" @saved="(created) => router.replace(`/orders/${created}`)" />
+    <nav class="crumbs"><RouterLink :to="list">Orders</RouterLink> / New order</nav>
+    <RecordForm :url="orders" id="new" item="order" name="ID" @close="router.push(list)" @saved="(created) => router.replace(`/orders/${created}`)" />
   </div>
   <AsTableRoot v-else :key="id" v-slot="{ totalCount, query }" v-model:column-names="itemColumns" :url="items" :types :force-filters="ofOrder">
     <div class="screen" :class="{ 'with-sheet': item }">
       <div class="page order">
-        <nav class="crumbs"><RouterLink to="/orders">Orders</RouterLink> / Order {{ id }}</nav>
+        <nav class="crumbs"><RouterLink :to="list">Orders</RouterLink> / Order {{ id }}</nav>
         <header v-if="order" class="card layer-0 order-hd">
           <div class="order-top">
             <h1>Order {{ order.ID }}</h1>
@@ -71,11 +73,12 @@ function itemSaved(query: (opts: { silent: boolean }) => unknown, id?: unknown) 
           <section v-if="order" class="card layer-0">
             <header class="items-hd">
               <h2>Items <span class="count">{{ totalCount }}</span></h2>
-              <button type="button" class="c8-chrome btn" @click="openItem('new')"><span class="i-as-plus" /> Add item</button>
+              <button v-if="order.canConfirm" type="button" class="c8-chrome btn" @click="openItem('new')"><span class="i-as-plus" /> Add item</button>
             </header>
             <AsTable @row-click="(row) => openItem(row.ID)" @main-action="(row) => openItem(row.ID)" />
           </section>
-          <RecordForm ref="details" :url="orders" :id item="order" name="ID" @loaded="(row) => (order = row)" @close="router.push('/orders')" />
+          <!-- the row says what the service still takes: changes until the order ships, items until it is confirmed -->
+          <RecordForm ref="details" :url="orders" :id item="order" name="ID" :locked="order && !order.canCancel" @loaded="(row) => (order = row)" @close="router.push(list)" />
         </div>
       </div>
       <RecordForm
@@ -87,6 +90,7 @@ function itemSaved(query: (opts: { silent: boolean }) => unknown, id?: unknown) 
         item="item"
         name="coffeeName"
         :preset="newItem"
+        :locked="!order.canConfirm"
         @close="closeItem"
         @saved="(created) => itemSaved(query, created)"
       />

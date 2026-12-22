@@ -28,6 +28,8 @@ export interface ListConfig<R = Record<string, unknown>> {
   /** Columns shown at first (the rest are in Columns), and the filters shown at first. */
   columns: (keyof R)[];
   filters: (keyof R)[];
+  /** How the list is sorted at first (as the service sends it when not set). */
+  sorters?: { field: keyof R; direction: "asc" | "desc" }[];
   /** A record opens on its own page (`<path>/:id`) instead of the side sheet. */
   page?: boolean;
   /** The rows' menu: the service's actions, and our own after them (`extra`). */
@@ -79,6 +81,7 @@ const orders: ListConfig<roastery.Order> = {
   name: "ID",
   columns: ["ID", "status_code", "cafe_ID", "country_code", "orderDate", "deliveryDate", "total"],
   filters: ["status_code", "country_code", "cafe_ID", "orderDate"],
+  sorters: [{ field: "ID", direction: "desc" }], // the newest first: those still to confirm and ship
   page: true,
   blockSize: 15, // fewer rows than a filter matches, so the table offers "Select all N matching"
 };
@@ -98,13 +101,14 @@ export const nav = [{ path: "/", title: "Overview" }, coffees, orders, cafes];
 
 const ID = ":id(\\d+|new)"; // a record's number, or a new one
 export const routes: RouteRecordRaw[] = [
-  { path: "/", name: "overview", component: OverviewScreen },
-  { path: `/orders/${ID}`, name: "order", component: OrderScreen, props: true },
+  { path: "/", name: "overview", component: OverviewScreen, meta: { title: "Overview" } },
+  { path: `/orders/${ID}`, name: "order", component: OrderScreen, props: true, meta: { title: "Orders" } },
   ...[coffees, orders, cafes].map((screen) => ({
     path: `${screen.path}${screen.page ? "" : `/${ID}?`}`,
     name: screen.path.slice(1),
     component: ListScreen,
     props: { screen },
+    meta: { title: screen.title },
   })),
-  { path: "/:path(.*)*", name: "not-found", component: NotFoundScreen },
+  { path: "/:path(.*)*", name: "not-found", component: NotFoundScreen, meta: { title: "Not found" } },
 ];
