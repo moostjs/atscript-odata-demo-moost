@@ -15,11 +15,13 @@ export interface Coffee {
     ID: number.int.int32
 
     @meta.label 'Name'
+    @meta.required
     @expect.maxLength 60
     @ui.dict.label
     name: string
 
     @meta.label 'Origin'
+    @meta.required
     @expect.maxLength 2
     @ui.valueHelp Country, 'code', `isOrigin = true`
     @ui.valueHelp.fill 'originName', 'name'
@@ -51,6 +53,7 @@ export interface Coffee {
     regionName?: string
 
     @meta.label 'Process'
+    @meta.required
     @expect.maxLength 1
     @ui.valueHelp Process, 'code'
     @ui.valueHelp.fill 'processName', 'name'
@@ -128,11 +131,13 @@ export interface Cafe {
     ID: number.int.int32
 
     @meta.label 'Name'
+    @meta.required
     @expect.maxLength 60
     @ui.dict.label
     name: string
 
     @meta.label 'Country'
+    @meta.required
     @expect.maxLength 2
     @ui.valueHelp Country, 'code', `isMarket = true`
     @ui.valueHelp.fill 'countryName', 'name'
@@ -194,6 +199,7 @@ export interface Order {
     @meta.label 'Café'
     @db.writable.create
     @ui.valueHelp Cafe, 'ID', `country_code = Order.country_code`
+    @ui.valueHelp.fill 'country_code', 'country_code'
     @ui.valueHelp.fill 'cafeName', 'name'
     @ui.valueHelp.fill 'city', 'city'
     @ui.valueHelp.column 'country_code'

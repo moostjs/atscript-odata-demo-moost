@@ -97,18 +97,20 @@ annotate Order {
     @ui.table.width '13ch'
     status_code
 
-    @ui.form.grid.colSpan 'half'
-    @ui.table.width '21ch'
-    country_code
-
-    // Set on create only (Core.Immutable in the $metadata, @db.writable.create in the generated type): the edit form
-    // shows the café read-only and never sends it, and the server drops it from an update.
-    // https://odata.atscript.dev/guide/generating-models#the-as-file
-    @ui.form.grid.colSpan 'half'
+    // First in the form, as picking it fills the country and the city. Set on create only (Core.Immutable in the
+    // $metadata, @db.writable.create in the generated type): the edit form shows the café read-only and never sends it,
+    // and the server drops it from an update. https://odata.atscript.dev/guide/generating-models#the-as-file
+    @ui.form.order 1
     @ui.table.width '25ch'
     @ui.table.fill
     cafe_ID
 
+    @ui.form.order 2
+    @ui.form.grid.colSpan 'half'
+    @ui.table.width '21ch'
+    country_code
+
+    @ui.form.order 3
     @ui.form.grid.colSpan 'half'
     city
 
