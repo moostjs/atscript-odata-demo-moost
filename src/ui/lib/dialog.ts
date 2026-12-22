@@ -8,7 +8,7 @@ export interface DialogRequest<T extends TAtscriptAnnotatedType = TAtscriptAnnot
   submitText: string;
   type: T;
   data?: Partial<TAtscriptDataType<T>>;
-  /** Runs on submit. A ClientError with messages by field keeps the dialog open with them. */
+  /** Runs on submit. An error keeps the dialog open and shows there. */
   submit(data: TAtscriptDataType<T>): Promise<unknown>;
 }
 

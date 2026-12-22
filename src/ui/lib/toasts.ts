@@ -21,6 +21,7 @@ export function errorText(error: unknown): string {
 /** A table action settled: what ran, what the service said, which rows it skipped or refused. */
 export function actionToast(action: TVueTableActionInfo, result: ActionResult): void {
   const label = action.label ?? action.name;
+  if (!result.ok && action.inputForm) return; // its dialog stays open and shows why
   if (!result.ok) return toast("bad", `${label} failed`, errorText(result.error));
   if (result.kind === "backend") outcomeToast(label, (result.target?.summary ?? result.data) as Outcome, result.message);
 }

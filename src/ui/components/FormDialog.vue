@@ -1,14 +1,15 @@
 <script setup lang="ts">
-// A form in a dialog, styled as Atscript UI's own action dialogs: the service's messages land on its fields.
+// A form in a dialog, as Atscript UI's own action dialogs: it stays open until the run succeeds, and the service's
+// messages land on its fields, any other above them.
 import { ClientError } from "@atscript/db-client";
-import { validatorErrorsToMap } from "@atscript/ui";
+import { FORM_ERROR_KEY, validatorErrorsToMap } from "@atscript/ui";
 import { AsForm, createAsFormDef, createDefaultTypes } from "@atscript/vue-form";
 import { DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from "reka-ui";
 import { computed, ref, shallowRef, watch } from "vue";
 
 import { closeDialog, dialog } from "../lib/dialog";
 import { focusFirstField } from "../lib/focus";
-import { errorText, toast } from "../lib/toasts";
+import { errorText } from "../lib/toasts";
 
 const types = createDefaultTypes();
 const errors = ref<Record<string, string>>({});
@@ -34,9 +35,7 @@ async function submit(data: unknown) {
     closeDialog();
   } catch (error) {
     errors.value = error instanceof ClientError ? validatorErrorsToMap(error.errors) : {};
-    if (Object.keys(errors.value).length) return; // shown on the fields; the dialog stays
-    toast("bad", `${request.title} failed`, errorText(error));
-    closeDialog();
+    if (Object.keys(errors.value).length === 0) errors.value = { [FORM_ERROR_KEY]: errorText(error) };
   } finally {
     busy.value = false;
   }
