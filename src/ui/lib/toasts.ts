@@ -1,5 +1,5 @@
 // The outcome of every save and action, in the service's words where it sent some.
-import { ClientError, type TDbActionTargetSummary } from "@atscript/db-client";
+import { ClientError, VersionMismatchError, type TDbActionTargetSummary } from "@atscript/db-client";
 import type { ActionResult, TVueTableActionInfo } from "@atscript/vue-table";
 import { useAppToasts } from "vunor";
 
@@ -13,6 +13,7 @@ export function toast(tone: "good" | "bad" | "calm", title: string, message = ""
 
 /** An error's message, with the messages by row or field the service sent with it. */
 export function errorText(error: unknown): string {
+  if (error instanceof VersionMismatchError) return "Changed by someone else in the meantime. Look at it and try again.";
   const lines = error instanceof ClientError ? error.errors.map((e) => e.message) : [];
   return [...new Set([error instanceof Error ? error.message : String(error), ...lines])].join(" · ");
 }
@@ -31,13 +32,13 @@ const idOf = (entry: { id: unknown }) => Object.values(entry.id as object).join(
 export function outcomeToast(label: string, data: Outcome = {}, message = data.message): void {
   const values = [data.value].flat().filter((v) => typeof v === "number" || typeof v === "string");
   const skipped = Map.groupBy(data.skipped ?? [], (row) => row.reason ?? "not available");
+  const several = (data.matched ?? 0) > 1;
   const lines = [
-    message,
-    values.length && values.join(" · "),
+    !several && (message ?? values.join(" · ")), // of several rows it would be the last one's
     // An error the service raised names its row; any other reason gets the row's id.
     ...(data.failed ?? []).map((row) => (row.status !== undefined ? row.reason : `${idOf(row)}: ${row.reason ?? "not run"}`)),
     ...[...skipped].map(([reason, rows]) => `Skipped ${rows.map(idOf).join(", ")}: ${reason}`),
   ];
-  const title = (data.matched ?? 0) > 1 ? `${label}: ${data.processed} of ${data.matched} done` : label;
+  const title = several ? `${label}: ${data.processed} of ${data.matched} done` : label;
   toast(data.failed?.length ? "bad" : "good", title, lines.filter(Boolean).join("\n"));
 }
