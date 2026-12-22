@@ -24,6 +24,20 @@ uses the public service at `https://demo.odata.atscript.dev/odata/v4/roastery`. 
 resets every 30 minutes.
 Its orders are draft-enabled, as in SAP CAP, and the server saves them like any other record.
 
+## Two sample users
+
+The menu in the header switches between two users. There is no sign-in: a cookie names the user, so anyone may be anyone.
+`currentUser()` in `src/server/users.ts` is the one place to change: in your app it returns the signed-in user, for
+example with [Aooth](https://aooth.moost.org/moost/auth-guard).
+
+- **Marco, manager** (the default) sees and does everything.
+- **Lena, sales Germany** works with the cafés in Germany, the orders that ship there and their items. She creates and
+  edits them, and confirms, ships and cancels the orders. Coffees are read-only for her.
+
+The rules are in one file, `src/server/rules.ts`, as hooks of [Moost DB](https://db.atscript.dev/http/customization) that
+every controller takes. The page has no copy of them: it shows the buttons `/meta` offers the user. The service never
+sees Marco or Lena, only the server's technical user. Sold and the bestsellers count every country's orders.
+
 ## What's where
 
 | Path | Written by | What |
@@ -34,11 +48,12 @@ Its orders are draft-enabled, as in SAP CAP, and the server saves them like any 
 | `src/model/coffee-row.as` | you | the Sold column the server adds to Coffees, on a view of Coffees |
 | `src/server/space.ts` | you | the service as an Atscript DB space, with the server's credentials |
 | `src/server/controllers.ts` | you | one controller per entity set (Coffees' reads through its view and fills Sold), and the routes of the service's unbound operations |
+| `src/server/users.ts`, `src/server/rules.ts` | you | the two sample users, and what each may see and do |
 | `src/server/main.ts` | you | the Moost server: connects to the service, then registers the controllers and value-help sets |
 | `src/server/limits.ts`, `src/server/logger.ts` | you | the requests and writes a visitor may make, and one log line per failed call |
 | `src/ui/api.ts` | you | the page's side: entity set and view URLs under `/api`, and calls of the unbound operations |
 | `src/ui/main.ts`, `src/ui/routes.ts`, `src/ui/screens/` | you | the page and its screens: one list screen for every entity set, the order page, the overview |
-| `src/ui/components/`, `src/ui/lib/` | you | the toolbar, the record form, the action bar, custom cells, toasts, the form dialog, About; the guard of unsaved edits (`leave-guard.ts`) and the keyboard focus (`focus.ts`) |
+| `src/ui/components/`, `src/ui/lib/` | you | the toolbar, the record form, the action bar, custom cells, toasts, the form dialog, the user menu, About; the guard of unsaved edits (`leave-guard.ts`) and the keyboard focus (`focus.ts`) |
 | `vite.config.ts` | you | the Vite plugins, Moost's among them |
 | `uno.config.ts`, `src/ui/styles/app.css`, `public/` | you | the look: one palette on vunor, the fonts and the brand's images, and the layout |
 
@@ -49,9 +64,10 @@ Read the code in this order:
 3. `src/model/`
 4. `src/server/space.ts`
 5. `src/server/controllers.ts`
-6. `src/server/main.ts`
-7. `src/ui/api.ts`
-8. `src/ui/screens/`
+6. `src/server/users.ts` and `src/server/rules.ts`
+7. `src/server/main.ts`
+8. `src/ui/api.ts`
+9. `src/ui/screens/`
 
 The [walkthrough](https://odata.atscript.dev/demo/moost) goes through it with links to each guide page.
 

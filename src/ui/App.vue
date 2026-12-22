@@ -1,11 +1,13 @@
 <script setup lang="ts">
-// The shell: header, the routed screen, toasts, the form dialog, and a footer with a note on the sample data.
+// The shell: header with the user menu, the routed screen, toasts, the form dialog, and a footer with a note on the
+// sample data.
 import { useTitle } from "@vueuse/core";
 import VuAppToasts from "vunor/AppToasts";
 import { useRoute } from "vue-router";
 
 import AppHeader from "./components/AppHeader.vue";
 import FormDialog from "./components/FormDialog.vue";
+import UserMenu from "./components/UserMenu.vue";
 import { service } from "./lib/service";
 
 const route = useRoute();
@@ -13,7 +15,7 @@ useTitle(() => [route.meta.title, route.params.id, "Roastery"].filter(Boolean).j
 </script>
 
 <template>
-  <AppHeader />
+  <AppHeader><UserMenu /></AppHeader>
   <main>
     <section v-if="service.down" class="card layer-0 message" role="alert">
       <h1>The service is not answering. Try again in a minute.</h1>

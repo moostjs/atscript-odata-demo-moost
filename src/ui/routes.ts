@@ -8,6 +8,7 @@ import { ops } from "../generated/roastery.model.gen";
 import { CoffeeRow } from "../model/coffee-row.as";
 import { roasteryOps } from "./api";
 import { openDialog } from "./lib/dialog";
+import { me } from "./lib/me";
 import { toast } from "./lib/toasts";
 import ListScreen from "./screens/ListScreen.vue";
 import NotFoundScreen from "./screens/NotFoundScreen.vue";
@@ -42,10 +43,11 @@ export interface ListConfig<R = Record<string, unknown>> {
 
 /** "Receive beans…" on a coffee: an `extra` row action over the service's unbound action receiveBeans, its
  *  parameters in a dialog, posted to the server's operations route (a message the service puts on a parameter
- *  lands on its field). https://odata.atscript.dev/guide/operations#calling-them */
+ *  lands on its field). Only a manager has it. https://odata.atscript.dev/guide/operations#calling-them */
 const receiveBeans: LocalRowAction = {
   name: "receiveBeans",
   label: "Receive beans…",
+  enabled: () => me.value?.user.role === "manager",
   onInvoke: (row) =>
     openDialog({
       title: `Receive beans · ${row.name}`,
