@@ -49,7 +49,7 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 
 /* Table and its cells */
 .list-table { height: calc(100vh - 290px); min-height: 320px; font-size: 13px; }
-.named { display: flex; align-items: center; gap: 9px; white-space: normal; line-height: 1.3; }
+.named { display: flex; align-items: center; gap: 9px; white-space: normal; font-weight: 560; line-height: 1.3; }
 .label-art { width: 24px; flex: none; }
 .label-art text { font: 800 8px var(--display); text-anchor: middle; dominant-baseline: central; }
 .roast { display: inline-flex; gap: 3px; }

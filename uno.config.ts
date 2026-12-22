@@ -41,6 +41,7 @@ const app = defineShortcuts({
   search: { "": "scope-primary layer-0 h-fingertip current-outline-hl", "focus-within:": "current-border-hl outline i8-apply-outline", "[&>span]:": "text-current/60" },
   "more-filters": "scope-primary text-current-hl",
   selcount: "scope-primary bg-current-hl/15 text-current-hl", // as Atscript UI's filter chips
+  named: { [whenCanHover]: { "hover:": "scope-primary text-current-hl underline" } }, // the link to a record
   roast: { "[&_b]:": "scope-secondary bg-scope-color-500/25", "[&_b.on]:": "bg-scope-color-500" },
   pill: {
     "": "scope-grey surface-100", // Delivered

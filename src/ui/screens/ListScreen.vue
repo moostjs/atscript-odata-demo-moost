@@ -9,7 +9,6 @@ import { ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
 import { urlOf } from "../api";
-import CoffeeCell from "../components/CoffeeCell.vue";
 import LabelArt from "../components/LabelArt.vue";
 import RecordForm from "../components/RecordForm.vue";
 import RoastCell from "../components/RoastCell.vue";
@@ -26,11 +25,12 @@ const urlQuery = useTableUrlQuery(route, router); // filters, sorters and search
 const columnNames = ref([...props.screen.columns]);
 const filterFields = ref([...props.screen.filters]);
 const types = createDefaultCellTypes();
-const components = { coffee: CoffeeCell, roast: RoastCell, status: StatusCell }; // @ui.table.component in roastery.ui.as
+const components = { roast: RoastCell, status: StatusCell }; // @ui.table.component in roastery.ui.as
 const root = ref<InstanceType<typeof AsTableRoot>>();
 const sheet = ref<InstanceType<typeof RecordForm>>();
 
-const open = (id: unknown, replace = false) => router[replace ? "replace" : "push"]({ path: `${props.screen.path}/${id}`, query: props.screen.page ? {} : route.query });
+const pageOf = (id: unknown) => ({ path: `${props.screen.path}/${id}`, query: props.screen.page ? {} : route.query });
+const open = (id: unknown, replace = false) => router[replace ? "replace" : "push"](pageOf(id));
 const close = () => router.push({ path: props.screen.path, query: route.query });
 const refresh = () => root.value?.state.query({ silent: true });
 
@@ -49,7 +49,7 @@ function saved(id?: unknown) {
 <template>
   <AsTableRoot
     ref="root"
-    v-slot="{ tableDef, totalCount }"
+    v-slot="{ tableDef, totalCount, cellText }"
     v-model:url-query="urlQuery"
     v-model:column-names="columnNames"
     v-model:filter-fields="filterFields"
@@ -77,7 +77,12 @@ function saved(id?: unknown) {
             :row-height="48"
             @row-click="(row) => open(row[tableDef!.primaryKeys[0]!])"
             @main-action="(row) => open(row[tableDef!.primaryKeys[0]!])"
-          />
+          >
+            <!-- the record's name is a link: Tab and Enter open it, cmd-click in a new tab -->
+            <template #cell-ID="{ row, column }">
+              <RouterLink class="named" :to="pageOf(row.ID)" @click.stop><LabelArt v-if="screen.art" :row />{{ cellText(row, column) }}</RouterLink>
+            </template>
+          </AsWindowTable>
         </section>
       </div>
       <RecordForm
