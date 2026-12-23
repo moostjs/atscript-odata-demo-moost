@@ -179,7 +179,7 @@ async function refused(error: unknown) {
     </div>
     <p v-else-if="!form" class="loading" role="status">Loading…</p>
     <!-- loading: the form is busy while the save runs, so it can't be sent twice, and keyboard focus returns where it was -->
-    <AsForm v-if="form && def" ref="asForm" :key="String(readOnly)" class="sheet-form" :def :form-data="form.formData" :types :components :errors :loading="saving" track-changes hide-root-title @submit="save">
+    <AsForm v-if="form && def" ref="asForm" class="sheet-form" :def :form-data="form.formData" :types :components :errors :loading="saving" track-changes hide-root-title @submit="save">
       <template #form.submit="{ isDirty }">
         <footer class="sheet-ft">
           <p v-if="stamp" class="stamp">{{ stamp }}</p>
