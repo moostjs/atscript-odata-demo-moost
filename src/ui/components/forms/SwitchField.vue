@@ -3,7 +3,7 @@
 // active (On sale) by `@ui.form.component 'switch'` in src/model/roastery.ui.as; RecordForm.vue registers the name.
 // AsFieldShell draws the label, the error and the change marker and wires their ids; this draws only the control.
 // It always writes true or false; a null reads as off.
-// https://ui.atscript.dev/forms/customization#level-3-wrap-with-asfieldshell
+// https://ui.atscript.dev/forms/customization
 import { AsFieldShell, type TAsComponentProps } from "@atscript/vue-form";
 
 const props = defineProps<TAsComponentProps<boolean | null | undefined>>();

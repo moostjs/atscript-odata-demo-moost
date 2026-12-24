@@ -5,7 +5,7 @@
 // as a decimal string, and emptied it writes the field's emptiedValue (null on an edit form, so a save clears the
 // score; unset on a new coffee's). The grade is tied to the input by aria-describedby.
 // https://ui.atscript.dev/forms/custom-components#useasdate-useasnumber-useasdecimal-useasdualinput
-import { AsFieldShell, useAsDecimal, type TAsComponentProps } from "@atscript/vue-form";
+import { AsFieldShell, selectOnFocus, useAsDecimal, type TAsComponentProps } from "@atscript/vue-form";
 import { computed, ref } from "vue";
 
 const props = defineProps<TAsComponentProps<string | null | undefined>>();
@@ -23,6 +23,11 @@ const GRADES = [
   [0, "below", "Below specialty"],
 ] as const;
 const grade = computed(() => (rawValue.value === "" ? undefined : GRADES.find(([from]) => Number(rawValue.value) >= from)));
+
+function onFocus(event: FocusEvent) {
+  typing.value = displayValue.value;
+  selectOnFocus(event);
+}
 
 function onInput(event: Event) {
   typing.value = (event.target as HTMLInputElement).value;
@@ -51,7 +56,7 @@ function onBlur() {
         :aria-required="required || undefined"
         :aria-invalid="!!error || undefined"
         :aria-describedby="[ariaDescribedBy, grade && `${inputId}-grade`].filter(Boolean).join(' ') || undefined"
-        @focus="typing = displayValue"
+        @focus="onFocus"
         @input="onInput"
         @blur="onBlur"
       />

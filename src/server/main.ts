@@ -30,7 +30,7 @@ const http = new MoostHttp({ trustProxy, router: { disableDuplicatePath: true },
 
 const app = new Moost();
 app.applyGlobalInterceptors(...limits); // of requests and writes, per visitor (limits.ts)
-app.adapter(http).listen(); // @moostjs/vite serves it: inside Vite in development, from dist/server when built
+app.adapter(http);
 app.registerControllers(
   ...own,
   OperationsController,
@@ -40,3 +40,4 @@ app.registerControllers(
   ...valueHelpControllers(space, { prefix: "api", own }),
 );
 await app.init();
+await http.listen(); // @moostjs/vite serves it: inside Vite in development, from dist/server when built

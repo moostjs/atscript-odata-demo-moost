@@ -5,7 +5,7 @@
 // OrderItem's quantityKg by `@ui.form.component 'quantity'`; AsFieldShell draws the label, the error and the change
 // marker. https://ui.atscript.dev/forms/custom-components#useasdata
 import { formatDecimalForDisplay } from "@atscript/ui";
-import { AsFieldShell, useAsData, type TAsComponentProps } from "@atscript/vue-form";
+import { AsFieldShell, selectOnFocus, useAsData, type TAsComponentProps } from "@atscript/vue-form";
 import { computed } from "vue";
 
 const props = defineProps<TAsComponentProps<number | null | undefined>>();
@@ -67,6 +67,7 @@ const line = computed(() => {
           :aria-required="required || undefined"
           :aria-invalid="!!error || undefined"
           :aria-describedby="[ariaDescribedBy, line && lineId].filter(Boolean).join(' ') || undefined"
+          @focus="selectOnFocus"
           @input="onInput"
           @keydown="onKeydown"
           @blur="onBlur"

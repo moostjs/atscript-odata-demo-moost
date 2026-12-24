@@ -31,7 +31,7 @@ const table = useTableContextOptional(); // the table the form sits in: its conf
 const client = entry.client;
 const types = createDefaultTypes();
 // The app's own field components, by the names `@ui.form.component` gives fields in src/model/roastery.ui.as.
-// https://ui.atscript.dev/forms/customization#level-2-per-field-named-component
+// https://ui.atscript.dev/forms/customization
 const components = { switch: SwitchField, "roast-scale": RoastScale, tags: TagsField, "cup-score": CupScore, quantity: QuantityStepper };
 const creating = props.id === "new";
 const key: Row = {};
