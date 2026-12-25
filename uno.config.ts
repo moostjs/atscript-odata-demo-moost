@@ -40,7 +40,7 @@ const app = defineShortcuts({
   "toast-root": { "": "layer-0 shadow-popup", "[&.good]:": "current-hl-good-500", "[&.bad]:": "current-hl-error-500", "[&.calm]:": "current-hl-warn-500" },
 
   // Lists, records and the order page
-  search: { "": "scope-primary layer-0 h-fingertip current-outline-hl", "focus-within:": "current-border-hl outline i8-apply-outline", "[&>span]:": "text-current/60" },
+  search: { "": "scope-primary layer-0 h-fingertip current-outline-hl", "focus-within:": "current-border-hl outline i8-apply-outline", "[&>span]:": "text-current/60", "[&>input]:placeholder:": "text-current/65" },
   "more-filters": "scope-primary text-current-hl",
   selcount: "scope-primary bg-current-hl/15 text-current-hl", // as Atscript UI's filter chips
   named: { [whenCanHover]: { "hover:": "scope-primary text-current-hl underline" } }, // the link to a record
