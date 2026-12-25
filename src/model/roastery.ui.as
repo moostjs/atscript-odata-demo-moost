@@ -2,6 +2,7 @@
 // hidden fields, custom cells and custom form fields (components/forms/, registered in RecordForm.vue).
 // The blocks change the generated types in place; src/server/space.ts imports this file before the types are used.
 // A new record's form starts at the service's defaults (roast 3, on sale), which the generator writes as @meta.default.
+// A required number without a default (a price, a quantity) starts empty, and the form asks for it.
 // https://odata.atscript.dev/guide/generating-models#enrich-the-generated-types
 import { Cafe, Coffee, CoffeeRepriceParams, Order, OrderItem } from '../generated/roastery'
 

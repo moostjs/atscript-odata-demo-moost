@@ -1,4 +1,7 @@
 // The keyboard focus of a sheet or a dialog: into its first field as it opens, and back where it was as it closes.
+// Atscript UI has focusFirstField() and rememberFocus() for dialogs: https://ui.atscript.dev/forms/own-ui#a-dialog-of-your-own
+// These two differ where a sheet stays beside its table: an opened order item starts in Quantity, past its picked
+// coffee, and closing leaves the focus on a row the user has clicked meanwhile.
 import { onBeforeUnmount, type Ref } from "vue";
 
 /** Focuses the first field of `root` that takes input, else its first button. A picker opens its list with the focus,
