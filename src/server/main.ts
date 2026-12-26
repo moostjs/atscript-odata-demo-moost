@@ -36,7 +36,7 @@ app.registerControllers(
   OperationsController,
   MeController,
   // Read-only controllers for the code lists the forms and filters pick from (/api/roastery/Countries, …):
-  // a value help appears only where its target set has a URL. https://odata.atscript.dev/guide/server#value-help-controllers
+  // a value help appears only where its target set has a URL. https://odata.atscript.dev/guide/value-help-controllers
   ...valueHelpControllers(space, { prefix: "api", own }),
 );
 await app.init();

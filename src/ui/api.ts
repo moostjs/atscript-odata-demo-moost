@@ -19,5 +19,5 @@ export const client = <T extends TAtscriptAnnotatedType>(type: T) => getDefaultC
 
 /** The unbound operations, POST routes of the server's operations controller: roasteryOps.call(ops.bestsellers,
  *  params), typed by the generated handle. A refusal throws a ClientError, its messages by parameter.
- *  https://odata.atscript.dev/guide/operations#from-a-moost-page */
+ *  https://odata.atscript.dev/guide/operations-server#from-a-moost-page */
 export const roasteryOps = operationsClient("/api/roastery/ops", { fetch: serviceFetch });

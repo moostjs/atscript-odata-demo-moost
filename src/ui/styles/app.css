@@ -80,6 +80,7 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .items-hd { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 10px 16px; border-bottom-width: 1px; }
 
 /* Side sheet */
+:is(.sheet, .details):focus { outline: none; } /* it holds the focus until its first field takes it */
 .sheet { position: sticky; top: var(--hdr); height: calc(100vh - var(--hdr)); display: flex; flex-direction: column; min-width: 0; border-left-width: 1px; }
 .sheet-hd { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-bottom-width: 1px; }
 .sheet-hd .kind { margin-right: auto; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
@@ -190,6 +191,7 @@ main > .loading { min-height: 100vh; } /* the footer stays below the screen to c
 @media (max-width: 1023px) {
   .screen.with-sheet, .ov { grid-template-columns: minmax(0, 1fr); }
   .sheet { position: fixed; inset: var(--hdr) 0 0 auto; width: min(440px, 100vw); z-index: 24; }
+  .toasts-viewport { --viewport-padding: 12px; top: env(safe-area-inset-top); bottom: auto; } /* clear of the sheet's buttons */
 }
 @media (max-width: 719px) {
   :root { --hdr: 0px; }

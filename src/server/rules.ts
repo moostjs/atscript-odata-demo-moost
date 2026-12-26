@@ -1,6 +1,6 @@
 // What sales may see and do, in one place: forUser() adds it to a controller's base with Moost DB's hooks, so every
 // route of the controller follows it. A manager's requests pass as they are.
-// https://odata.atscript.dev/guide/server#your-own-base-class, https://db.atscript.dev/http/customization
+// https://odata.atscript.dev/guide/own-rules#your-own-base-class, https://db.atscript.dev/http/customization
 import { andFilters, type FilterExpr, type TDbWriteGuardContext, type TMetaResponse } from "@atscript/db";
 import { notFoundError, type TDbControlsType, type TDbRequestContext, type TDbRequestEndpoint } from "@atscript/moost-db";
 import type { ODataTableController } from "@atscript/moost-odata";

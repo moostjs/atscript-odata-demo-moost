@@ -3,15 +3,15 @@
 // A save sends only the changed fields, with the row's version token, which the server passes on. If someone changed
 // the row since, the save is refused: read it again and keep the user's edits on top. A message the service puts on
 // a field shows there. Leaving unsaved edits asks first (lib/leave-guard.ts).
-// https://odata.atscript.dev/guide/writes#version-tokens, https://odata.atscript.dev/guide/errors#messages-by-field
+// https://odata.atscript.dev/guide/version-tokens, https://odata.atscript.dev/guide/errors#messages-by-field
 import { ClientError, VersionMismatchError } from "@atscript/db-client";
 import { FORM_ERROR_KEY, getMetaEntry, validatorErrorsToMap, type FormDef, type FormObjectFieldDef, type MetaResponse } from "@atscript/ui";
-import { AsForm, createAsFormDef, createDefaultTypes, type AsFormExposed } from "@atscript/vue-form";
+import { AsForm, createAsFormDef, createDefaultTypes, focusFirstField, type AsFormExposed } from "@atscript/vue-form";
 import { useTableContextOptional } from "@atscript/vue-table";
 import { onKeyStroke } from "@vueuse/core";
 import { computed, nextTick, ref, shallowRef } from "vue";
 
-import { focusFirstField, useFocusReturn } from "../lib/focus";
+import { useFocusReturn } from "../lib/focus";
 import { useLeaveGuard } from "../lib/leave-guard";
 import { errorText, toast } from "../lib/toasts";
 import CupScore from "./forms/CupScore.vue";
@@ -93,7 +93,10 @@ async function load() {
   else Object.assign(built.formData.value as Row, props.preset);
   form.value = built as typeof form.value;
   await nextTick();
-  if (props.sheet || creating) focusFirstField(root.value);
+  if (props.sheet || creating) {
+    root.value?.focus({ preventScroll: true }); // focusFirstField() takes the focus from nothing outside the form
+    focusFirstField(root.value);
+  }
 }
 load().catch((error) => (failed.value = errorText(error)));
 
@@ -138,6 +141,7 @@ async function remove() {
 async function reread() {
   try {
     asForm.value?.rebaseOnto({ value: await read() }, { conflict: "ours" });
+    errors.value = {}; // they were about the row before; the next save tells what is still wrong
   } catch (error) {
     toast("bad", `Could not read the ${props.item} again`, errorText(error));
   }
@@ -166,7 +170,7 @@ async function refused(error: unknown) {
 </script>
 
 <template>
-  <component :is="sheet ? 'aside' : 'section'" ref="root" :class="sheet ? 'sheet' : 'card layer-0 details'" :aria-label="title">
+  <component :is="sheet ? 'aside' : 'section'" ref="root" tabindex="-1" :class="sheet ? 'sheet' : 'card layer-0 details'" :aria-label="title">
     <header v-if="sheet" class="sheet-hd">
       <span class="kind">{{ creating ? "New " : readOnly ? "" : "Edit " }}{{ item }}</span>
       <button type="button" class="c8-flat btn btn-square" aria-label="Close" @click="emit('close')"><span class="i-as-close" /></button>

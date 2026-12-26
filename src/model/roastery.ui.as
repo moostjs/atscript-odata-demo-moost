@@ -100,7 +100,7 @@ annotate Order {
 
     // First in the form, as picking it fills the country and the city. Set on create only (Core.Immutable in the
     // $metadata, @db.writable.create in the generated type): the edit form shows the café read-only and never sends it,
-    // and the server drops it from an update. https://odata.atscript.dev/guide/generating-models#the-as-file
+    // and the server drops it from an update. https://odata.atscript.dev/guide/what-is-generated#the-as-file
     @ui.form.order 1
     @ui.table.width '25ch'
     @ui.table.fill

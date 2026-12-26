@@ -3,12 +3,11 @@
 // messages land on its fields, any other above them.
 import { ClientError } from "@atscript/db-client";
 import { FORM_ERROR_KEY, validatorErrorsToMap } from "@atscript/ui";
-import { AsForm, createAsFormDef, createDefaultTypes } from "@atscript/vue-form";
+import { AsForm, createAsFormDef, createDefaultTypes, focusFirstField } from "@atscript/vue-form";
 import { DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from "reka-ui";
 import { computed, ref, shallowRef, watch } from "vue";
 
 import { closeDialog, dialog } from "../lib/dialog";
-import { focusFirstField } from "../lib/focus";
 import { errorText } from "../lib/toasts";
 
 const types = createDefaultTypes();
@@ -40,13 +39,18 @@ async function submit(data: unknown) {
     busy.value = false;
   }
 }
+
+function focusInto(content: HTMLElement) {
+  content.focus({ preventScroll: true });
+  focusFirstField(content);
+}
 </script>
 
 <template>
   <DialogRoot :open="!!dialog" @update:open="closeDialog">
     <DialogPortal>
       <DialogOverlay class="as-action-form-overlay" />
-      <DialogContent v-if="shown && form" class="as-action-form-content" @open-auto-focus.prevent="focusFirstField($event.target as Element)">
+      <DialogContent v-if="shown && form" class="as-action-form-content" @open-auto-focus.prevent="focusInto($event.target as HTMLElement)">
         <header class="as-action-form-header">
           <DialogTitle class="as-action-form-title">{{ shown.title }}</DialogTitle>
           <DialogClose type="button" class="as-action-form-close" aria-label="Close"><span class="i-as-close" aria-hidden="true" /></DialogClose>

@@ -43,7 +43,7 @@ export interface ListConfig<R = Record<string, unknown>> {
 
 /** "Receive beans…" on a coffee: an `extra` row action over the service's unbound action receiveBeans, its
  *  parameters in a dialog, posted to the server's operations route (a message the service puts on a parameter
- *  lands on its field). Only a manager has it. https://odata.atscript.dev/guide/operations#calling-them */
+ *  lands on its field). Only a manager has it. https://odata.atscript.dev/guide/operations-server#calling-them */
 const receiveBeans: LocalRowAction = {
   name: "receiveBeans",
   label: "Receive beans…",

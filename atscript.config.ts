@@ -19,7 +19,7 @@ export default defineConfig({
           name: "roastery",
           metadata: "generated/roastery.xml",
           // The server's controller bases with the service's operations, for the sets it writes
-          // (src/generated/roastery.controllers.gen.ts). https://odata.atscript.dev/guide/operations#the-controllers-module
+          // (src/generated/roastery.controllers.gen.ts). https://odata.atscript.dev/guide/operations-server#the-controllers-module
           controllers: { writable: ["Coffees", "Cafes", "Orders", "OrderItems"] },
         },
       ],

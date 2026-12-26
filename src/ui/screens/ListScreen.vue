@@ -3,7 +3,7 @@
 // The set's controller on the server answers its /meta from the live $metadata, so its columns, filters, value helps
 // and the service's bound actions need no code here. With every loaded row selected, the table offers all rows the
 // filter matches (select-all-matching): the server runs an action on that query.
-// https://odata.atscript.dev/guide/operations#several-rows
+// https://odata.atscript.dev/guide/operations-rows
 import { AsTableRoot, AsWindowTable, createDefaultCellTypes, useTableUrlQuery, type ActionResult, type TVueTableActionInfo } from "@atscript/vue-table";
 import { ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
