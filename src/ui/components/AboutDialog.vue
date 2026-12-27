@@ -17,7 +17,7 @@ import { DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPor
         <div class="as-action-form-body">
           <img src="/brand/latte.webp" alt="" width="136" height="136" />
           <a class="powered" href="https://odata.atscript.dev" target="_blank" rel="noopener">Powered by Atscript OData</a>
-          <DialogDescription>A sample back office for a coffee roaster: its coffees, the cafés that buy them, and their orders.</DialogDescription>
+          <DialogDescription>A sample back office for a coffee roaster: its coffees, the cafés that buy them, their orders and the sales.</DialogDescription>
           <p class="note">Sample data, shared with everyone and reset every 30 minutes.</p>
         </div>
         <footer class="as-action-form-footer">

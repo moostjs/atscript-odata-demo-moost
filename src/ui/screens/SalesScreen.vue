@@ -1,0 +1,71 @@
+<script setup lang="ts">
+// What the cafés ordered, in totals: charts that filter each other and the groups under them, from one entity set. The
+// service adds up every number ($apply). Which fields make groups and which are added up is marked in
+// src/model/roastery.ui.as. https://ui.atscript.dev/tables/totals, https://ui.atscript.dev/tables/charts
+import { AsAnalyticalTable, AsChart, AsFilters, AsKpis, AsTableRoot, useTableUrlQuery, type KpiTile, type TableGroupingInput } from "@atscript/vue-table";
+import { ref } from "vue";
+import { useRoute, useRouter } from "vue-router";
+
+import StatusCell from "../components/StatusCell.vue";
+import * as roastery from "../../generated/roastery.as";
+import { urlOf } from "../api";
+import { me } from "../lib/me";
+
+// filters, groups and totals live in the URL, and Back takes the last step back
+const urlQuery = useTableUrlQuery(useRoute(), useRouter(), { mode: "push" });
+const grouping = ref<TableGroupingInput>({ by: ["country_code", "cafe_ID", "orderMonth"] });
+const filterFields = ref(["orderDate", "country_code", "cafe_ID"]);
+const columnNames = ref(["ID", "status_code", "cafe_ID", "country_code", "orderDate", "total"]); // of the orders behind a group
+const components = { status: StatusCell };
+
+/** One goal for all orders, so none for a part of them: with a filter, or for a sales user, who gets only the orders of
+ *  one country from the server (src/server/rules.ts). */
+const goal: KpiTile["target"] = ({ currency, filters, search, hasOtherConditions }) =>
+  me.value?.user.role === "manager" && currency === "EUR" && Object.keys(filters).length === 0 && !search && !hasOtherConditions ? 110_000 : undefined;
+// An average or a number of cafés is neither good nor bad. No tile is compared with an earlier time: that needs a
+// number.timestamp, and the day of an order (Edm.Date) is none. https://ui.atscript.dev/tables/kpis
+const tiles: KpiTile[] = [
+  { total: "total", label: "Revenue", better: "more", target: goal },
+  { total: { fn: "count", field: "*" }, label: "Orders" },
+  { total: { fn: "avg", field: "total" }, label: "Average order" },
+  { total: { fn: "countDistinct", field: "cafe_ID" }, label: "Cafés" },
+];
+</script>
+
+<template>
+  <!-- a cancelled order is no sale -->
+  <AsTableRoot
+    v-slot="{ showConfigDialog }"
+    v-model:url-query="urlQuery"
+    v-model:grouping="grouping"
+    v-model:filter-fields="filterFields"
+    v-model:column-names="columnNames"
+    :url="urlOf(roastery.Order)"
+    :force-filters="{ status_code: { $ne: 'X' } }"
+    :query-rows="false"
+    :components
+  >
+    <div class="page">
+      <header class="page-hd">
+        <h1>Sales</h1>
+        <p>What the cafés ordered, without cancelled orders.</p>
+      </header>
+      <div class="sales">
+        <section class="card layer-0 sales-filters">
+          <AsFilters />
+          <button type="button" class="more-filters" @click="showConfigDialog('filters')">+ More filters</button>
+        </section>
+        <AsKpis :compare="false" :tiles="tiles" />
+        <div class="as-page-charts">
+          <AsChart by="orderMonth" total="total" type="bars" label="Revenue by month" />
+          <AsChart by="country_code" total="total" label="Revenue by country" />
+          <AsChart by="cafe_ID" total="total" :limit="8" label="Best cafés" />
+          <AsChart by="status_code" :total="{ fn: 'count', field: '*' }" type="donut" label="Orders by status" />
+        </div>
+        <section class="card layer-0 sales-groups">
+          <AsAnalyticalTable label="Sales by group" />
+        </section>
+      </div>
+    </div>
+  </AsTableRoot>
+</template>

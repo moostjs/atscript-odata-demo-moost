@@ -14,6 +14,7 @@ import ListScreen from "./screens/ListScreen.vue";
 import NotFoundScreen from "./screens/NotFoundScreen.vue";
 import OrderScreen from "./screens/OrderScreen.vue";
 import OverviewScreen from "./screens/OverviewScreen.vue";
+import SalesScreen from "./screens/SalesScreen.vue";
 
 /** A list screen. Its field names are checked against R, the type of its rows. */
 export interface ListConfig<R = Record<string, unknown>> {
@@ -99,11 +100,12 @@ const cafes: ListConfig<roastery.Cafe> = {
   filters: ["country_code", "city"],
 };
 
-export const nav = [{ path: "/", title: "Overview" }, coffees, orders, cafes];
+export const nav = [{ path: "/", title: "Overview" }, coffees, orders, cafes, { path: "/sales", title: "Sales" }];
 
 const ID = ":id(\\d+|new)"; // a record's number, or a new one
 export const routes: RouteRecordRaw[] = [
   { path: "/", name: "overview", component: OverviewScreen, meta: { title: "Overview" } },
+  { path: "/sales", name: "sales", component: SalesScreen, meta: { title: "Sales" } },
   { path: `/orders/${ID}`, name: "order", component: OrderScreen, props: true, meta: { title: "Orders" } },
   ...[coffees, orders, cafes].map((screen) => ({
     path: `${screen.path}${screen.page ? "" : `/${ID}?`}`,

@@ -1,10 +1,10 @@
 # Roastery: an Atscript UI app with a Moost server over an OData v4 service
 
-Roastery is a coffee roaster's wholesale desk: an overview, coffees, orders with a page each, and cafés. Its screens
-are [Atscript UI](https://ui.atscript.dev) tables and forms. The page talks only to its own [Moost](https://moost.org)
-server, in Atscript DB's REST protocol, and the server talks to an OData v4 service with
-[Atscript OData](https://odata.atscript.dev): one technical user, rules and hooks of your own, no OData code in the
-page.
+Roastery is a coffee roaster's wholesale desk: an overview, coffees, orders with a page each, cafés, and sales as key
+figures, charts and totals that the service adds up. Its screens are [Atscript UI](https://ui.atscript.dev) tables,
+charts and forms. The page talks only to its own [Moost](https://moost.org) server, in Atscript DB's REST protocol, and
+the server talks to an OData v4 service with [Atscript OData](https://odata.atscript.dev): one technical user, rules and
+hooks of your own, no OData code in the page.
 
 ![The Coffees list, with the Sold column the server adds](.github/screenshot.png)
 
@@ -32,7 +32,8 @@ example with [Aooth](https://aooth.moost.org/moost/auth-guard).
 
 - **Marco, manager** (the default) sees and does everything.
 - **Lena, sales Germany** works with the cafés in Germany, the orders that ship there and their items. She creates and
-  edits them, and confirms, ships and cancels the orders. Coffees are read-only for her.
+  edits them, and confirms, ships and cancels the orders. Coffees are read-only for her, and Sales adds up her orders
+  only.
 
 The rules are in one file, `src/server/rules.ts`, as hooks of [Moost DB](https://db.atscript.dev/http/customization) that
 every controller takes. The page has no copy of them: it shows the buttons `/meta` offers the user. The service never
@@ -44,7 +45,7 @@ sees Marco or Lena, only the server's technical user. Sold and the bestsellers c
 | --- | --- | --- |
 | `atscript.config.ts` | you | Atscript's plugins; the OData plugin turns `src/generated/roastery.xml` into types and controller bases on every build |
 | `src/generated/` | the tools | `roastery.xml` (the service's `$metadata`), `roastery.value-helps.json` (the language it was read in), `roastery.as` (the types), `roastery.model.gen.ts` (the service model and the operation handles), `roastery.controllers.gen.ts` (controller bases with the service's operations). Never edit these files: `pnpm generate` and the build write them |
-| `src/model/roastery.ui.as` | you | `annotate` blocks over the generated types: column widths, the form grid, hidden fields, custom cells. `Coffee`'s block is exported (`export annotate`), so `coffee-row.as` imports `Coffee` from here |
+| `src/model/roastery.ui.as` | you | `annotate` blocks over the generated types: column widths, the form grid, hidden fields, custom cells, and what the Sales page groups by and adds up. `Coffee`'s block is exported (`export annotate`), so `coffee-row.as` imports `Coffee` from here |
 | `src/model/coffee-row.as` | you | the Sold column the server adds to Coffees, on a view of Coffees |
 | `src/server/space.ts` | you | the service as an Atscript DB space, with the server's credentials |
 | `src/server/controllers.ts` | you | one controller per entity set (Coffees' reads through its view and fills Sold), and the routes of the service's unbound operations |
@@ -52,7 +53,7 @@ sees Marco or Lena, only the server's technical user. Sold and the bestsellers c
 | `src/server/main.ts` | you | the Moost server: connects to the service, then registers the controllers and value-help sets |
 | `src/server/limits.ts`, `src/server/logger.ts` | you | the requests and writes a visitor may make, and one log line per failed call |
 | `src/ui/api.ts` | you | the page's side: entity set and view URLs under `/api`, and calls of the unbound operations |
-| `src/ui/main.ts`, `src/ui/routes.ts`, `src/ui/screens/` | you | the page and its screens: one list screen for every entity set, the order page, the overview |
+| `src/ui/main.ts`, `src/ui/routes.ts`, `src/ui/screens/` | you | the page and its screens: one list screen for every entity set, the order page, the overview, and Sales with its [key figures](https://ui.atscript.dev/tables/kpis), [charts](https://ui.atscript.dev/tables/charts) and [totals](https://ui.atscript.dev/tables/totals) |
 | `src/ui/components/`, `src/ui/lib/` | you | the toolbar, the record form, the action bar, custom cells, toasts, the form dialog, the user menu, About; the guard of unsaved edits (`leave-guard.ts`) and the keyboard focus (`focus.ts`) |
 | `vite.config.ts` | you | the Vite plugins, Moost's among them |
 | `uno.config.ts`, `src/ui/styles/app.css`, `public/` | you | the look: one palette on vunor, the fonts and the brand's images, and the layout |

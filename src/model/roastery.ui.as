@@ -87,6 +87,8 @@ annotate CoffeeRepriceParams {
     percent
 }
 
+// Its totals (the Sales page): @db.column.dimension marks what orders are grouped by, @db.column.measure what is added
+// up. https://ui.atscript.dev/tables/totals#marks
 annotate Order {
     @ui.form.hidden
     @ui.table.type 'text'
@@ -96,6 +98,7 @@ annotate Order {
     @ui.form.hidden
     @ui.table.component 'status'
     @ui.table.width '13ch'
+    @db.column.dimension
     status_code
 
     // First in the form, as picking it fills the country and the city. Set on create only (Core.Immutable in the
@@ -104,11 +107,13 @@ annotate Order {
     @ui.form.order 1
     @ui.table.width '25ch'
     @ui.table.fill
+    @db.column.dimension
     cafe_ID
 
     @ui.form.order 2
     @ui.form.grid.colSpan 'half'
     @ui.table.width '21ch'
+    @db.column.dimension
     country_code
 
     @ui.form.order 3
@@ -121,10 +126,12 @@ annotate Order {
 
     @ui.form.hidden
     @ui.table.width '13ch'
+    @db.column.dimension
     orderDate
 
     @ui.form.hidden
     @ui.table.width '14ch'
+    @db.column.measure
     total
 
     @ui.form.hidden
@@ -134,12 +141,16 @@ annotate Order {
     cafeName
 
     @ui.form.hidden
+    @db.column.dimension
     orderMonth
 
+    // Beside status_code: the Overview groups its orders by both
     @ui.form.hidden
+    @db.column.dimension
     statusName
 
     @ui.form.hidden
+    @db.column.dimension
     currency_code
 
     @ui.form.hidden
