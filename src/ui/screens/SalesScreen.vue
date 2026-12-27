@@ -22,11 +22,11 @@ const components = { status: StatusCell };
  *  one country from the server (src/server/rules.ts). */
 const goal: KpiTile["target"] = ({ currency, filters, search, hasOtherConditions }) =>
   me.value?.user.role === "manager" && currency === "EUR" && Object.keys(filters).length === 0 && !search && !hasOtherConditions ? 110_000 : undefined;
-// An average or a number of cafés is neither good nor bad. No tile is compared with an earlier time: that needs a
-// number.timestamp, and the day of an order (Edm.Date) is none. https://ui.atscript.dev/tables/kpis
+// With a period in the filter each number is compared with the period before it: this month so far with the same days of
+// last month. An average or a number of cafés is neither good nor bad. https://ui.atscript.dev/tables/kpis
 const tiles: KpiTile[] = [
   { total: "total", label: "Revenue", better: "more", target: goal },
-  { total: { fn: "count", field: "*" }, label: "Orders" },
+  { total: { fn: "count", field: "*" }, label: "Orders", better: "more" },
   { total: { fn: "avg", field: "total" }, label: "Average order" },
   { total: { fn: "countDistinct", field: "cafe_ID" }, label: "Cafés" },
 ];
@@ -55,7 +55,7 @@ const tiles: KpiTile[] = [
           <AsFilters />
           <button type="button" class="more-filters" @click="showConfigDialog('filters')">+ More filters</button>
         </section>
-        <AsKpis :compare="false" :tiles="tiles" />
+        <AsKpis compare="before" date="orderDate" :tiles="tiles" />
         <div class="as-page-charts">
           <AsChart by="orderMonth" total="total" type="bars" label="Revenue by month" />
           <AsChart by="country_code" total="total" label="Revenue by country" />
