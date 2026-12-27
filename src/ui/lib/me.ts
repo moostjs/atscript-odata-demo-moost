@@ -5,7 +5,7 @@ import { shallowRef } from "vue";
 import type { User } from "../../server/users";
 
 export const me = shallowRef<{ user: User; users: User[] }>();
-fetch("/api/me").then(async (res) => res.ok && (me.value = await res.json()), () => {}); // no answer: no menu
+export const meRead = fetch("/api/me").then(async (res) => res.ok && (me.value = await res.json()), () => {}); // no answer: no menu
 
 /** Another user: a new page, as every /meta it has read is the last user's. */
 export function switchTo(id: string) {

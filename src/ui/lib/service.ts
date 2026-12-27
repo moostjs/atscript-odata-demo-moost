@@ -11,7 +11,7 @@ export const serviceFetch: typeof fetch = async (input, init) => {
   // screen stays.
   const read = (init?.method ?? "GET") === "GET";
   const res = await fetch(input, init).catch((error) => {
-    if (read) service.down = true;
+    if (read && !init?.signal?.aborted) service.down = true; // a cancelled export says nothing about the service
     throw error;
   });
   // A 502, or a 503 or 504 that is not the service's own JSON answer: the service is not reachable.

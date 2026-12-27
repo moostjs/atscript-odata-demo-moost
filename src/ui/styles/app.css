@@ -174,7 +174,10 @@ main > .loading { min-height: 100vh; } /* the footer stays below the screen to c
 /* Sales: the filters, the charts, the groups */
 .sales { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .sales-filters { padding: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; }
+.sales-filters > .as-export-button { margin-left: auto; }
 .sales-groups { padding: 12px; }
+/* opened groups scroll between the head and the line Total; closed ones fit */
+@media screen and (min-width: 1024px) { .sales-groups { max-height: max(640px, 80vh); display: flex; flex-direction: column; } }
 
 /* About (components/AboutDialog.vue): the latte in a circle, the app in two lines, centred */
 .about-dialog .as-action-form-body { align-items: center; justify-content: center; gap: 8px; padding-block: 24px 20px; text-align: center; text-wrap: balance; }
@@ -227,7 +230,7 @@ main > .loading { min-height: 100vh; } /* the footer stays below the screen to c
   .toolbar > :is(.search, .filters-toggle, .push), .toolbar::after { order: -1; }
   .toolbar::after { content: ""; flex-basis: 100%; } /* ends the row */
   .toolbar > :not(.search, .filters-toggle, .push) { margin-top: 8px; }
-  .toolbar:not(.filters-open) > :is(.as-filter-field, .as-residual-filter, .more-filters), .push > :not(.tools, .new), .push > .new > :last-child { display: none; }
+  .toolbar:not(.filters-open) > :is(.as-filter-field-box, .as-residual-filter, .more-filters), .push > :not(.tools, .new), .push > .new > :last-child { display: none; }
   .search { flex: 1; width: auto; min-width: 0; }
   .search input { text-overflow: ellipsis; }
   .toolbar > .filters-toggle { padding-inline: 12px; }

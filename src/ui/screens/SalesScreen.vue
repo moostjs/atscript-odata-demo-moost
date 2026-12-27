@@ -2,7 +2,10 @@
 // What the cafés ordered, in totals: charts that filter each other and the groups under them, from one entity set. The
 // service adds up every number ($apply). Which fields make groups and which are added up is marked in
 // src/model/roastery.ui.as. https://ui.atscript.dev/tables/totals, https://ui.atscript.dev/tables/charts
-import { AsAnalyticalTable, AsChart, AsFilters, AsKpis, AsTableRoot, useTableUrlQuery, type KpiTile, type TableGroupingInput } from "@atscript/vue-table";
+import {
+  AsAnalyticalTable, AsChart, AsExportButton, AsFilters, AsKpis, AsPresetPicker, AsTableRoot, STANDARD_PRESET_ID, useTableUrlQuery,
+  type KpiTile, type SystemPresetInput, type TableGroupingInput,
+} from "@atscript/vue-table";
 import { ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
@@ -10,12 +13,23 @@ import StatusCell from "../components/StatusCell.vue";
 import * as roastery from "../../generated/roastery.as";
 import { urlOf } from "../api";
 import { me } from "../lib/me";
+import { SAVED_VIEWS } from "../lib/saved-views";
 
 // filters, groups and totals live in the URL, and Back takes the last step back
 const urlQuery = useTableUrlQuery(useRoute(), useRouter(), { mode: "push" });
 const grouping = ref<TableGroupingInput>({ by: ["country_code", "cafe_ID", "orderMonth"] });
-const filterFields = ref(["orderDate", "country_code", "cafe_ID"]);
-const columnNames = ref(["ID", "status_code", "cafe_ID", "country_code", "orderDate", "total"]); // of the orders behind a group
+// The views of the page: ours, and those the visitor saves. A view decides how the table starts, "Standard" at first; a
+// link with filters is applied after it. https://ui.atscript.dev/tables/presets
+const start = {
+  filters: ["orderDate", "country_code", "cafe_ID"], // the fields in the filter bar
+  columns: { columnNames: ["ID", "status_code", "cafe_ID", "country_code", "orderDate", "total"] }, // of the orders behind a group
+};
+const systemPresets: SystemPresetInput[] = [
+  { id: STANDARD_PRESET_ID, label: "Standard", content: start },
+  { id: "month", label: "This month", content: { ...start, filterOps: { orderDate: [{ type: "eq", value: ["month"] }] } } },
+  { id: "germany", label: "Germany by café", content: { ...start, filterOps: { country_code: [{ type: "eq", value: ["DE"] }] }, grouping: { by: ["cafe_ID", "orderMonth"] } } },
+];
+const preset = { app: "roastery", tableKey: "sales", url: SAVED_VIEWS, systemPresets };
 const components = { status: StatusCell };
 
 /** One goal for all orders, so none for a part of them: with a filter, or for a sales user, who gets only the orders of
@@ -38,11 +52,10 @@ const tiles: KpiTile[] = [
     v-slot="{ showConfigDialog }"
     v-model:url-query="urlQuery"
     v-model:grouping="grouping"
-    v-model:filter-fields="filterFields"
-    v-model:column-names="columnNames"
     :url="urlOf(roastery.Order)"
     :force-filters="{ status_code: { $ne: 'X' } }"
     :query-rows="false"
+    :preset
     :components
   >
     <div class="page">
@@ -52,8 +65,11 @@ const tiles: KpiTile[] = [
       </header>
       <div class="sales">
         <section class="card layer-0 sales-filters">
+          <AsPresetPicker />
           <AsFilters />
           <button type="button" class="more-filters" @click="showConfigDialog('filters')">+ More filters</button>
+          <!-- the groups with all their levels, also the closed ones; the dialog offers the orders too -->
+          <AsExportButton format="xlsx" content="groups" filename="sales" totals filters :page-size="200" />
         </section>
         <AsKpis compare="before" date="orderDate" :tiles="tiles" />
         <div class="as-page-charts">

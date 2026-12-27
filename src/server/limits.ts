@@ -16,6 +16,7 @@ const writer = () => (["GET", "HEAD"].includes(useRequest().method ?? "") ? null
 const shared = { limiter: new RateLimiter({ store: new RateLimitStoreMemory({ maxEntries: 10_000 }) }), message: "Too many requests. Try again in {{delta}}." };
 
 export const limits = [
-  ...rateLimitInterceptors({ ...shared, id: "app", rules: ["40/1s", "600/1m"], key: visitor }), // a page load is a dozen calls
+  // a page load is a dozen calls; opening or exporting all groups of Sales asks once for each group
+  ...rateLimitInterceptors({ ...shared, id: "app", rules: ["100/1s", "600/1m"], key: visitor }),
   ...rateLimitInterceptors({ ...shared, id: "app-writes", rules: ["60/1m"], key: writer }),
 ];
