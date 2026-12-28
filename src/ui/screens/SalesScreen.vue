@@ -16,13 +16,15 @@ import { me } from "../lib/me";
 import { SAVED_VIEWS } from "../lib/saved-views";
 
 // filters, groups and totals live in the URL, and Back takes the last step back
-const urlQuery = useTableUrlQuery(useRoute(), useRouter(), { mode: "push" });
+const router = useRouter();
+const urlQuery = useTableUrlQuery(useRoute(), router, { mode: "push" });
 const grouping = ref<TableGroupingInput>({ by: ["country_code", "cafe_ID", "orderMonth"] });
 // The views of the page: ours, and those the visitor saves. A view decides how the table starts, "Standard" at first; a
 // link with filters is applied after it. https://ui.atscript.dev/tables/presets
 const start = {
   filters: ["orderDate", "country_code", "cafe_ID"], // the fields in the filter bar
   columns: { columnNames: ["ID", "status_code", "cafe_ID", "country_code", "orderDate", "total"] }, // of the orders behind a group
+  sorters: [{ field: "orderDate", direction: "desc" as const }], // the newest order first
 };
 const systemPresets: SystemPresetInput[] = [
   { id: STANDARD_PRESET_ID, label: "Standard", content: start },
@@ -57,6 +59,7 @@ const tiles: KpiTile[] = [
     :query-rows="false"
     :preset
     :components
+    @main-action="(order) => router.push(`/orders/${order.ID}`)"
   >
     <div class="page">
       <header class="page-hd">
@@ -73,13 +76,16 @@ const tiles: KpiTile[] = [
         </section>
         <AsKpis compare="before" date="orderDate" :tiles="tiles" />
         <div class="as-page-charts">
-          <AsChart by="orderMonth" total="total" type="bars" label="Revenue by month" />
+          <!-- OData has no groups by month, so the service has a text with the month, "2026-11": `period` says that it is one -->
+          <AsChart :by="{ field: 'orderMonth', period: 'month' }" total="total" label="Revenue by month" />
           <AsChart by="country_code" total="total" label="Revenue by country" />
           <AsChart by="cafe_ID" total="total" :limit="8" label="Best cafés" />
           <AsChart by="status_code" :total="{ fn: 'count', field: '*' }" type="donut" label="Orders by status" />
         </div>
         <section class="card layer-0 sales-groups">
-          <AsAnalyticalTable label="Sales by group" />
+          <!-- a month opens to its first orders, with the filters of the page and without the cancelled ones; an order opens its
+               page (main-action above). https://ui.atscript.dev/tables/totals#rows-inside -->
+          <AsAnalyticalTable label="Sales by group" group-rows="inside" />
         </section>
       </div>
     </div>

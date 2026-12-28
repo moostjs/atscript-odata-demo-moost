@@ -48,6 +48,7 @@ export annotate Coffee {
 
     @ui.form.component 'roast-scale'
     @ui.table.component 'roast'
+    @ui.table.type 'text'
     @ui.table.width '9ch'
     roastLevel
 
@@ -125,7 +126,7 @@ annotate Order {
     deliveryDate
 
     @ui.form.hidden
-    @ui.table.width '13ch'
+    @ui.table.width '15ch'
     @db.column.dimension
     orderDate
 

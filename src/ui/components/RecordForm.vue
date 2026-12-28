@@ -5,7 +5,7 @@
 // a field shows there. Leaving unsaved edits asks first (lib/leave-guard.ts).
 // https://odata.atscript.dev/guide/version-tokens, https://odata.atscript.dev/guide/errors#messages-by-field
 import { ClientError, VersionMismatchError } from "@atscript/db-client";
-import { FORM_ERROR_KEY, getMetaEntry, validatorErrorsToMap, type FormDef, type FormObjectFieldDef, type MetaResponse } from "@atscript/ui";
+import { FORM_ERROR_KEY, getMetaEntry, serverErrors, validatorErrorsToMap, type FormDef, type FormObjectFieldDef, type MetaResponse } from "@atscript/ui";
 import { AsForm, createAsFormDef, createDefaultTypes, focusFirstField, type AsFormExposed } from "@atscript/vue-form";
 import { useTableContextOptional } from "@atscript/vue-table";
 import { onKeyStroke } from "@vueuse/core";
@@ -161,7 +161,8 @@ async function refused(error: unknown) {
     await reread();
     notice.value = "Changed by someone else since you opened it. Your edits are kept on top of the new version; save again.";
   } else if (error instanceof ClientError) {
-    errors.value = validatorErrorsToMap(error.errors);
+    const { def, formData } = form.value!;
+    errors.value = validatorErrorsToMap(serverErrors(error.errors, { type: def.type, data: formData.value }));
     if (Object.keys(errors.value).length === 0) errors.value = { [FORM_ERROR_KEY]: error.message };
   } else {
     toast("bad", `Could not save the ${props.item}`, errorText(error));

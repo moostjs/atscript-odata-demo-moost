@@ -2,7 +2,7 @@
 // A form in a dialog, as Atscript UI's own action dialogs: it stays open until the run succeeds, and the service's
 // messages land on its fields, any other above them.
 import { ClientError } from "@atscript/db-client";
-import { FORM_ERROR_KEY, validatorErrorsToMap } from "@atscript/ui";
+import { FORM_ERROR_KEY, serverErrors, validatorErrorsToMap } from "@atscript/ui";
 import { AsForm, createAsFormDef, createDefaultTypes, focusFirstField } from "@atscript/vue-form";
 import { DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from "reka-ui";
 import { computed, ref, shallowRef, watch } from "vue";
@@ -33,7 +33,7 @@ async function submit(data: unknown) {
     await request.submit(data);
     closeDialog();
   } catch (error) {
-    errors.value = error instanceof ClientError ? validatorErrorsToMap(error.errors) : {};
+    errors.value = error instanceof ClientError ? validatorErrorsToMap(serverErrors(error.errors, { type: request.type, data })) : {};
     if (Object.keys(errors.value).length === 0) errors.value = { [FORM_ERROR_KEY]: errorText(error) };
   } finally {
     busy.value = false;

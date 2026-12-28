@@ -45,7 +45,7 @@ function onBlur() {
     <template #default="{ inputId }">
       <input
         :id="inputId"
-        class="font-mono text-right"
+        class="as-digits text-right"
         type="text"
         inputmode="decimal"
         autocomplete="off"

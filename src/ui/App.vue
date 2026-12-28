@@ -8,7 +8,7 @@ import { useRoute } from "vue-router";
 import AppHeader from "./components/AppHeader.vue";
 import FormDialog from "./components/FormDialog.vue";
 import UserMenu from "./components/UserMenu.vue";
-import { service } from "./lib/service";
+import { down } from "./lib/me";
 
 const route = useRoute();
 useTitle(() => [route.meta.title, route.params.id, "Roastery"].filter(Boolean).join(" · ")); // "Coffees · 3 · Roastery"
@@ -17,7 +17,9 @@ useTitle(() => [route.meta.title, route.params.id, "Roastery"].filter(Boolean).j
 <template>
   <AppHeader><UserMenu /></AppHeader>
   <main>
-    <section v-if="service.down" class="card layer-0 message" role="alert">
+    <!-- only when nothing could be loaded: a page that is open keeps its data without the service, and its tables and
+         charts say from when they are. https://ui.atscript.dev/tables/offline -->
+    <section v-if="down" class="card layer-0 message" role="alert">
       <h1>The service is not answering. Try again in a minute.</h1>
       <button type="button" class="scope-primary c8-filled btn" @click="$router.go(0)">Try again</button>
     </section>
@@ -27,7 +29,7 @@ useTitle(() => [route.meta.title, route.params.id, "Roastery"].filter(Boolean).j
       <p v-else class="loading" role="status">Loading…</p>
     </RouterView>
   </main>
-  <VuAppToasts v-if="!service.down" />
+  <VuAppToasts />
   <FormDialog />
   <footer class="ftr">
     <span>Sample data, shared with everyone and reset every 30 minutes.</span>

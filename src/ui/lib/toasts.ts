@@ -1,10 +1,9 @@
 // The outcome of every save and action, in the service's words where it sent some.
-import { ClientError, VersionMismatchError, type TDbActionTargetSummary } from "@atscript/db-client";
+import { ClientError, TransportError, VersionMismatchError, type TDbActionTargetSummary } from "@atscript/db-client";
 import type { ActionResult, TVueTableActionInfo } from "@atscript/vue-table";
 import { useAppToasts } from "@vunor/vue";
 
-const { toasts, create } = useAppToasts(); // @vunor/vue's toasts, shown by <VuAppToasts> in App.vue
-export { toasts };
+const { create } = useAppToasts(); // @vunor/vue's toasts, shown by <VuAppToasts> in App.vue
 
 /** A toast in a tone, `good`, `bad` or `calm`; failures stay until dismissed. */
 export function toast(tone: "good" | "bad" | "calm", title: string, message = ""): void {
@@ -14,6 +13,7 @@ export function toast(tone: "good" | "bad" | "calm", title: string, message = ""
 /** An error's message, with the messages by row or field the service sent with it. */
 export function errorText(error: unknown): string {
   if (error instanceof VersionMismatchError) return "Changed by someone else in the meantime. Look at it and try again.";
+  if (error instanceof TransportError) return "The service is not answering. Try again in a minute.";
   const lines = error instanceof ClientError ? error.errors.map((e) => e.message) : [];
   return [...new Set([error instanceof Error ? error.message : String(error), ...lines])].join(" · ");
 }

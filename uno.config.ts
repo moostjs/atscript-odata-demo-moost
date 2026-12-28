@@ -74,7 +74,6 @@ const app = defineShortcuts({
 
   // Atscript UI's own hooks, overridden as the docs say: one variant key each, `!` to win over the baked utility,
   // `""` to drop the baked classes of that key
-  "as-cell-number": "!font-inherit",
   // A changed field: no left rail (`""` drops it), its label in the primary highlight and a Changed pill after it,
   // styled as the status pills (the root already has `scope-primary` then; the label's own ::after is the required
   // " *").
