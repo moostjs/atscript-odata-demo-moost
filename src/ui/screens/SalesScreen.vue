@@ -3,7 +3,7 @@
 // service adds up every number ($apply). Which fields make groups and which are added up is marked in
 // src/model/roastery.ui.as. https://ui.atscript.dev/tables/totals, https://ui.atscript.dev/tables/charts
 import {
-  AsAnalyticalTable, AsChart, AsExportButton, AsFilters, AsKpis, AsPresetPicker, AsTableRoot, STANDARD_PRESET_ID, useTableUrlQuery,
+  AsAnalyticalTable, AsChart, AsExportButton, AsFilters, AsKpis, AsPresetPicker, AsTableRoot, browserPresets, STANDARD_PRESET_ID, useTableUrlQuery,
   type KpiTile, type SystemPresetInput, type TableGroupingInput,
 } from "@atscript/vue-table";
 import { ref } from "vue";
@@ -13,7 +13,6 @@ import StatusCell from "../components/StatusCell.vue";
 import * as roastery from "../../generated/roastery.as";
 import { urlOf } from "../api";
 import { me } from "../lib/me";
-import { SAVED_VIEWS } from "../lib/saved-views";
 
 // filters, groups and totals live in the URL, and Back takes the last step back
 const router = useRouter();
@@ -31,7 +30,9 @@ const systemPresets: SystemPresetInput[] = [
   { id: "month", label: "This month", content: { ...start, filterOps: { orderDate: [{ type: "eq", value: ["month"] }] } } },
   { id: "germany", label: "Germany by café", content: { ...start, filterOps: { country_code: [{ type: "eq", value: ["DE"] }] }, grouping: { by: ["cafe_ID", "orderMonth"] } } },
 ];
-const preset = { app: "roastery", tableKey: "sales", url: SAVED_VIEWS, systemPresets };
+// What the visitor saves stays in this browser: another device does not have it, and Safari deletes it after 7 days of use
+// without a visit. With `user` Marco and Lena each see their own. https://ui.atscript.dev/tables/browser-presets
+const preset = { app: "roastery", tableKey: "sales", store: browserPresets({ user: () => me.value?.user.id }), systemPresets };
 const components = { status: StatusCell };
 
 /** One goal for all orders, so none for a part of them: with a filter, or for a sales user, who gets only the orders of
@@ -69,7 +70,8 @@ const tiles: KpiTile[] = [
       <div class="sales">
         <section class="card layer-0 sales-filters">
           <AsPresetPicker />
-          <AsFilters />
+          <!-- on a phone one line that says what is on: https://ui.atscript.dev/tables/filtering#fold -->
+          <AsFilters fold />
           <button type="button" class="more-filters" @click="showConfigDialog('filters')">+ More filters</button>
           <!-- the groups with all their levels, also the closed ones; the dialog offers the orders too -->
           <AsExportButton format="xlsx" content="groups" filename="sales" totals filters :page-size="200" />

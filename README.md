@@ -53,8 +53,8 @@ sees Marco or Lena, only the server's technical user. Sold and the bestsellers c
 | `src/server/main.ts` | you | the Moost server: connects to the service, then registers the controllers and value-help sets |
 | `src/server/limits.ts`, `src/server/logger.ts` | you | the requests and writes a visitor may make, and one log line per failed call |
 | `src/ui/api.ts` | you | the page's side: entity set and view URLs under `/api`, and calls of the unbound operations |
-| `src/ui/main.ts`, `src/ui/routes.ts`, `src/ui/screens/` | you | the page and its screens: one list screen for every entity set, the order page, the overview, and Sales with its [key figures](https://ui.atscript.dev/tables/kpis), [charts](https://ui.atscript.dev/tables/charts), [totals](https://ui.atscript.dev/tables/totals), an [Excel export](https://ui.atscript.dev/tables/export) and [saved views](https://ui.atscript.dev/tables/presets) |
-| `src/ui/components/`, `src/ui/lib/` | you | the toolbar, the record form, the action bar, custom cells, toasts, the form dialog, the user menu, About; the guard of unsaved edits (`leave-guard.ts`), the keyboard focus (`focus.ts`), and the saved views of Sales, which stay in the visitor's browser (`saved-views.ts`) |
+| `src/ui/main.ts`, `src/ui/routes.ts`, `src/ui/screens/` | you | the page and its screens: one list screen for every entity set, the order page, the overview, and Sales with its [key figures](https://ui.atscript.dev/tables/kpis), [charts](https://ui.atscript.dev/tables/charts), [totals](https://ui.atscript.dev/tables/totals), an [Excel export](https://ui.atscript.dev/tables/export) and [saved views](https://ui.atscript.dev/tables/browser-presets) that stay in the visitor's browser |
+| `src/ui/components/`, `src/ui/lib/` | you | the toolbar, the record form, the action bar, custom cells, toasts, the form dialog, the user menu, About; the guard of unsaved edits (`leave-guard.ts`) and the keyboard focus (`focus.ts`) |
 | `vite.config.ts` | you | the Vite plugins, Moost's among them |
 | `uno.config.ts`, `src/ui/styles/app.css`, `public/` | you | the look: one palette on vunor, the fonts and the brand's images, and the layout |
 

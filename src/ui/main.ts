@@ -1,6 +1,5 @@
-// Atscript UI's clients first (api.ts). The server has read the service's $metadata already, so the page mounts at
-// once: each table and form reads its set's /meta.
-import "./api";
+// The server has read the service's $metadata already, so the page mounts at once: each table and form reads its set's
+// /meta.
 import "@unocss/reset/tailwind.css";
 import "virtual:uno.css";
 import "./styles/app.css";
