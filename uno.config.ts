@@ -85,8 +85,9 @@ const app = defineShortcuts({
       "content-['Changed'] surface-100 inline-flex items-center h-[18px] px-[7px] rounded-full text-[11px] font-600 leading-none tracking-[0.01em]",
   },
   "as-table": { "[&_:is(th,td):not(.as-td-select)]:": "!px-[8px]" },
-  "as-filter-field": { "": "!min-w-0", "sm:": "!max-w-[20em]" },
-  "as-filter-field-search": { "": "!w-[4em] !min-w-[4em] transition-[width] duration-150", "[.as-filter-field:focus-within_&]:": "!w-[7.5em]", "[&[placeholder]]:": "!w-[7.5em]" },
+  "as-filter-field": "!min-w-0",
+  // One width with and without the focus: nothing moves under the pointer, such as the × of a chip
+  "as-filter-field-search": { "": "!w-[4em] !min-w-[2.8em]", "[&[placeholder]]:": "!w-[7.5em]" },
 
   // Popups (Atscript UI's menus, popovers and dropdowns, and the toolbar's) grow from their trigger
   "popup-card": { "": "origin-[var(--reka-popper-transform-origin)]", ...motion("pop") },

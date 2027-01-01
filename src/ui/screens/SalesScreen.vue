@@ -4,7 +4,7 @@
 // src/model/roastery.ui.as. https://ui.atscript.dev/tables/totals, https://ui.atscript.dev/tables/charts
 import {
   AsAnalyticalTable, AsChart, AsExportButton, AsFilters, AsKpis, AsPresetPicker, AsTableRoot, browserPresets, STANDARD_PRESET_ID, useTableUrlQuery,
-  type KpiTile, type SystemPresetInput, type TableGroupingInput,
+  type ChartTotalChoice, type KpiTile, type SystemPresetInput, type TableGroupingInput,
 } from "@atscript/vue-table";
 import { ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -34,6 +34,13 @@ const systemPresets: SystemPresetInput[] = [
 // without a visit. With `user` Marco and Lena each see their own. https://ui.atscript.dev/tables/browser-presets
 const preset = { app: "roastery", tableKey: "sales", store: browserPresets({ user: () => me.value?.user.id }), systemPresets };
 const components = { status: StatusCell };
+// The title of the first chart is a menu with these, in the words of the tiles. The choice is in the address and in a
+// saved view, by the chart's `name`. https://ui.atscript.dev/tables/charts#choices
+const totalChoices: ChartTotalChoice[] = [
+  { total: "total", label: "Revenue" },
+  { total: { fn: "count", field: "*" }, label: "Orders" },
+  { total: { fn: "avg", field: "total" }, label: "Average order" },
+];
 
 /** One goal for all orders, so none for a part of them: with a filter, or for a sales user, who gets only the orders of
  *  one country from the server (src/server/rules.ts). */
@@ -79,7 +86,7 @@ const tiles: KpiTile[] = [
         <AsKpis compare="before" date="orderDate" :tiles="tiles" />
         <div class="as-page-charts">
           <!-- OData has no groups by month, so the service has a text with the month, "2026-11": `period` says that it is one -->
-          <AsChart :by="{ field: 'orderMonth', period: 'month' }" total="total" label="Revenue by month" />
+          <AsChart name="main" :by="{ field: 'orderMonth', period: 'month' }" :total-choices="totalChoices" />
           <AsChart by="country_code" total="total" label="Revenue by country" />
           <AsChart by="cafe_ID" total="total" :limit="8" label="Best cafés" />
           <AsChart by="status_code" :total="{ fn: 'count', field: '*' }" type="donut" label="Orders by status" />
